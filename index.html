@@ -10,6 +10,7 @@
     --b:#4f8ff7; --b-l:#e6f0ff; --b-d:#2563c9;
     --o:#ff9f43; --o-l:#fff1e2; --o-d:#c86a12;
     --g:#2fbf8f; --g-l:#e2f7ef; --g-d:#1b8a64;
+    --p:#8b6cf0; --p-l:#f0ebff; --p-d:#6247c9;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;
@@ -40,6 +41,8 @@
   .col{--c:var(--b);--l:var(--b-l);--d:var(--b-d);background:rgba(255,255,255,.55);border:2.5px solid var(--l);border-radius:28px;padding:16px;backdrop-filter:blur(2px)}
   .col[data-s=s2]{--c:var(--o);--l:var(--o-l);--d:var(--o-d)}
   .col[data-s=s3]{--c:var(--g);--l:var(--g-l);--d:var(--g-d)}
+  .col[data-s=s4]{--c:var(--p);--l:var(--p-l);--d:var(--p-d)}
+  .colstack{display:flex;flex-direction:column;gap:24px;min-width:0}
   .ch{display:flex;align-items:center;gap:12px;background:var(--l);border-radius:20px;padding:10px 14px;margin-bottom:14px}
   .ch .emo{width:42px;height:42px;border-radius:14px;background:var(--c);display:grid;place-items:center;font-size:22px;box-shadow:0 4px 0 var(--d);flex:0 0 auto}
   .ch h2{font-size:19px;font-weight:800;color:var(--d);line-height:1.2}
@@ -75,6 +78,7 @@
   .card.hot .badge{width:60px;height:60px;font-size:30px}
   .card.hot{grid-template-columns:60px 1fr 32px}
   .ribbon{position:absolute;top:-11px;left:16px;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:3px 11px;box-shadow:0 3px 0 #a61d30;animation:bob 1.8s ease-in-out infinite}
+  .newflag{position:absolute;top:12px;right:56px;background:var(--red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:99px;padding:3px 11px;box-shadow:0 3px 0 #a61d30;animation:bob 1.8s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(-2px)}}
 
   .divider{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:700;margin:4px 4px -2px}
@@ -94,7 +98,7 @@
 <header>
   <div class="wrap hwrap">
     <div>
-      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V12</span></div>
+      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V14</span></div>
       <h1>今天要做哪一張？<span>👋</span></h1>
       <p class="intro">各表單獨立存檔，編輯需輸入同仁密碼；完成後可下載 PNG / HTML，供公告與新聞資料袋使用。</p>
     </div>
@@ -177,7 +181,7 @@
       </a>
       <a class="card" data-st="new" href="https://taitraaah09-sudo.github.io/stage/tour">
         <span class="badge">🚶<b>巡</b></span>
-        <div class="ttl"><span class="num">09</span>總統/高階長官VVIP 導覽生產器</div>
+        <div class="ttl"><span class="num">09</span>總統/高階長官導覽 生產器</div>
         <span class="go">→</span>
         <div class="sub">開幕巡場 PPT，含場地圖與線上共用存檔 <span class="en">Opening Tour Builder</span></div>
         <div class="meta"><span class="st new">🆕 待試用</span><span class="tag">PPT</span></div>
@@ -207,6 +211,23 @@
     <p class="none">這區沒有符合的工具</p>
   </section>
 
+  <div class="colstack">
+  <!-- ④ 攤位規劃 -->
+  <section class="col" data-s="s4">
+    <div class="ch"><span class="emo">🧩</span><div><h2>攤位規劃</h2><small>Booth Planning · 南一／南二</small></div><span class="cnt">1</span></div>
+    <div class="stack">
+      <a class="card" data-st="new" href="https://taitraaah09-sudo.github.io/booth/">
+        <span class="newflag">NEW</span>
+        <span class="badge">📐<b>攤</b></span>
+        <div class="ttl"><span class="num">13</span>攤位圖規劃台</div>
+        <span class="go">→</span>
+        <div class="sub">南一、南二場租算錢，模擬自動排攤位 <span class="en">Booth Planner</span></div>
+        <div class="meta"><span class="st new">🆕 待試用</span><span class="tag">場租試算</span><span class="tag">自動排攤</span></div>
+      </a>
+    </div>
+    <p class="none">這區沒有符合的工具</p>
+  </section>
+
   <!-- ③ 校對比對 -->
   <section class="col" data-s="s3">
     <div class="ch"><span class="emo">🔍</span><div><h2>校對比對</h2><small>Proofing & Matching · 👥 校對 OD 在用</small></div><span class="cnt">2</span></div>
@@ -228,6 +249,7 @@
     </div>
     <p class="none">這區沒有符合的工具</p>
   </section>
+  </div>
 </main>
 
 <footer><span>中華民國對外貿易發展協會　展覽業務處</span></footer>
