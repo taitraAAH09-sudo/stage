@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>導覽路線產生台 V28 白色版</title>
+<title>導覽路線產生台 V29 白色版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -130,6 +130,10 @@ body{background:#f4f6fa}aside{background:#fff}.slotbar{background:#fff}
 .uptip.on{color:#e8481c;animation:tipb 1s ease-in-out infinite}
 @keyframes tipb{50%{transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){.uptip.on{animation:none}}
+.tipcol{display:inline-flex;flex-direction:column;align-items:center}
+.rarr{width:64px;height:14px;margin:0 0 13px;animation:rarr 1s ease-in-out infinite}
+@keyframes rarr{50%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.rarr{animation:none}}
 #zfit.ready{background:linear-gradient(90deg,#ff7a1a,#e8481c)!important;border-color:#ff7a1a!important;color:#fff!important;font-weight:900;animation:lit 1.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){#png.ready,#zfit.ready{animation:none}}
 .detailbtn{display:inline-flex;align-items:center;background:#fff;color:#132b52;border-radius:8px;font-weight:800;min-height:34px;padding:4px 14px;font-size:14px;text-decoration:none;align-self:center;margin-left:auto;margin-right:8px;white-space:nowrap}
@@ -218,7 +222,7 @@ aside{scrollbar-color:#9aa8bd #e3e8f0}
 </head>
 <body>
 <header>
-  <h1>媒體／貴賓導覽路線產生台</h1><span class="ver">V28</span>
+  <h1>媒體／貴賓導覽路線產生台</h1><span class="ver">V29</span>
   <button class="newbtn" id="newFile" title="清空目前畫面，從頭開始（雲端存檔點不會被刪）">＋ 開新檔案</button>
   <a class="detailbtn" href="https://taitraaah09-sudo.github.io/stage/tour" target="_blank" rel="noopener" title="開新分頁：開幕巡場產出台，可從左邊匯入這裡的存檔">📑 要做更細節的導覽圖點我</a>
   <button class="helpbtn" id="help">❓ 操作導覽</button>
@@ -294,9 +298,9 @@ aside{scrollbar-color:#9aa8bd #e3e8f0}
     <button class="ghost sm" id="zout" aria-label="縮小 5%">－</button>
     <span class="zpct" id="zpct">100%</span>
     <button class="ghost sm" id="zin" aria-label="放大 5%">＋</button>
-    <span class="gt" id="g4"><span class="uptip" id="tipFit">畫完先點我，會幫忙置中</span><button class="ghost sm" id="zfit">符合路線</button><span class="gtip down">第 4 步：調整完按這裡，會自動抓好角度與範圍</span></span>
-    <button class="ghost sm" id="zall">整張圖</button>
-    <span class="gt" id="g5"><span class="uptip" id="tipPng">置中後再點我下載</span><button class="pri" id="png" style="background:var(--ink);border-color:var(--ink);color:var(--bg)">都畫好 點我下載</button><span class="gtip down">第 5 步：匯出檔案</span></span>
+    <span class="gt" id="g4"><span class="uptip on" id="tipFit">畫完先點我，會幫忙置中</span><button class="ghost sm" id="zfit">符合路線</button><span class="gtip down">第 4 步：調整完按這裡，會自動抓好角度與範圍</span></span>
+    <span class="tipcol"><svg class="rarr" viewBox="0 0 64 14" aria-hidden="true"><path d="M2 7 H54" stroke="#e8481c" stroke-width="2.6" stroke-linecap="round"/><path d="M48 2 L60 7 L48 12" fill="none" stroke="#e8481c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><button class="ghost sm" id="zall">整張圖</button></span>
+    <span class="gt" id="g5"><span class="uptip on" id="tipPng">置中後再點我下載</span><button class="pri" id="png" style="background:var(--ink);border-color:var(--ink);color:var(--bg)">都畫好 點我下載</button><span class="gtip down">第 5 步：匯出檔案</span></span>
     <span class="mode" id="mode"></span>
     <span class="sum" id="sum"></span>
   </div>
@@ -1634,9 +1638,8 @@ let curStep = 0;
 function guide() {
   $('g1').classList.toggle('now', !mapW);
   const has = !!(mapW && st.stops.some(s => live(s) && s.x != null));
-  $('zfit').classList.toggle('ready', has && !st.fitted);      // 畫好路線 → 先閃「符合路線」（置中）
-  $('png').classList.toggle('ready', has && !!st.fitted);      // 置中後 → 換閃「都畫好 點我下載」
-  $('tipFit').classList.toggle('on', has && !st.fitted); $('tipPng').classList.toggle('on', has && !!st.fitted);
+  // 「符合路線」與「都畫好 點我下載」兩顆一直閃，提示上方說明也一直跳
+  $('zfit').classList.add('ready'); $('png').classList.add('ready');
   $('xlBox').hidden = false;
 }
 /* 操作導覽：第一次開啟跳出 1–5 步說明，關掉後不再自動出現；按「操作導覽」可再看 */
