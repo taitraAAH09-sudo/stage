@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圓點貼紙產生器 V6</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f6f3ee; --card:#fffdfa; --line:#ebe5dc; --ink:#3b3733; --mute:#8b847b;
+  --acc:#5b84b1; --acc2:#e8f0f8; --ok:#5a9e7c; --warn:#d98b5f; --r:18px;
+  --sh:0 6px 24px rgba(90,70,40,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:14px;padding:14px 22px}
+header h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.5px}
+.ver{font-size:12px;background:var(--acc2);color:var(--acc);padding:2px 10px;border-radius:20px}
+.curfile{font-size:13px;color:var(--mute)}
+.cloud{margin-left:auto;font-size:12px;color:var(--mute);background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:20px}
+.cloud.ok{color:var(--ok)} .cloud.bad{color:var(--warn)}
+.pill{border:0;border-radius:22px;padding:9px 20px;background:var(--acc);color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(91,132,177,.25)}
+.pill.soft{background:#fff;color:var(--acc);border:1px solid #cddbea;box-shadow:none;font-weight:500}
+.pill.sm{padding:6px 14px;font-size:13px}
+.pill:disabled{opacity:.5}
+main{display:grid;grid-template-columns:230px minmax(0,1fr) 410px;gap:18px;padding:0 22px 22px;max-width:1600px;margin:0 auto;align-items:start}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card h3{margin:0 0 10px;font-size:15px}
+.hint{font-size:12px;color:var(--mute);line-height:1.6;margin:6px 0 0}
+label.l{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+input[type=text],input[type=number],textarea{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid #cddbea;border-color:#cddbea}
+textarea{height:86px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:flex;background:#f1ece4;border-radius:22px;padding:3px}
+.seg button{flex:1;border:0;background:none;padding:7px 4px;border-radius:20px;font-size:13px;color:var(--mute)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08);font-weight:600}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px}
+.hide{display:none!important}
+
+/* 左：五個檔案 */
+.files{display:flex;flex-direction:column;gap:10px}
+.slot{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:12px 14px;border:2px solid transparent;cursor:pointer;transition:.15s}
+.slot:hover{border-color:#dfe8f2}
+.slot.cur{border-color:var(--acc)}
+.slot .n{font-size:11px;color:var(--mute)}
+.slot .nm{font-weight:600;font-size:14px;margin:2px 0;word-break:break-all}
+.slot .meta{font-size:11px;color:var(--mute)}
+.slot .dots{display:flex;gap:3px;margin-top:6px}
+.slot .dots i{width:10px;height:10px;border-radius:50%;display:block}
+.slot .act{display:flex;gap:6px;margin-top:8px}
+.slot .act button{flex:1;border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 0;font-size:12px;color:var(--ink)}
+.slot .act button.save{color:var(--acc);border-color:#cddbea}
+.slot.empty .nm{color:#b9b2a8;font-weight:500}
+
+/* 中：整張預覽 */
+.sheetbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.sheetbar .info{font-size:13px;color:var(--mute)}
+.sheetbar .sp{flex:1}
+.sheetbar select{border:1px solid var(--line);border-radius:12px;padding:5px 8px;font:inherit;background:#fff}
+.sheetwrap{display:flex;justify-content:center}
+canvas#pv{background:#fff;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.09);max-width:100%;height:auto;cursor:pointer}
+
+/* 右：分組＋編輯 */
+.groups{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.gchip{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px 5px 6px;font-size:13px}
+.gchip i{width:16px;height:16px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.08)}
+.gchip.on{border-color:var(--acc);background:var(--acc2);font-weight:600}
+.gchip.add{color:var(--acc);border-style:dashed;padding-left:12px}
+.edwrap{display:flex;flex-direction:column;align-items:center}
+canvas#ed{border-radius:16px;background:repeating-conic-gradient(#f4f0ea 0 25%,#fff 0 50%) 0 0/16px 16px;touch-action:none;cursor:grab;max-width:100%}
+.edbar{display:flex;align-items:center;gap:10px;margin-top:10px;width:100%}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw button.on{box-shadow:0 0 0 2px var(--ink)}
+.sw input[type=color]{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer}
+.logo{display:flex;align-items:center;gap:10px;background:#faf7f2;border-radius:12px;padding:8px 10px;margin-top:8px}
+.logo img{width:40px;height:40px;object-fit:contain;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:8px}
+.logo .t{flex:1;font-size:12px;min-width:0}
+.logo .t b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo .x{border:0;background:none;color:#c0705a;font-size:12px}
+.upl{display:block;border:1.5px dashed #c8d6e6;border-radius:14px;padding:11px;text-align:center;color:var(--acc);cursor:pointer;margin-top:8px;font-size:13px;background:#fbfdff}
+.upl input{display:none}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:13px;color:var(--mute)}
+.gdel{border:0;background:none;color:#c0705a;font-size:12px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#3b3733;color:#fff;padding:10px 20px;border-radius:22px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:.95}
+@media (max-width:1200px){main{grid-template-columns:200px 1fr}.right{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>圓點貼紙產生器</h1><span class="ver">V6</span>
+  <span class="curfile" id="curfile">還沒開檔案，左邊選一格就能存</span>
+  <span class="cloud" id="cloud">☁ 連線中…</span>
+  <button class="pill" id="saveBtn">儲存</button>
+</header>
+
+<main>
+<!-- 左：五個檔案 -->
+<aside>
+  <div class="files" id="files"></div>
+  <p class="hint">五格大家共用，存在雲端，換電腦也讀得到。<br>檔案清單會自動從雲端更新；時間看起來不對的話，按下面「重新整理」。</p>
+  <button class="pill soft sm" id="reload" style="margin-top:6px">重新整理</button>
+</aside>
+
+<!-- 中：整張 -->
+<section class="card">
+  <div class="sheetbar">
+    <span class="info" id="info"></span><span class="sp"></span>
+    <select id="pageSel"></select>
+    <button class="pill" id="go">產生 PDF</button>
+  </div>
+  <div style="background:#fff3e6;border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.6;margin-bottom:12px;color:#8a4b1f">
+    <b>列印一定要選「實際大小」或「100%」</b>，不要選「符合頁面」「縮小過大頁面」「符合可列印範圍」。<br>
+    選錯會整張縮成 97% 左右：上面的字偏下、下面的字偏上、左邊偏右、右邊偏左，四周還會多一圈白邊。
+  </div>
+  <div class="sheetwrap"><canvas id="pv" width="840" height="1188"></canvas></div>
+  <p class="hint" style="text-align:center">點任何一枚，就會切到那一組來編輯</p>
+</section>
+
+<!-- 右：分組＋編輯 -->
+<section class="right">
+  <div class="card">
+    <h3>分組</h3>
+    <div class="groups" id="groups"></div>
+    <div class="edwrap">
+      <canvas id="ed" width="340" height="340"></canvas>
+      <div class="edbar">
+        <button class="pill soft sm" id="center">置中</button>
+        <span class="hint" id="selName" style="margin:0">點文字或 LOGO，拖曳移動、拉角落放大縮小</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 id="gTitle">這一組</h3>
+    <div class="row">
+      <div><label class="l">組名</label><input type="text" id="gName"></div>
+      <div><label class="l">幾枚</label><input type="number" id="gCount" min="1"></div>
+    </div>
+    <label class="l">文字</label>
+    <div class="seg" id="tSeg">
+      <button data-v="seq">流水號</button><button data-v="list">自己打</button><button data-v="none">不放字</button>
+    </div>
+    <div id="seqBox" class="row3">
+      <div><label class="l">開頭</label><input type="text" id="gPrefix"></div>
+      <div><label class="l">從幾號</label><input type="number" id="gStart"></div>
+      <div><label class="l">幾位數</label><input type="number" id="gDigits" min="1" max="6"></div>
+    </div>
+    <div id="listBox"><label class="l">一行一枚，打幾行就幾枚</label><textarea id="gList"></textarea></div>
+
+    <label class="l">底色</label>
+    <div class="sw" id="bgSw"></div>
+    <label class="l">字的顏色</label>
+    <div class="sw" id="fgSw"></div>
+
+    <label class="l">LOGO</label>
+    <div id="logos"></div>
+    <label class="upl">＋ 放一張 LOGO 到這一組<input type="file" id="logoFile" accept="image/*" multiple></label>
+
+    <label class="chk"><input type="checkbox" id="gNewRow"> 這一組從新的一列開始</label>
+    <button class="gdel" id="gDel">刪除這一組</button>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>整張設定</h3>
+    <div class="seg" id="colorSeg"><button data-v="color">有色（建議）</button><button data-v="mono">無色</button></div>
+    <p class="hint" id="colorHint"></p>
+    <div id="blockBox">
+      <label class="l">色塊大小</label>
+      <div class="seg" id="blockSeg"><button data-v="cell">加大（防跑版，建議）</button><button data-v="circle">圓形</button></div>
+      <p class="hint" id="blockHint"></p>
+    </div>
+    <label class="chk"><input type="checkbox" id="fillEmpty"> 沒用到的空格也上色</label>
+    <details>
+      <summary>進階設定</summary>
+      <div class="row">
+        <div><label class="l">從第幾格開始印</label><input type="number" id="skip" min="1" max="35"></div>
+        <div><label class="l">出血（mm，最多 1.2）</label><input type="number" id="bleed" min="0" max="1.2" step="0.1"></div>
+      </div>
+      <div class="row">
+        <div><label class="l">印表機偏移 左右（mm）</label><input type="number" id="offX" step="0.1"></div>
+        <div><label class="l">上下（mm）</label><input type="number" id="offY" step="0.1"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="cutline"> 印出割線（白紙試印對位用）</label>
+      <label class="chk"><input type="checkbox" id="safe"> 預覽顯示安全範圍虛線</label>
+      <button class="pill soft sm" id="calib" style="margin-top:10px">下載對位測試頁</button>
+      <p class="hint">列印時選「實際大小／100%」，不要選「符合頁面」。</p>
+    </details>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 版位：從原始 圓圈貼紙.ai 量出（mm，A4）===== */
+const SHEET = { w: 210, h: 297, r: 19, safeR: 16,
+  // 依貼紙廠商規格：上下邊界 8 mm、左右邊界 5 mm、標籤 38 mm、間距 40.5 mm
+  xs: [0, 1, 2, 3, 4].map(i => 5 + 19 + 40.5 * i),
+  ys: [0, 1, 2, 3, 4, 5, 6].map(j => 8 + 19 + 40.5 * j) };
+// 每一格的「色塊」範圍：切在兩圓中間，最外圈一路延伸到紙邊
+const CELLX = SHEET.xs.map((x, i) => [i ? (SHEET.xs[i - 1] + x) / 2 : 0, i < 4 ? (SHEET.xs[i + 1] + x) / 2 : SHEET.w]);
+const CELLY = SHEET.ys.map((y, j) => [j ? (SHEET.ys[j - 1] + y) / 2 : 0, j < 6 ? (SHEET.ys[j + 1] + y) / 2 : SHEET.h]);
+const PER = 35, MM2PT = 72 / 25.4;
+const BG_SW = ['#0a6cff', '#ff2d2d', '#ff8a00', '#00b84a', '#a033ff', '#ffc400', '#ff2a9d', '#00b3d6', '#1b1b1b'];
+const FG_SW = ['#ffffff', '#111111', '#ffe600', '#0a6cff'];
+const $ = id => document.getElementById(id);
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); };
+
+/* ===== 資料 ===== */
+function newGroup(i, from) {
+  const g = from ? JSON.parse(JSON.stringify(serGroup(from))) : {
+    name: '', count: 5, mode: 'seq', prefix: 'B', start: 1, digits: 2, list: '',
+    bg: BG_SW[0], fg: '#ffffff', text: { x: 0, y: 0, pt: null }, logos: [], newRow: true };
+  g.name = '第 ' + (i + 1) + ' 組';
+  if (from) { g.bg = BG_SW[i % BG_SW.length]; g.start = (from.start || 1) + groupLabels(from).length; }
+  g.logos = (g.logos || []).map(L => hydrateLogo(L));
+  return g;
+}
+let doc0 = { groups: [], color: 'color', block: 'cell', fillEmpty: true, skip: 1, bleed: 1, offX: 0, offY: 0, cutline: false, safe: true };
+let D = JSON.parse(JSON.stringify(doc0));
+D.groups = [newGroup(0)]; D.groups[0].count = 35;
+let G = 0;                       // 目前這一組
+let sel = null;                  // 'text' | logo index
+let edItem = 0;                  // 放大顯示這一組的第幾枚
+
+/* LOGO：src 存壓縮過的圖；img、clean 只在記憶體 */
+function hydrateLogo(L) {
+  const o = { src: L.src, x: L.x || 0, y: L.y || 0, size: L.size || 18, noWhite: !!L.noWhite, ratio: L.ratio || 1, name: L.name || 'LOGO' };
+  const img = new Image();
+  img.onload = () => { o.img = img; o.ratio = img.width / img.height; const r = removeWhite(img); o.clean = r.clean; if (L.noWhite === undefined) o.noWhite = r.white; renderAll(); };
+  img.src = L.src;
+  return o;
+}
+const logoImg = L => (L.noWhite ? L.clean : L.img);
+function serGroup(g) { return { ...g, text: { ...g.text }, logos: g.logos.map(L => ({ src: L.src, x: L.x, y: L.y, size: L.size, noWhite: L.noWhite, ratio: L.ratio, name: L.name })) }; }
+const serialize = () => ({ ...D, groups: D.groups.map(serGroup) });
+
+function groupLabels(g) {
+  if (g.mode === 'list') return g.list.split('\n').map(s => s.trim()).filter(Boolean);
+  const n = Math.max(1, +g.count || 1);
+  if (g.mode === 'none') return Array(n).fill('');
+  const d = Math.max(1, +g.digits || 1), st = +g.start || 0;
+  return Array.from({ length: n }, (_, i) => (g.prefix || '') + String(st + i).padStart(d, '0'));
+}
+// 排版：每一枚放哪一格
+function layoutAll() {
+  const items = [];
+  let k = Math.min(PER, Math.max(1, +D.skip || 1)) - 1;
+  const start = k;
+  D.groups.forEach((g, gi) => {
+    if (g.newRow && k % 5 && items.length) k = Math.ceil(k / 5) * 5;
+    groupLabels(g).forEach((t, ti) => { items.push({ k, g: gi, t, ti }); k++; });
+  });
+  const pages = Math.max(1, Math.ceil(k / PER));
+  // 空格（不含跳過的格）歸給前一組的顏色
+  const used = new Map(items.map(it => [it.k, it]));
+  const empties = [];
+  let lastG = 0;
+  for (let s = start; s < pages * PER; s++) { if (used.has(s)) lastG = used.get(s).g; else empties.push({ k: s, g: lastG }); }
+  return { items, empties, pages };
+}
+const pos = k => ({ page: Math.floor(k / PER), x: SHEET.xs[k % PER % 5], y: SHEET.ys[Math.floor(k % PER / 5)] });
+
+/* ===== 繪製 ===== */
+const isAscii = s => /^[\x20-\x7E]*$/.test(s);
+const famFor = t => isAscii(t) ? 'Helvetica, Arial, sans-serif' : '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+const _mc = document.createElement('canvas').getContext('2d');
+function fontPt(g, t) {
+  if (g.text.pt) return g.text.pt;
+  const fam = famFor(t); _mc.font = `bold 100px ${fam}`;
+  const wPer = _mc.measureText(t).width / 100;
+  let pt = Math.min(31 * MM2PT / Math.max(wPer, .01), 20 * MM2PT / .74);
+  for (let i = 0; i < 60; i++) {
+    const hw = wPer * pt / MM2PT / 2, hh = pt * .72 / MM2PT / 2, fx = Math.abs(g.text.x) + hw, fy = Math.abs(g.text.y) + hh;
+    if (fx * fx + fy * fy <= SHEET.safeR ** 2) break; pt *= .96;
+  }
+  return pt;
+}
+const logoDim = L => L.ratio >= 1 ? { w: L.size, h: L.size / L.ratio } : { w: L.size * L.ratio, h: L.size };
+const bgOf = g => D.color === 'color' ? g.bg : null;
+// 第 k 格的底色形狀：加大＝整個方格（防跑版），圓形＝圓＋出血
+function block(k, ox, oy) {
+  const c = k % PER % 5, r = Math.floor(k % PER / 5);
+  if (D.block === 'cell') {
+    const x0 = Math.max(0, CELLX[c][0] + ox), x1 = Math.min(SHEET.w, CELLX[c][1] + ox), y0 = Math.max(0, CELLY[r][0] + oy), y1 = Math.min(SHEET.h, CELLY[r][1] + oy);
+    return { rect: [c === 0 ? 0 : x0, r === 0 ? 0 : y0, (c === 4 ? SHEET.w : x1) - (c === 0 ? 0 : x0), (r === 6 ? SHEET.h : y1) - (r === 0 ? 0 : y0)] };
+  }
+  return { circle: [SHEET.xs[c] + ox, SHEET.ys[r] + oy, SHEET.r + (+D.bleed || 0)] };
+}
+function fillBlock(ctx, k, ox, oy, color) {
+  const b = block(k, ox, oy); ctx.fillStyle = color;
+  if (b.rect) ctx.fillRect(...b.rect); else { ctx.beginPath(); ctx.arc(...b.circle, 0, 7); ctx.fill(); }
+}
+function drawSticker(ctx, cx, cy, g, t, noBg) {
+  const bg = bgOf(g);
+  if (bg && !noBg) { ctx.fillStyle = bg; if (D.block === 'cell') ctx.fillRect(cx - 20.25, cy - 20.25, 40.5, 40.5); else { ctx.beginPath(); ctx.arc(cx, cy, SHEET.r + (+D.bleed || 0), 0, 7); ctx.fill(); } }
+  g.logos.forEach(L => { const im = logoImg(L); if (!im) return; const d = logoDim(L); ctx.drawImage(im, cx + L.x - d.w / 2, cy + L.y - d.h / 2, d.w, d.h); });
+  if (t) {
+    const mm = fontPt(g, t) / MM2PT;
+    ctx.fillStyle = g.fg; ctx.font = `bold ${mm}px ${famFor(t)}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(t, cx + g.text.x, cy + g.text.y + mm * .04);
+  }
+}
+
+let curPage = 0;
+function renderPage() {
+  const { items, empties, pages } = layoutAll(), sl = $('pageSel');
+  if (sl.options.length !== pages) sl.innerHTML = Array.from({ length: pages }, (_, i) => `<option value="${i}">第 ${i + 1} 張</option>`).join('');
+  curPage = Math.min(+sl.value || 0, pages - 1); sl.value = curPage; sl.classList.toggle('hide', pages < 2);
+  $('info').textContent = `共 ${items.length} 枚・${pages} 張 A4・${D.groups.length} 組`;
+  const cv = $('pv'), ctx = cv.getContext('2d'), k = cv.width / SHEET.w, ox = +D.offX || 0, oy = +D.offY || 0;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.scale(k, k);
+  ctx.lineWidth = .2; ctx.strokeStyle = '#ddd6cc';
+  SHEET.ys.forEach(y => SHEET.xs.forEach(x => { ctx.beginPath(); ctx.arc(x, y, SHEET.r, 0, 7); ctx.stroke(); }));
+  if (D.fillEmpty) empties.forEach(e => { const p = pos(e.k); if (p.page !== curPage) return; const bg = bgOf(D.groups[e.g]); if (bg) fillBlock(ctx, e.k, ox, oy, bg); });
+  items.forEach(it => { const p = pos(it.k); const bg = bgOf(D.groups[it.g]); if (p.page === curPage && bg) fillBlock(ctx, it.k, ox, oy, bg); });
+  items.forEach(it => { const p = pos(it.k); if (p.page === curPage) drawSticker(ctx, p.x + ox, p.y + oy, D.groups[it.g], it.t, true); });
+  ctx.lineWidth = .2; ctx.strokeStyle = 'rgba(255,255,255,.6)';
+  if (D.block === 'cell' && D.color === 'color') SHEET.ys.forEach(y => SHEET.xs.forEach(x => { ctx.beginPath(); ctx.arc(x, y, SHEET.r, 0, 7); ctx.stroke(); }));
+  // 目前這一組：外圈淡淡標示
+  ctx.strokeStyle = 'rgba(91,132,177,.85)'; ctx.lineWidth = .7;
+  items.forEach(it => { if (it.g !== G) return; const p = pos(it.k); if (p.page !== curPage) return; ctx.beginPath(); ctx.arc(p.x + ox, p.y + oy, SHEET.r + 1.4, 0, 7); ctx.stroke(); });
+  if (D.cutline) { ctx.strokeStyle = '#e6007e'; ctx.lineWidth = .25; SHEET.ys.forEach(y => SHEET.xs.forEach(x => { ctx.beginPath(); ctx.arc(x, y, SHEET.r, 0, 7); ctx.stroke(); })); }
+  if (D.safe) { ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.setLineDash([.8, .8]); ctx.lineWidth = .2; items.forEach(it => { const p = pos(it.k); if (p.page === curPage) { ctx.beginPath(); ctx.arc(p.x + ox, p.y + oy, SHEET.safeR, 0, 7); ctx.stroke(); } }); ctx.setLineDash([]); }
+}
+$('pageSel').onchange = renderPage;
+$('pv').onclick = e => {
+  const rc = $('pv').getBoundingClientRect(), mx = (e.clientX - rc.left) / rc.width * SHEET.w, my = (e.clientY - rc.top) / rc.height * SHEET.h;
+  const hit = layoutAll().items.find(it => { const p = pos(it.k); return p.page === curPage && Math.hypot(mx - p.x, my - p.y) < SHEET.r; });
+  if (hit) { G = hit.g; edItem = hit.ti; sel = null; renderAll(); }
+};
+
+/* ===== 放大編輯：拖曳、拉角縮放 ===== */
+const EDW = 340, ES = EDW / (SHEET.r * 2 + 6), HS = 9 / ES;
+const grp = () => D.groups[G];
+const edText = () => { const L = groupLabels(grp()); return L[Math.min(edItem, L.length - 1)] || ''; };
+const corners = b => [[b.x - b.w / 2, b.y - b.h / 2], [b.x + b.w / 2, b.y - b.h / 2], [b.x - b.w / 2, b.y + b.h / 2], [b.x + b.w / 2, b.y + b.h / 2]];
+function textBox(g, t) { if (!t) return null; const mm = fontPt(g, t) / MM2PT; _mc.font = `bold ${mm * 10}px ${famFor(t)}`; return { x: g.text.x, y: g.text.y, w: _mc.measureText(t).width / 10 + 1, h: mm * .9 + 1 }; }
+function logoBox(L) { const d = logoDim(L); return { x: L.x, y: L.y, w: d.w, h: d.h }; }
+function selBox() { const g = grp(); if (sel === 'text') return textBox(g, edText()); if (typeof sel === 'number' && g.logos[sel]) return logoBox(g.logos[sel]); return null; }
+function renderEditor() {
+  const cv = $('ed'), ctx = cv.getContext('2d'), C = SHEET.r + 3;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.scale(ES, ES);
+  drawSticker(ctx, C, C, grp(), edText());
+  ctx.lineWidth = 1.5 / ES; ctx.strokeStyle = '#e88aa8'; ctx.beginPath(); ctx.arc(C, C, SHEET.r, 0, 7); ctx.stroke();
+  ctx.strokeStyle = 'rgba(120,170,220,.9)'; ctx.setLineDash([3 / ES, 3 / ES]); ctx.beginPath(); ctx.arc(C, C, SHEET.safeR, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  const b = selBox();
+  if (b) {
+    ctx.strokeStyle = '#f2a65a'; ctx.lineWidth = 1.5 / ES; ctx.setLineDash([4 / ES, 2 / ES]); ctx.strokeRect(C + b.x - b.w / 2, C + b.y - b.h / 2, b.w, b.h); ctx.setLineDash([]);
+    ctx.fillStyle = '#fff'; corners(b).forEach(([x, y]) => { ctx.beginPath(); ctx.arc(C + x, C + y, HS / 2, 0, 7); ctx.fill(); ctx.stroke(); });
+  }
+  $('selName').textContent = sel === 'text' ? '已選：文字' : typeof sel === 'number' ? `已選：LOGO ${sel + 1}` : '點文字或 LOGO，拖曳移動、拉角落放大縮小';
+}
+let drag = null;
+const edPt = e => { const rc = $('ed').getBoundingClientRect(); return { x: (e.clientX - rc.left) / rc.width * EDW / ES - SHEET.r - 3, y: (e.clientY - rc.top) / rc.height * EDW / ES - SHEET.r - 3 }; };
+const inBox = (p, b) => b && Math.abs(p.x - b.x) <= b.w / 2 && Math.abs(p.y - b.y) <= b.h / 2;
+const onHandle = (p, b) => b && corners(b).some(([x, y]) => Math.hypot(p.x - x, p.y - y) <= HS * .9);
+$('ed').addEventListener('pointerdown', e => {
+  const p = edPt(e), g = grp(), t = edText(), b = selBox();
+  if (onHandle(p, b)) {
+    drag = { mode: 'size', d0: Math.hypot(p.x - b.x, p.y - b.y), s0: sel === 'text' ? fontPt(g, t) : g.logos[sel].size, cx: b.x, cy: b.y };
+  } else {
+    let hit = null;
+    if (inBox(p, textBox(g, t))) hit = 'text';
+    for (let i = g.logos.length - 1; i >= 0 && hit === null; i--) if (inBox(p, logoBox(g.logos[i]))) hit = i;
+    sel = hit; if (hit === null) { renderEditor(); return; }
+    const o = hit === 'text' ? g.text : g.logos[hit];
+    drag = { mode: 'move', dx: p.x - o.x, dy: p.y - o.y };
+  }
+  $('ed').setPointerCapture(e.pointerId); renderEditor();
+});
+$('ed').addEventListener('pointermove', e => {
+  const p = edPt(e);
+  if (!drag) { $('ed').style.cursor = onHandle(p, selBox()) ? 'nwse-resize' : 'grab'; return; }
+  const g = grp();
+  if (drag.mode === 'move') {
+    const o = sel === 'text' ? g.text : g.logos[sel];
+    const x = Math.round((p.x - drag.dx) * 4) / 4, y = Math.round((p.y - drag.dy) * 4) / 4;
+    o.x = Math.abs(x) < .6 ? 0 : x; o.y = Math.abs(y) < .6 ? 0 : y;
+  } else {
+    const k = Math.max(.1, Math.hypot(p.x - drag.cx, p.y - drag.cy) / Math.max(drag.d0, .1));
+    if (sel === 'text') g.text.pt = Math.min(200, Math.max(4, drag.s0 * k)); else g.logos[sel].size = Math.min(40, Math.max(2, drag.s0 * k));
+  }
+  renderEditor(); dirty();
+});
+const endDrag = () => { if (drag) { drag = null; renderPage(); } };
+$('ed').addEventListener('pointerup', endDrag); $('ed').addEventListener('pointercancel', endDrag);
+$('center').onclick = () => { const g = grp(); const o = sel === 'text' ? g.text : typeof sel === 'number' ? g.logos[sel] : null; if (!o) { toast('先點一下文字或 LOGO'); return; } o.x = 0; o.y = 0; renderAll(); dirty(); };
+
+/* ===== 右側表單 ===== */
+function swatches(el, list, val, cb) {
+  el.innerHTML = list.map(c => `<button style="background:${c}" data-c="${c}" class="${c.toLowerCase() === (val || '').toLowerCase() ? 'on' : ''}" title="${c}"></button>`).join('') + `<input type="color" value="${val}" title="自己選">`;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => cb(b.dataset.c));
+  el.querySelector('input').oninput = e => cb(e.target.value);
+}
+function setSeg(id, v) { $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
+function renderGroups() {
+  const items = layoutAll().items;
+  $('groups').innerHTML = D.groups.map((g, i) => {
+    const its = items.filter(it => it.g === i), a = its[0], z = its[its.length - 1];
+    const rng = a ? (a.t && z.t ? `${a.t}～${z.t}` : `${its.length} 枚`) : '';
+    return `<button class="gchip ${i === G ? 'on' : ''}" data-g="${i}"><i style="background:${g.bg}"></i>${g.name}<small style="color:var(--mute);font-weight:400">${rng}</small></button>`;
+  }).join('') + `<button class="gchip add" id="gAdd">＋ 再加一組</button>`;
+  $('groups').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { G = +b.dataset.g; sel = null; edItem = 0; renderAll(); });
+  $('gAdd').onclick = () => { D.groups.push(newGroup(D.groups.length, grp())); G = D.groups.length - 1; sel = null; edItem = 0; renderAll(); dirty(); toast('已加一組，沿用上一組的 LOGO 和排版'); };
+}
+function renderForm() {
+  const g = grp();
+  $('gTitle').textContent = g.name || '這一組';
+  $('gName').value = g.name; $('gCount').value = g.count; $('gPrefix').value = g.prefix; $('gStart').value = g.start; $('gDigits').value = g.digits; $('gList').value = g.list;
+  setSeg('tSeg', g.mode);
+  $('seqBox').classList.toggle('hide', g.mode !== 'seq'); $('listBox').classList.toggle('hide', g.mode !== 'list');
+  $('gCount').disabled = g.mode === 'list';
+  $('gNewRow').checked = !!g.newRow; $('gNewRow').parentElement.classList.toggle('hide', G === 0);
+  $('gDel').classList.toggle('hide', D.groups.length < 2);
+  swatches($('bgSw'), BG_SW, g.bg, c => { g.bg = c; renderAll(); dirty(); });
+  swatches($('fgSw'), FG_SW, g.fg, c => { g.fg = c; renderAll(); dirty(); });
+  $('logos').innerHTML = g.logos.map((L, i) => `
+    <div class="logo"><img src="${L.src}"><div class="t"><b>${L.name}</b>
+      <label class="chk" style="margin:2px 0 0;font-size:12px"><input type="checkbox" data-wb="${i}" ${L.noWhite ? 'checked' : ''}> 去掉白底</label></div>
+      <button class="x" data-del="${i}">移除</button></div>`).join('');
+  $('logos').querySelectorAll('[data-wb]').forEach(c => c.onchange = () => { g.logos[+c.dataset.wb].noWhite = c.checked; renderAll(); dirty(); });
+  $('logos').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { g.logos.splice(+b.dataset.del, 1); sel = null; renderAll(); dirty(); });
+  // 整張
+  setSeg('colorSeg', D.color);
+  $('colorHint').textContent = D.color === 'color' ? '整個圓印滿底色，割刀稍微偏也不會露白。' : '無色時割刀偏 0.5 mm 就看得出來，現場要整齊建議用有色。';
+  setSeg('blockSeg', D.block); $('blockBox').classList.toggle('hide', D.color !== 'color');
+  $('blockHint').textContent = D.block === 'cell' ? '底色印滿整個方格、一路印到紙邊。手送紙或影印機上下左右晃 1～2 mm，圓還是全部有色。' : '只印圓形＋出血，晃超過 1 mm 就可能露白邊。';
+  $('bleed').parentElement.classList.toggle('hide', D.block === 'cell' && D.color === 'color');
+  $('fillEmpty').checked = D.fillEmpty; $('fillEmpty').parentElement.classList.toggle('hide', D.color !== 'color');
+  ['skip', 'bleed', 'offX', 'offY'].forEach(k => { if (document.activeElement !== $(k)) $(k).value = D[k]; });
+  $('cutline').checked = D.cutline; $('safe').checked = D.safe;
+}
+const bindG = (id, key, num) => $(id).addEventListener('input', e => { grp()[key] = num ? (+e.target.value || 0) : e.target.value; if (key === 'name') renderGroups(); else { renderPage(); renderEditor(); renderGroups(); } dirty(); });
+bindG('gName', 'name'); bindG('gCount', 'count', 1); bindG('gPrefix', 'prefix'); bindG('gStart', 'start', 1); bindG('gDigits', 'digits', 1); bindG('gList', 'list');
+$('tSeg').querySelectorAll('button').forEach(b => b.onclick = () => { grp().mode = b.dataset.v; edItem = 0; renderAll(); dirty(); });
+$('colorSeg').querySelectorAll('button').forEach(b => b.onclick = () => { D.color = b.dataset.v; renderAll(); dirty(); });
+$('blockSeg').querySelectorAll('button').forEach(b => b.onclick = () => { D.block = b.dataset.v; renderAll(); dirty(); });
+$('gNewRow').onchange = e => { grp().newRow = e.target.checked; renderAll(); dirty(); };
+$('gDel').onclick = () => { if (!confirm(`刪除「${grp().name}」？`)) return; D.groups.splice(G, 1); G = Math.max(0, G - 1); sel = null; renderAll(); dirty(); };
+['skip', 'bleed', 'offX', 'offY'].forEach(k => $(k).addEventListener('input', e => { D[k] = +e.target.value || 0; renderPage(); dirty(); }));
+['fillEmpty', 'cutline', 'safe'].forEach(k => $(k).onchange = e => { D[k] = e.target.checked; renderPage(); dirty(); });
+
+$('logoFile').onchange = e => {
+  const g = grp();
+  [...e.target.files].forEach(f => {
+    const rd = new FileReader();
+    rd.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        // 縮到 800px 以內再存，雲端比較省空間
+        const max = 800, r = img.width / img.height, c = document.createElement('canvas');
+        c.width = r >= 1 ? Math.min(max, img.width) : Math.round(Math.min(max, img.height) * r); c.height = Math.round(c.width / r);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        let src = c.toDataURL('image/webp', .9); if (!src.startsWith('data:image/webp')) src = c.toDataURL('image/png');
+        const first = !g.logos.length;
+        g.logos.push(hydrateLogo({ src, x: 0, y: g.mode === 'none' ? 0 : -6, size: 18, name: f.name }));
+        if (first && g.mode !== 'none' && !g.text.pt && g.text.y === 0) g.text.y = 8;
+        sel = g.logos.length - 1; renderAll(); dirty();
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+  e.target.value = '';
+};
+// 從邊緣往內把接近白色的地方變透明（LOGO 裡面的白色保留）
+function removeWhite(img) {
+  const c = document.createElement('canvas'), r = img.width / img.height;
+  c.width = Math.min(1000, img.width); c.height = Math.round(c.width / r);
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
+  const W = c.width, H = c.height, d = g.getImageData(0, 0, W, H), px = d.data;
+  const isW = k => { if (px[k + 3] < 20) return true; const a = px[k], b = px[k + 1], c = px[k + 2], mn = Math.min(a, b, c), mx = Math.max(a, b, c); return mn > 205 && mx - mn < 28; };
+  const white = [0, (W - 1) * 4, (H - 1) * W * 4, (H * W - 1) * 4].filter(isW).length >= 3;
+  const seen = new Uint8Array(W * H), mask = new Uint8Array(W * H), st = [];
+  for (let x = 0; x < W; x++) st.push(x, (H - 1) * W + x);
+  for (let y = 0; y < H; y++) st.push(y * W, y * W + W - 1);
+  while (st.length) {
+    const i = st.pop(); if (seen[i]) continue; seen[i] = 1; if (!isW(i * 4)) continue; px[i * 4 + 3] = 0; mask[i] = 1;
+    const x = i % W; if (x > 0) st.push(i - 1); if (x < W - 1) st.push(i + 1); if (i >= W) st.push(i - W); if (i < W * (H - 1)) st.push(i + W);
+  }
+  // 邊緣柔化：緊鄰透明區、偏白的像素改成半透明，避免一圈白邊
+  for (let i = 0; i < W * H; i++) {
+    if (mask[i]) continue; const x = i % W;
+    if (!((x > 0 && mask[i - 1]) || (x < W - 1 && mask[i + 1]) || (i >= W && mask[i - W]) || (i < W * (H - 1) && mask[i + W]))) continue;
+    const k = i * 4, mn = Math.min(px[k], px[k + 1], px[k + 2]);
+    if (mn > 150) px[k + 3] = Math.round(px[k + 3] * (255 - mn) / 105);
+  }
+  g.putImageData(d, 0, 0); return { clean: c, white };
+}
+
+function renderAll() { renderGroups(); renderForm(); renderPage(); renderEditor(); }
+
+/* ===== PDF ===== */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+function textPng(t, pt, color) {
+  const sc = 600 / 72, c = document.createElement('canvas'), g = c.getContext('2d'), fam = famFor(t);
+  g.font = `bold ${pt * sc}px ${fam}`; const w = Math.ceil(g.measureText(t).width + pt * sc * .2), h = Math.ceil(pt * sc * 1.4);
+  c.width = w; c.height = h; g.font = `bold ${pt * sc}px ${fam}`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, w / 2, h / 2 + pt * sc * .04);
+  return { url: c.toDataURL('image/png'), w: w / sc / MM2PT, h: h / sc / MM2PT };
+}
+function logoPng(L) { const im = logoImg(L), c = document.createElement('canvas'); c.width = Math.min(1600, im.width * 2); c.height = Math.round(c.width / L.ratio); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/png'); }
+function makePdf(calib) {
+  const { jsPDF } = window.jspdf, pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  try { pdf.viewerPreferences({ PrintScaling: 'None' }); } catch (e) {}   // 開 PDF 列印時預設「實際大小」
+  const ox = +D.offX || 0, oy = +D.offY || 0, bl = +D.bleed || 0;
+  const cut = () => { pdf.setDrawColor(230, 0, 126); pdf.setLineWidth(.1); SHEET.ys.forEach(y => SHEET.xs.forEach(x => {
+    pdf.circle(x + ox, y + oy, SHEET.r, 'S'); if (calib) { pdf.line(x + ox - 3, y + oy, x + ox + 3, y + oy); pdf.line(x + ox, y + oy - 3, x + ox, y + oy + 3); } })); };
+  if (calib) {
+    cut();
+    // 10 cm 尺規：印出來量，不是剛好 10 cm 就是被縮放了
+    pdf.setDrawColor(0); pdf.setLineWidth(.3);
+    const rx = 55, ry = 47.25; pdf.line(rx, ry, rx + 100, ry);
+    for (let i = 0; i <= 100; i += 5) pdf.line(rx + i, ry - (i % 10 ? 1.5 : 3), rx + i, ry);
+    const vx = 44.25, vy = 98.5; pdf.line(vx, vy, vx, vy + 100);
+    for (let i = 0; i <= 100; i += 5) pdf.line(vx, vy + i, vx + (i % 10 ? 1.5 : 3), vy + i);
+    pdf.setFontSize(7); pdf.setTextColor(60);
+    pdf.text('10 cm', rx + 50, ry - 4, { align: 'center' });
+    pdf.text(`print at 100% / Actual size   offset X ${ox} / Y ${oy} mm`, 105, 6, { align: 'center' });
+    pdf.save('圓點貼紙_對位測試頁.pdf'); return;
+  }
+  const { items, empties, pages } = layoutAll();
+  const imgs = D.groups.map(g => g.logos.map(L => logoImg(L) ? logoPng(L) : null));
+  for (let p = 0; p < pages; p++) {
+    if (p) pdf.addPage();
+    const pfill = (k, bg) => { const b = block(k, ox, oy); pdf.setFillColor(...rgb(bg)); if (b.rect) pdf.rect(...b.rect, 'F'); else pdf.circle(...b.circle, 'F'); };
+    if (D.fillEmpty) empties.forEach(e => { const bg = bgOf(D.groups[e.g]); if (pos(e.k).page === p && bg) pfill(e.k, bg); });
+    items.forEach(it => { const bg = bgOf(D.groups[it.g]); if (pos(it.k).page === p && bg) pfill(it.k, bg); });
+    items.forEach(it => {
+      const q = pos(it.k); if (q.page !== p) return;
+      const g = D.groups[it.g], cx = q.x + ox, cy = q.y + oy, bg = bgOf(g);
+      g.logos.forEach((L, li) => { const u = imgs[it.g][li]; if (!u) return; const d = logoDim(L); pdf.addImage(u, 'PNG', cx + L.x - d.w / 2, cy + L.y - d.h / 2, d.w, d.h, `L${it.g}_${li}`, 'FAST'); });
+      if (it.t) {
+        const pt = fontPt(g, it.t);
+        if (isAscii(it.t)) { pdf.setFont('helvetica', 'bold'); pdf.setFontSize(pt); pdf.setTextColor(...rgb(g.fg)); pdf.text(it.t, cx + g.text.x, cy + g.text.y, { align: 'center', baseline: 'middle' }); }
+        else { const im = textPng(it.t, pt, g.fg); pdf.addImage(im.url, 'PNG', cx + g.text.x - im.w / 2, cy + g.text.y - im.h / 2, im.w, im.h, undefined, 'FAST'); }
+      }
+    });
+    if (D.cutline) cut();
+  }
+  pdf.save(`圓點貼紙_${curName() || '未存檔'}_${items.length}枚.pdf`);
+}
+$('go').onclick = () => makePdf(false);
+$('calib').onclick = () => makePdf(true);
+
+/* ===== 雲端五個檔案（Firebase showmanager，expoDesk/dotSticker）===== */
+const FBC = { key: 'AIzaSyA_nWJMaLgJARZLtq-uj9oJipCJFiljNqA', db: 'https://showmanager-e0b16-default-rtdb.asia-southeast1.firebasedatabase.app', root: 'expoDesk/dotSticker' };
+const AUTH_KEY = 'dotSticker.auth';      // 只存登入憑證（很小），不存檔案內容
+let IDX = {}, CUR = null, DIRTY = false;
+function setCloud(s, cls) { const c = $('cloud'); c.textContent = s; c.className = 'cloud ' + (cls || ''); }
+async function token() {
+  let a = null; try { a = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) {}
+  if (a && a.id && a.exp > Date.now() + 60000) return a.id;
+  let r;
+  if (a && a.refresh) {
+    r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${FBC.key}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.refresh) });
+    if (r.ok) { const j = await r.json(); a = { id: j.id_token, refresh: j.refresh_token, exp: Date.now() + (+j.expires_in || 3600) * 1000 }; }
+    else a = null;
+  }
+  if (!a || !a.id) {
+    r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FBC.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"returnSecureToken":true}' });
+    if (!r.ok) throw new Error('auth'); const j = await r.json();
+    a = { id: j.idToken, refresh: j.refreshToken, exp: Date.now() + (+j.expiresIn || 3600) * 1000 };
+  }
+  try { localStorage.setItem(AUTH_KEY, JSON.stringify(a)); } catch (e) {}
+  return a.id;
+}
+async function fb(path, method = 'GET', body) {
+  const t = await token();
+  const r = await fetch(`${FBC.db}/${FBC.root}/${path}.json?auth=${t}`, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error('db ' + r.status); return r.json();
+}
+const fmt = t => { if (!t) return ''; const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const curName = () => CUR && IDX['f' + CUR] ? IDX['f' + CUR].name : '';
+function renderFiles() {
+  $('files').innerHTML = [1, 2, 3, 4, 5].map(n => {
+    const m = IDX['f' + n];
+    return `<div class="slot ${m ? '' : 'empty'} ${CUR === n ? 'cur' : ''}" data-n="${n}">
+      <div class="n">檔案 ${n}</div>
+      <div class="nm">${m ? esc(m.name) : '空的'}</div>
+      ${m ? `<div class="meta">${m.count} 枚・${fmt(m.t)}</div><div class="dots">${(m.colors || []).map(c => `<i style="background:${c}"></i>`).join('')}</div>` : ''}
+      <div class="act">${m ? `<button data-open="${n}">打開</button>` : ''}<button class="save" data-save="${n}">存到這裡</button></div>
+    </div>`;
+  }).join('');
+  $('files').querySelectorAll('[data-open]').forEach(b => b.onclick = ev => { ev.stopPropagation(); openFile(+b.dataset.open); });
+  $('files').querySelectorAll('[data-save]').forEach(b => b.onclick = ev => { ev.stopPropagation(); saveFile(+b.dataset.save); });
+  $('curfile').textContent = CUR ? `正在編輯：檔案 ${CUR}「${curName() || '未命名'}」${DIRTY ? '・有改動還沒存' : ''}` : (DIRTY ? '有改動還沒存，左邊選一格存起來' : '還沒開檔案，左邊選一格就能存');
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function dirty() { DIRTY = true; renderFiles(); }
+async function refreshIndex(quiet) {
+  try { IDX = (await fb('index')) || {}; setCloud('☁ 已連上雲端・' + fmt(Date.now()), 'ok'); }
+  catch (e) { setCloud('☁ 雲端連不上，等一下再試', 'bad'); if (!quiet) toast('雲端連不上'); }
+  renderFiles();
+}
+async function openFile(n) {
+  if (DIRTY && !confirm('目前的改動還沒存，確定要打開別的檔案？')) return;
+  try {
+    toast('打開中…');
+    const v = await fb('files/f' + n); if (!v || !v.data) { toast('這格是空的'); return; }
+    const o = JSON.parse(v.data);
+    D = { ...doc0, ...o, groups: (o.groups || []).map(g => ({ ...g, text: g.text || { x: 0, y: 0, pt: null }, logos: (g.logos || []).map(hydrateLogo) })) };
+    if (!D.groups.length) D.groups = [newGroup(0)];
+    CUR = n; G = 0; sel = null; edItem = 0; DIRTY = false; renderAll(); renderFiles(); toast(`已打開檔案 ${n}`);
+  } catch (e) { toast('打開失敗，雲端連不上'); }
+}
+async function saveFile(n) {
+  const m = IDX['f' + n];
+  let name = m ? m.name : '';
+  if (n !== CUR && m && !confirm(`檔案 ${n}「${m.name}」已經有東西，要蓋掉嗎？`)) return;
+  name = prompt('幫這個檔案取個名字', name || (curName() || '新的貼紙')); if (name === null) return;
+  name = name.trim() || '未命名';
+  const data = JSON.stringify(serialize());
+  if (data.length > 2.5e6) { toast('LOGO 太大，請換小一點的圖'); return; }
+  try {
+    $('saveBtn').disabled = true; toast('儲存中…');
+    const t = Date.now(), items = layoutAll().items;
+    const meta = { name, t, count: items.length, colors: D.groups.map(g => g.bg).slice(0, 8), kb: Math.round(data.length / 1024) };
+    await fb('files/f' + n, 'PUT', { t, data });
+    await fb('index/f' + n, 'PUT', meta);
+    IDX['f' + n] = meta; CUR = n; DIRTY = false; renderFiles(); toast(`已存到檔案 ${n}（${meta.kb} KB）`);
+  } catch (e) { toast('存檔失敗，雲端連不上'); }
+  finally { $('saveBtn').disabled = false; }
+}
+$('saveBtn').onclick = () => { if (CUR) saveFile(CUR); else toast('左邊選一格，按「存到這裡」'); };
+$('reload').onclick = () => refreshIndex(false);
+setInterval(() => refreshIndex(true), 60000);
+window.addEventListener('focus', () => refreshIndex(true));
+window.addEventListener('beforeunload', e => { if (DIRTY) { e.preventDefault(); e.returnValue = ''; } });
+
+renderAll(); renderFiles(); refreshIndex(true);
+</script>
+</body>
+</html>
