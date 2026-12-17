@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EDM Builder V10 · 中東採購媒合會 版型產生器</title>
+<title>EDM Builder V11 · 中東採購媒合會 版型產生器</title>
 <style>
 /* ===== 編輯器外殼 ===== */
 :root{--c1:#16305C;--c2:#6B2FA0;--c3:#2E6BE6;--c4:#ffffff;--ink:#1f2733;--dim:#5a6577;--line:#39414F}
@@ -29,6 +29,10 @@ body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-se
 .tplgrid .tl em{display:block;font-style:normal;font-size:9.5px;font-weight:600;color:#7c8aa3;margin-top:1px}
 .tplgrid .tl.old{color:#8a93a3}
 .tplgrid button{padding:9px 0}
+.uibar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.uibar h1{margin:0}
+.uilang{border:1px solid #39414F;background:#1c2433;color:#dfe6f2;border-radius:99px;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.uilang:hover{border-color:#E8552D;color:#fff}
 /* Firebase 三格 */
 .slot{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .slot button.save{flex:0 0 54px;border:0;border-radius:7px;padding:8px 0;font-weight:800;font-size:12px;cursor:pointer;background:#2563c8;color:#fff}
@@ -365,66 +369,54 @@ body.exporting .secResize,body.exporting .imgRz,body.exporting .imgH,body.export
 <body>
 <div class="app">
   <aside class="side">
-    <h1><span class="verBadge" id="verBadge">V10</span>EDM <span>Builder</span></h1>
-    <div class="tip">Email layout · 600px width</div>
+    <div class="uibar"><h1><span class="verBadge" id="verBadge">V11</span>EDM <span>Builder</span></h1><button type="button" id="btnUILang" class="uilang">🌐 English</button></div>
+    <div class="tip" data-u="sub"></div>
 
-    <h5>Template / Language</h5>
+    <h5 data-u="hTpl"></h5>
     <div class="langgrid tplgrid">
-      <span class="tl">A · 邀請函式<em>票券日期＋報名鈕在第一屏</em></span><button type="button" data-tpl="4" data-lang="en">EN</button><button type="button" data-tpl="4" data-lang="tr">TR</button>
-      <span class="tl">B · 大字報式<em>巨大日期＋數字＋議程</em></span><button type="button" data-tpl="5" data-lang="en">EN</button><button type="button" data-tpl="5" data-lang="tr">TR</button>
-      <span class="tl">C · 媒合流程式<em>三步驟說明怎麼參加</em></span><button type="button" data-tpl="6" data-lang="en">EN</button><button type="button" data-tpl="6" data-lang="tr">TR</button>
-      <span class="tl">D · 個人信件式<em>信件＋參展公司介紹</em></span><button type="button" data-tpl="3" data-lang="en">EN</button><button type="button" data-tpl="3" data-lang="tr">TR</button>
-      <span class="tl old">舊版型 1<em>原信件</em></span><button type="button" class="on" data-tpl="1" data-lang="en">EN</button><button type="button" data-tpl="1" data-lang="tr">TR</button>
-      <span class="tl old">舊版型 2<em>PDF 第 7–9 頁</em></span><button type="button" data-tpl="2" data-lang="en">EN</button><button type="button" data-tpl="2" data-lang="tr">TR</button>
+      <span class="tl" data-u="tA"></span><button type="button" data-tpl="4" data-lang="en">EN</button><button type="button" data-tpl="4" data-lang="tr">TR</button>
+      <span class="tl" data-u="tB"></span><button type="button" data-tpl="5" data-lang="en">EN</button><button type="button" data-tpl="5" data-lang="tr">TR</button>
+      <span class="tl" data-u="tC"></span><button type="button" data-tpl="6" data-lang="en">EN</button><button type="button" data-tpl="6" data-lang="tr">TR</button>
+      <span class="tl" data-u="tD"></span><button type="button" data-tpl="3" data-lang="en">EN</button><button type="button" data-tpl="3" data-lang="tr">TR</button>
+      <span class="tl old" data-u="t1"></span><button type="button" class="on" data-tpl="1" data-lang="en">EN</button><button type="button" data-tpl="1" data-lang="tr">TR</button>
+      <span class="tl old" data-u="t2"></span><button type="button" data-tpl="2" data-lang="en">EN</button><button type="button" data-tpl="2" data-lang="tr">TR</button>
     </div>
-    <p class="tip">每個版型都有英文（EN）和土耳其文（TR）。切換時各版型與各語言的編輯內容會分開保留。</p>
+    <p class="tip" data-u="tplTip"></p>
 
-    <h5>雲端存檔紀錄（Firebase · 5 格）</h5>
+    <h5 data-u="hSlots"></h5>
     <div id="slots"></div>
-    <p class="tip" style="margin-top:2px">存檔會記錄名稱、時間與當時的版型／語言（例：A·EN、D·TR）。✕ 需兩次確認才會清空。</p>
+    <p class="tip" style="margin-top:2px" data-u="slotTip"></p>
 
-    <h5>Hero KV Image</h5>
-    <div class="drop" id="drop">Click or drag to upload KV<br>JPG / PNG<span class="dHint">建議 1200×678px（JPG / PNG）</span></div>
+    <h5 data-u="hKV"></h5>
+    <div class="drop" id="drop" data-u="drop"></div>
 
-    <h5>圖片建議尺寸</h5>
-    <p class="tip" style="line-height:1.75">
-      主視覺 KV　<b>1200×678</b><br>
-      商洽照片　<b>寬 1200</b>（高度不限）<br>
-      產業類別圖　<b>600×450</b><br>
-      底部橫幅　<b>1200×390</b><br>
-      版型2 四宮格　<b>600×300</b><br>
-      版型2 卡片小圖　<b>200×200</b><br>
-      D 產品照片　<b>300×224</b>／公司 Logo　<b>160×52</b><br>
-      A 產業小圖　<b>260×172</b>／活動照片　<b>520×300</b><br>
-      B 開場背景　<b>1200×700</b>／產業卡片　<b>360×200</b><br>
-      C 產業圖　<b>340×300</b><br>
-      <span style="opacity:.7">＊皆為顯示尺寸的 2 倍，手機高解析螢幕才不會糊。滑到圖片上也會顯示建議尺寸。</span>
-    </p>
+    <h5 data-u="hSizes"></h5>
+    <p class="tip" style="line-height:1.75" data-u="sizes"></p>
 
-    <h5>Colors (click an element first)</h5>
+    <h5 data-u="hColors"></h5>
     <div class="cbar">
-      <div class="ctabs"><button id="tabText" class="on" type="button">Text</button><button id="tabBg" type="button">Background</button></div>
+      <div class="ctabs"><button id="tabText" class="on" type="button" data-u="cText"></button><button id="tabBg" type="button" data-u="cBg"></button></div>
       <input type="color" id="colorInput" value="#6B2FA0">
       <div class="swatches" id="swatches"></div>
-      <div class="crow"><button class="apply" id="colorApply" type="button">✓ 套用</button><button class="clear" id="colorClear" type="button">✕ 清除</button></div>
-      <div class="tip" id="pickInfo">Selected: (none yet)</div>
+      <div class="crow"><button class="apply" id="colorApply" type="button" data-u="cApply"></button><button class="clear" id="colorClear" type="button" data-u="cClear"></button></div>
+      <div class="tip" id="pickInfo" data-u="pickNone"></div>
     </div>
 
-    <h5>Add Element</h5>
+    <h5 data-u="hAdd"></h5>
     <div class="grid2">
-      <button data-ins="text" type="button">＋ Text</button>
-      <button data-ins="btn" type="button">＋ Button</button>
+      <button data-ins="text" type="button" data-u="addText"></button>
+      <button data-ins="btn" type="button" data-u="addBtn"></button>
     </div>
-    <button class="btn g btnBlock" id="btnImg" type="button">＋ Image</button>
-    <p class="tip">紫色 <b>＋</b>／工具列 <b>⧉</b>：一律往<b>下一排</b>複製（橫排整排複製、直排複製一項）。<br>每張圖右下角的<b>紫色小方塊</b>可直接拖曳縮放，連按兩下還原。<br><b>ALT + Left-click drag</b> to move any element; drop it on the bin to delete.<br><b>ALT + Sol tık ile sürükleyerek</b> her ögeyi taşıyın; silmek için çöp kutusuna bırakın.</p>
+    <button class="btn g btnBlock" id="btnImg" type="button" data-u="addImg"></button>
+    <p class="tip" data-u="addTip"></p>
 
-    <h5>Export</h5>
-    <button class="btn btnBlock" id="btnPNG" type="button">🖼 Download PNG</button>
-    <button class="btn g btnBlock" id="btnHTML" type="button">⬇ Export HTML（單檔）</button>
+    <h5 data-u="hExport"></h5>
+    <button class="btn btnBlock" id="btnPNG" type="button" data-u="png"></button>
+    <button class="btn g btnBlock" id="btnHTML" type="button" data-u="html"></button>
 
-    <h5>Other</h5>
-    <button class="btn g btnBlock" id="btnHelp" type="button">❓ Show tutorial again</button>
-    <button class="btn wipe btnBlock" id="btnReset" type="button">🔄 Reset template</button>
+    <h5 data-u="hOther"></h5>
+    <button class="btn g btnBlock" id="btnHelp" type="button" data-u="help"></button>
+    <button class="btn wipe btnBlock" id="btnReset" type="button" data-u="reset"></button>
   </aside>
 
   <main class="stage">
@@ -504,10 +496,10 @@ body.exporting .secResize,body.exporting .imgRz,body.exporting .imgH,body.export
 </div>
 
 <div id="fsBar">
-  <span class="lab">字級</span>
+  <span class="lab" data-u="fsSize"></span>
   <button id="fsMinus">A−</button><span class="lab" id="fsVal">15px</span><button id="fsPlus">A+</button>
   <button id="fsBold">B</button><button id="fsReset2">↺</button>
-  <button id="fsCopy">⧉ 複製</button>
+  <button id="fsCopy" data-u="fsCopy"></button>
 </div>
 
 
@@ -516,8 +508,64 @@ const page=document.getElementById('page');
 const $=id=>document.getElementById(id);
 
 /* ---------- 版本號（每次改版 +1）---------- */
-const APP_VER='V10';
+const APP_VER='V11';
 try{document.title='EDM Builder '+APP_VER+' · 中東採購媒合會 版型產生器';}catch(e){}
+
+/* =========================================================
+   介面語言（左側面板與提示）：中文／English
+   只換操作介面；信件內容的 EN／TR 另由版型按鈕切換。
+   只在 localStorage 存一個很小的設定值（edmb_ui）。
+========================================================= */
+let UIL='zh';
+try{ if(localStorage.getItem('edmb_ui')==='en') UIL='en'; }catch(e){}
+function U(zh,en){ return UIL==='en' ? en : zh; }
+const UI_TXT={
+  sub:['信件版面 · 寬 600px','Email layout · 600px wide'],
+  hTpl:['版型／信件語言','Template / Email language'],
+  tA:['A · 邀請函式<em>票券日期＋報名鈕在第一屏</em>','A · Invitation<em>Ticket-style date, button up top</em>'],
+  tB:['B · 大字報式<em>巨大日期＋數字＋議程</em>','B · Big date<em>Huge date, key numbers, programme</em>'],
+  tC:['C · 媒合流程式<em>三步驟說明怎麼參加</em>','C · How it works<em>3 steps to join</em>'],
+  tD:['D · 個人信件式<em>信件＋參展公司介紹</em>','D · Personal letter<em>Letter + company profiles</em>'],
+  t1:['舊版型 1<em>原信件</em>','Old template 1<em>Original email</em>'],
+  t2:['舊版型 2<em>PDF 第 7–9 頁</em>','Old template 2<em>PDF pages 7–9</em>'],
+  tplTip:['每個版型都有英文（EN）和土耳其文（TR）。切換時各版型與各語言的編輯內容會分開保留。','Every template comes in English (EN) and Turkish (TR). Your edits are kept separately for each template and language.'],
+  hSlots:['雲端存檔紀錄（Firebase · 5 格）','Cloud saves (Firebase · 5 slots)'],
+  slotTip:['存檔會記錄名稱、時間與當時的版型／語言（例：A·EN、D·TR）。✕ 需兩次確認才會清空。','Each save records its name, time and template/language (e.g. A·EN, D·TR). ✕ asks twice before clearing a slot.'],
+  hKV:['主視覺 KV','Hero KV image'],
+  drop:['點一下或拖曳上傳 KV<br>JPG / PNG<span class="dHint">建議 1200×678px（JPG / PNG）</span>','Click or drag to upload the KV<br>JPG / PNG<span class="dHint">Recommended 1200×678px (JPG / PNG)</span>'],
+  hSizes:['圖片建議尺寸','Recommended image sizes'],
+  sizes:['主視覺 KV　<b>1200×678</b><br>商洽照片　<b>寬 1200</b>（高度不限）<br>產業類別圖　<b>600×450</b><br>底部橫幅　<b>1200×390</b><br>版型2 四宮格　<b>600×300</b><br>版型2 卡片小圖　<b>200×200</b><br>D 產品照片　<b>300×224</b>／公司 Logo　<b>160×52</b><br>A 產業小圖　<b>260×172</b>／活動照片　<b>520×300</b><br>B 開場背景　<b>1200×700</b>／產業卡片　<b>360×200</b><br>C 產業圖　<b>340×300</b><br><span style="opacity:.7">＊皆為顯示尺寸的 2 倍，手機高解析螢幕才不會糊。滑到圖片上也會顯示建議尺寸。</span>',
+         'Hero KV　<b>1200×678</b><br>Meeting photos　<b>1200 wide</b> (any height)<br>Industry images　<b>600×450</b><br>Bottom banner　<b>1200×390</b><br>Template 2 tiles　<b>600×300</b><br>Template 2 card images　<b>200×200</b><br>D product photo　<b>300×224</b> / company logo　<b>160×52</b><br>A industry thumbnail　<b>260×172</b> / event photo　<b>520×300</b><br>B opening background　<b>1200×700</b> / industry card　<b>360×200</b><br>C industry image　<b>340×300</b><br><span style="opacity:.7">* All twice the display size so they stay sharp on high-resolution phone screens. Hover over an image to see its size too.</span>'],
+  hColors:['顏色（先點一個元素）','Colors (click an element first)'],
+  cText:['文字','Text'], cBg:['背景','Background'],
+  cApply:['✓ 套用','✓ Apply'], cClear:['✕ 清除','✕ Clear'],
+  pickNone:['已選取：（還沒選）','Selected: (none yet)'],
+  hAdd:['新增元素','Add element'],
+  addText:['＋ 文字','＋ Text'], addBtn:['＋ 按鈕','＋ Button'], addImg:['＋ 圖片','＋ Image'],
+  addTip:['紫色 <b>＋</b>／工具列 <b>⧉</b>：一律往<b>下一排</b>複製（橫排整排複製、直排複製一項）。<br>每張圖右下角的<b>紫色小方塊</b>可直接拖曳縮放，連按兩下還原。<br><b>ALT＋左鍵拖曳</b>可移動任何元素，拖到垃圾桶就刪除。',
+          'Purple <b>＋</b> / toolbar <b>⧉</b>: always copies to the <b>next row</b> (a horizontal row is copied whole; a vertical list copies one item).<br>Drag the <b>small purple square</b> at the bottom right of any image to resize it; double-click to reset.<br><b>ALT + left-click drag</b> to move any element; drop it on the bin to delete.<br><b>ALT + Sol tık ile sürükleyerek</b> her ögeyi taşıyın; silmek için çöp kutusuna bırakın.'],
+  hExport:['匯出','Export'],
+  png:['🖼 下載 PNG','🖼 Download PNG'], html:['⬇ 匯出 HTML（單檔）','⬇ Export HTML (single file)'],
+  hOther:['其他','Other'],
+  help:['❓ 再看一次教學','❓ Show tutorial again'], reset:['🔄 重設版型','🔄 Reset template'],
+  fsSize:['字級','Size'], fsCopy:['⧉ 複製','⧉ Copy']
+};
+function applyUILang(){
+  document.querySelectorAll('[data-u]').forEach(el=>{const t=UI_TXT[el.dataset.u];if(t)el.innerHTML=t[UIL==='en'?1:0];});
+  const b=document.getElementById('btnUILang'); if(b) b.textContent=(UIL==='en')?'🌐 中文':'🌐 English';
+}
+function setUILang(l){
+  UIL=l; try{localStorage.setItem('edmb_ui',l);}catch(e){}
+  applyUILang();
+  if(typeof renderSlots==='function')renderSlots();
+  const tc=document.getElementById('trashCan'); if(tc)tc.remove();
+  if(typeof positionTrash==='function')positionTrash();
+  if(typeof page!=='undefined'&&typeof initAll==='function'){page.querySelectorAll('.rowAdd').forEach(x=>x.remove());initAll();}
+  const o=document.getElementById('onbOverlay'); if(o&&o.style.display==='flex'&&typeof renderOnb==='function')renderOnb();
+}
+applyUILang();
+document.getElementById('btnUILang').onclick=()=>setUILang(UIL==='en'?'zh':'en');
+
 
 /* ---------- 原始骨架 + 圖片素材（務必在還原草稿前擷取）---------- */
 const TPL1_HTML=page.innerHTML;
@@ -715,7 +763,7 @@ function addSecResize(sec){
   if(sec.dataset.hasResize)return; sec.dataset.hasResize='1';
   if(getComputedStyle(sec).position==='static')sec.style.position='relative';
   const h=document.createElement('div');h.className='secResize';h.contentEditable='false';
-  h.innerHTML='<button type="button" class="srBtn" data-d="-1">－</button><span class="srLabel">↕ 高度</span><button type="button" class="srBtn" data-d="1">＋</button><button type="button" class="srReset">↺</button>';
+  h.innerHTML='<button type="button" class="srBtn" data-d="-1">－</button><span class="srLabel">'+U('↕ 高度','↕ Height')+'</span><button type="button" class="srBtn" data-d="1">＋</button><button type="button" class="srReset">↺</button>';
   sec.appendChild(h);
   function setH(px){px=Math.max(0,px);sec.style.height=px+'px';sec.style.minHeight='0';sec.style.overflow='hidden';}
   h.querySelectorAll('.srBtn').forEach(b=>{b.onmousedown=e=>{e.preventDefault();e.stopPropagation();};b.onclick=e=>{e.stopPropagation();setH(sec.getBoundingClientRect().height+(+b.dataset.d)*20);persist();pushHistory();};});
@@ -752,7 +800,7 @@ function bindBlockTools(el){
     if(a==='copy'){const tg=rowToDuplicate(el);const c=rekeyClone(scrubClone(tg.cloneNode(true)));
       if(tg!==el&&!c.style.marginTop)c.style.marginTop='12px';
       tg.parentNode.insertBefore(c,tg.nextSibling);initAll();c.scrollIntoView({behavior:'smooth',block:'center'});}
-    if(a==='del'){if(confirm('Delete this block?'))el.remove();}
+    if(a==='del'){if(confirm(U('確定刪除這個區塊？','Delete this block?')))el.remove();}
     persist();pushHistory();};});
 }
 function initBlockTools(){page.querySelectorAll(BLK_SEL).forEach(bindBlockTools);}
@@ -787,26 +835,26 @@ function wrapMultiImages(){
 }
 /* 各圖片位置的建議上傳尺寸（依 600px 信件寬的實際顯示尺寸 ×2 倍，供高解析裝置用） */
 const IMG_HINTS=[
-  {sel:'#kvbox',    name:'主視覺 KV',   w:1200, h:678},
-  {sel:'.banner',   name:'底部橫幅',     w:1200, h:390},
-  {sel:'.t4-photos',name:'活動照片',     w:520,  h:300},
-  {sel:'.imgHold',  name:'商洽照片',     w:1200, h:0  },
-  {sel:'.cat',      name:'產業類別圖',   w:600,  h:450},
-  {sel:'.t2-tile',  name:'四宮格圖',     w:600,  h:300},
-  {sel:'.t2-card',  name:'卡片小圖',     w:200,  h:200},
-  {sel:'.t3-logo',  name:'公司 Logo',    w:160,  h:52 },
-  {sel:'.t3-co',    name:'產品照片',     w:300,  h:224},
-  {sel:'.t4-row',   name:'產業小圖',     w:260,  h:172},
-  {sel:'.t4-photos',name:'活動照片',     w:520,  h:300},
-  {sel:'.t5-hero',  name:'開場背景',     w:1200, h:700},
-  {sel:'.t5-card',  name:'產業卡片',     w:360,  h:200},
-  {sel:'.t6-ic',    name:'產業圖',       w:340,  h:300}
+  {sel:'#kvbox',    name:'主視覺 KV',nameEn:'Hero KV',   w:1200, h:678},
+  {sel:'.banner',   name:'底部橫幅',nameEn:'Bottom banner',     w:1200, h:390},
+  {sel:'.t4-photos',name:'活動照片',nameEn:'Event photo',     w:520,  h:300},
+  {sel:'.imgHold',  name:'商洽照片',nameEn:'Meeting photo',     w:1200, h:0  },
+  {sel:'.cat',      name:'產業類別圖',nameEn:'Industry image',   w:600,  h:450},
+  {sel:'.t2-tile',  name:'四宮格圖',nameEn:'Tile image',     w:600,  h:300},
+  {sel:'.t2-card',  name:'卡片小圖',nameEn:'Card image',     w:200,  h:200},
+  {sel:'.t3-logo',  name:'公司 Logo',nameEn:'Company logo',    w:160,  h:52 },
+  {sel:'.t3-co',    name:'產品照片',nameEn:'Product photo',     w:300,  h:224},
+  {sel:'.t4-row',   name:'產業小圖',nameEn:'Industry thumbnail',     w:260,  h:172},
+  {sel:'.t4-photos',name:'活動照片',nameEn:'Event photo',     w:520,  h:300},
+  {sel:'.t5-hero',  name:'開場背景',nameEn:'Opening background',     w:1200, h:700},
+  {sel:'.t5-card',  name:'產業卡片',nameEn:'Industry card',     w:360,  h:200},
+  {sel:'.t6-ic',    name:'產業圖',nameEn:'Industry image',       w:340,  h:300}
 ];
 function hintFor(img){
   for(const h of IMG_HINTS){try{if(img.closest(h.sel))return h;}catch(e){}}
   return null;
 }
-function hintText(h){return h.h?(h.w+'×'+h.h+'px'):('寬 '+h.w+'px');}
+function hintText(h){return h.h?(h.w+'×'+h.h+'px'):(U('寬 ','width ')+h.w+'px');}
 
 /* 把縮放手把移到該張圖片實際的右下角 */
 function placeRz(box,img,rz){
@@ -846,12 +894,11 @@ function bindImages(){
     const isKV=box.id==='kvbox'||img.closest('.kv-wrap')||img.closest('.banner')||box.classList.contains('t2-tile')||box.classList.contains('t5-hero')||box.classList.contains('t6-ic');
     /* 點圖片換照片 */
     img.style.cursor='pointer';
-    img.title='點一下換圖片 · Click to replace';
     const hint=hintFor(img);
-    img.title='點一下換圖片 · Click to replace'+(hint?('　建議尺寸 '+hintText(hint)):'');
+    img.title=U('點一下換圖片','Click to replace')+(hint?(U('　建議尺寸 ','　Recommended ')+hintText(hint)):'');
     if(hint&&!box.querySelector('.imgTip')){
       const tp=document.createElement('span');tp.className='bGuide imgTip';tp.contentEditable='false';
-      tp.textContent='建議 '+hintText(hint);
+      tp.textContent=U('建議 ','Rec. ')+hintText(hint);
       box.appendChild(tp);placeTip(box,img,tp);
     }
     if(!img.dataset.replbound){img.dataset.replbound='1';
@@ -868,7 +915,7 @@ function bindImages(){
     }
     /* 對角縮放手把：貼在「圖片本身」的右下角（不是整個區塊的角落）。
        固定高度的容器（KV／橫幅／四宮格）用高度＋cover 裁切；一般圖等比拉寬。 */
-    if(!box.querySelector('.imgRz')){const rz=document.createElement('span');rz.className='imgRz';rz.contentEditable='false';rz.title='拖曳縮放圖片 · 連按兩下還原大小';box.appendChild(rz);
+    if(!box.querySelector('.imgRz')){const rz=document.createElement('span');rz.className='imgRz';rz.contentEditable='false';rz.title=U('拖曳縮放圖片 · 連按兩下還原大小','Drag to resize · double-click to reset');box.appendChild(rz);
       rz.onmousedown=e=>{e.preventDefault();e.stopPropagation();
         const sx=e.clientX,sy=e.clientY,sw=img.getBoundingClientRect().width,sh=img.getBoundingClientRect().height;
         const mv=ev=>{
@@ -894,7 +941,7 @@ function bindImages(){
     }
     /* KV/橫幅另加上下高度把手（跟區塊一樣的 －/＋） */
     if(isKV && !box.classList.contains('t2-tile') && !box.querySelector('.imgH')){const hb=document.createElement('div');hb.className='imgH';hb.contentEditable='false';
-      hb.innerHTML='<button type="button" data-d="-1">－</button><span>↕圖高</span><button type="button" data-d="1">＋</button><button type="button" data-r="1">↺</button>';
+      hb.innerHTML='<button type="button" data-d="-1">－</button><span>'+U('↕圖高','↕Height')+'</span><button type="button" data-d="1">＋</button><button type="button" data-r="1">↺</button>';
       box.appendChild(hb);
       function setBoxH(px){px=Math.max(40,px);box.style.height=px+'px';box.style.overflow='hidden';img.style.width='100%';img.style.height='100%';img.style.objectFit='cover';}
       hb.querySelectorAll('button').forEach(bn=>{bn.onmousedown=e=>{e.preventDefault();e.stopPropagation();};bn.onclick=e=>{e.stopPropagation();
@@ -909,7 +956,7 @@ function bindImages(){
 function compressImage(file,maxw,q){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{let w=im.width,h=im.height;if(w>maxw){h=Math.round(h*maxw/w);w=maxw;}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',q||.85));};im.onerror=()=>res(null);im.src=r.result;};r.onerror=()=>res(null);r.readAsDataURL(file);});}
 function applyKV(durl){
   const box=$('kvbox');
-  if(!box){alert('這個版型沒有主視覺 KV，請直接點信件裡的圖片來換。\nThis template has no hero KV — click an image in the email to replace it.');return;}
+  if(!box){alert(U('這個版型沒有主視覺 KV，請直接點信件裡的圖片來換。','This template has no hero KV — click an image in the email to replace it.'));return;}
   let img=box.querySelector('img');
   if(!img){img=document.createElement('img');img.alt='KV';box.insertBefore(img,box.firstChild);}
   img.src=durl;                 /* 只換 src，不動容器 → 高度、裁切、手把全部留著 */
@@ -923,8 +970,8 @@ $('drop').ondrop=async e=>{e.preventDefault();const f=e.dataTransfer.files[0];if
 /* ---------- 新增元件 ---------- */
 $('btnImg').onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.style.cssText='position:fixed;left:-9999px';document.body.appendChild(inp);inp.onchange=async e=>{const f=e.target.files&&e.target.files[0];inp.remove();if(!f)return;const d=await compressImage(f,900,.85);if(!d)return;const wrap=document.createElement('div');wrap.className='sizable';wrap.style.cssText='position:relative;padding:10px 40px';wrap.innerHTML='<img src="'+d+'" style="width:100%;display:block">';page.appendChild(wrap);initAll();persist();pushHistory();};inp.click();};
 document.querySelectorAll('[data-ins]').forEach(b=>{b.onclick=()=>{const k=b.dataset.ins;const el=document.createElement('div');el.style.cssText='padding:14px 40px';
-  if(k==='text')el.innerHTML='<div contenteditable style="font-size:15px">在這裡輸入文字</div>';
-  if(k==='btn')el.innerHTML='<a contenteditable style="display:inline-block;background:var(--c2);color:#fff;font-weight:800;padding:12px 28px;border-radius:8px;text-decoration:none">按鈕文字</a>';
+  if(k==='text')el.innerHTML='<div contenteditable style="font-size:15px">'+U('在這裡輸入文字','Type your text here')+'</div>';
+  if(k==='btn')el.innerHTML='<a contenteditable style="display:inline-block;background:var(--c2);color:#fff;font-weight:800;padding:12px 28px;border-radius:8px;text-decoration:none">'+U('按鈕文字','Button text')+'</a>';
   page.appendChild(el);initAll();el.scrollIntoView({behavior:'smooth',block:'center'});persist();pushHistory();};});
 
 /* ---------- Alt 拖曳 + 垃圾桶 ---------- */
@@ -942,11 +989,11 @@ page.addEventListener('mousedown',e=>{
 },true);
 function overTrash(e){const tc=$('trashCan');if(!tc)return false;const r=tc.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;}
 function onNudge(e){if(!nudgeEl)return;nudgeEl.style.left=(nOX+e.clientX-nSX)+'px';nudgeEl.style.top=(nOY+e.clientY-nSY)+'px';const tc=$('trashCan');if(tc)tc.classList.toggle('hot',overTrash(e));}
-function endNudge(e){const dt=e&&overTrash(e);if(nudgeEl){nudgeEl.classList.remove('nudging');if(dt){if(nudgeEl.classList.contains('sec')){if(confirm('This is a section. Delete the whole block?'))nudgeEl.remove();else{nudgeEl.style.left=nOX+'px';nudgeEl.style.top=nOY+'px';}}else nudgeEl.remove();}pushHistory();}nudgeEl=null;showTrash(false);const tc=$('trashCan');if(tc)tc.classList.remove('hot');document.removeEventListener('mousemove',onNudge);document.removeEventListener('mouseup',endNudge);persist();}
+function endNudge(e){const dt=e&&overTrash(e);if(nudgeEl){nudgeEl.classList.remove('nudging');if(dt){if(nudgeEl.classList.contains('sec')){if(confirm(U('這是整個區塊，確定整塊刪除？','This is a section. Delete the whole block?')))nudgeEl.remove();else{nudgeEl.style.left=nOX+'px';nudgeEl.style.top=nOY+'px';}}else nudgeEl.remove();}pushHistory();}nudgeEl=null;showTrash(false);const tc=$('trashCan');if(tc)tc.classList.remove('hot');document.removeEventListener('mousemove',onNudge);document.removeEventListener('mouseup',endNudge);persist();}
 function ensureTrash(){let tc=$('trashCan');
   if(!tc){tc=document.createElement('div');tc.id='trashCan';
     tc.innerHTML='<div class="tcIcon">🗑</div>'
-      +'<div class="tcTxt">ALT + Left-click drag to move<br>Drop here to delete</div>'
+      +'<div class="tcTxt">'+U('ALT＋左鍵拖曳可移動<br>拖到這裡就刪除','ALT + Left-click drag to move<br>Drop here to delete')+'</div>'
       +'<div class="tcSep"></div>'
       +'<div class="tcTxt2">ALT + Sol tık ile sürükleyin<br>Silmek için buraya bırakın</div>';
     document.body.appendChild(tc);}
@@ -1034,7 +1081,7 @@ function addRowButtons(){
       if(getComputedStyle(row).position==='static')row.style.position='relative';
       const b=document.createElement('button');
       b.type='button';b.className='bGuide rowAdd';b.contentEditable='false';
-      b.textContent='＋';b.title=r.label;
+      b.textContent='＋';b.title=U(r.label.split(' / ')[0],r.label.split(' / ')[1]||r.label);
       /* 若右側有留白（區塊 padding），就把按鈕移到列外面，才不會壓到最後一項 */
       try{
         const gap=page.getBoundingClientRect().right-row.getBoundingClientRect().right;
@@ -1065,18 +1112,18 @@ const SW=['#16305C','#6B2FA0','#2E6BE6','#2563c8','#39c2d0','#7b3ff2','#F2B705',
 const sw=$('swatches');SW.forEach(c=>{const i=document.createElement('i');i.style.background=c;i.title=c;i.onclick=()=>{$('colorInput').value=c;};sw.appendChild(i);});
 function pickEl(n){
   lastEl=n;document.querySelectorAll('.picked-el').forEach(x=>x.classList.remove('picked-el'));
-  if(n&&n!==page){n.classList.add('picked-el');const tag=(n.className&&typeof n.className==='string'?'.'+n.className.split(' ')[0]:n.tagName.toLowerCase());$('pickInfo').textContent='Selected: '+tag;}
+  if(n&&n!==page){n.classList.add('picked-el');const tag=(n.className&&typeof n.className==='string'?'.'+n.className.split(' ')[0]:n.tagName.toLowerCase());$('pickInfo').textContent=U('已選取：','Selected: ')+tag;}
 }
 page.addEventListener('mousedown',e=>{if(e.altKey)return;let n=e.target;if(n&&page.contains(n)&&n!==page&&!n.closest(NO_EDIT))pickEl(n);},true);
 $('tabText').onclick=()=>{colorMode='text';$('tabText').classList.add('on');$('tabBg').classList.remove('on');};
 $('tabBg').onclick=()=>{colorMode='bg';$('tabBg').classList.add('on');$('tabText').classList.remove('on');};
-$('colorApply').onclick=()=>{if(!lastEl){alert('Click an element on the page first');return;}if(colorMode==='text')lastEl.style.color=$('colorInput').value;else lastEl.style.background=$('colorInput').value;persist();pushHistory();};
+$('colorApply').onclick=()=>{if(!lastEl){alert(U('請先點選信件上的一個元素','Click an element on the page first'));return;}if(colorMode==='text')lastEl.style.color=$('colorInput').value;else lastEl.style.background=$('colorInput').value;persist();pushHistory();};
 $('colorClear').onclick=()=>{if(!lastEl)return;if(colorMode==='text')lastEl.style.color='';else lastEl.style.background='';persist();pushHistory();};
 
 /* ---------- 匯出 PNG ---------- */
 $('btnPNG').onclick=async()=>{
-  if(typeof html2canvas==='undefined'){alert('PNG library not loaded yet');return;}
-  const btn=$('btnPNG'),old=btn.textContent;btn.textContent='Generating…';btn.disabled=true;document.body.classList.add('exporting');
+  if(typeof html2canvas==='undefined'){alert(U('PNG 工具還在載入，請稍等再試','PNG library not loaded yet'));return;}
+  const btn=$('btnPNG'),old=btn.textContent;btn.textContent=U('產生中…','Generating…');btn.disabled=true;document.body.classList.add('exporting');
   const styleEls=[...document.querySelectorAll('style')];const saved=styleEls.map(s=>s.textContent);
   styleEls.forEach(st=>{if(/color-mix|oklch|oklab|\bcolor\(/.test(st.textContent||'')){let c=st.textContent;c=c.replace(/color-mix\([^;{}]*?\)/g,'#888').replace(/oklch\([^)]*\)/g,'#888').replace(/oklab\([^)]*\)/g,'#888').replace(/\bcolor\((?:[^()]|\([^()]*\))*\)/g,'#888');st.textContent=c;}});
   const W=Math.round(page.getBoundingClientRect().width)||600;
@@ -1093,7 +1140,7 @@ $('btnPNG').onclick=async()=>{
     const H=Math.ceil(clone.getBoundingClientRect().height);holder.style.height=H+'px';
     const canvas=await html2canvas(clone,{backgroundColor:'#fff',scale:2,useCORS:true,logging:false,width:W,windowWidth:W,height:H,windowHeight:H,scrollX:0,scrollY:0});
     canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='EDM.png';a.click();},'image/png');
-  }catch(e){console.error(e);alert('PNG failed: '+e.message);}
+  }catch(e){console.error(e);alert(U('PNG 產生失敗：','PNG failed: ')+e.message);}
   finally{styleEls.forEach((s,i)=>s.textContent=saved[i]);holder.remove();document.body.classList.remove('exporting');btn.textContent=old;btn.disabled=false;}
 };
 
@@ -1111,7 +1158,7 @@ $('btnHTML').onclick=()=>{
 };
 
 /* ---------- 重設 ---------- */
-$('btnReset').onclick=async()=>{if(!confirm('Reset template? All current edits will be cleared.'))return;await idbSet('draft',null);location.reload();};
+$('btnReset').onclick=async()=>{if(!confirm(U('確定重設版型？目前所有編輯都會清掉。','Reset template? All current edits will be cleared.')))return;await idbSet('draft',null);location.reload();};
 
 /* ---------- Firebase 雲端存檔（EDM-builder 專屬路徑）----------
    部署位置：https://taitraaah09-sudo.github.io/stage/EDM-builder.html
@@ -1134,15 +1181,15 @@ function renderSlots(){
     const used=!!(m.html||m.at);
     const wrap=document.createElement('div');wrap.className='slotWrap';wrap.dataset.i=i;
     const row=document.createElement('div');row.className='slot';row.dataset.i=i;
-    row.innerHTML='<button class="save" type="button">存'+i+'</button>'
-      +'<button class="load" type="button">讀'+i+'</button>'
-      +'<input placeholder="name / event" value="'+(m.name||'').replace(/"/g,'&quot;')+'">'
-      +'<button class="del" type="button" title="清空這一格">✕</button>'
+    row.innerHTML='<button class="save" type="button">'+U('存','Save ')+i+'</button>'
+      +'<button class="load" type="button">'+U('讀','Load ')+i+'</button>'
+      +'<input placeholder="'+U('名稱／活動','name / event')+'" value="'+(m.name||'').replace(/"/g,'&quot;')+'">'
+      +'<button class="del" type="button" title="'+U('清空這一格','Clear this slot')+'">✕</button>'
       +'<span class="dot'+(used?' on':'')+'"></span>';
     const meta=document.createElement('div');meta.className='slotMeta';
     meta.innerHTML = used
       ? '<b>'+(slotTag(m)||'—')+'</b> · '+(m.at||'')
-      : '<span class="empty">— 尚未存檔 —</span>';
+      : '<span class="empty">'+U('— 尚未存檔 —','— empty —')+'</span>';
     row.querySelector('.save').onclick=()=>saveSlot(i);
     row.querySelector('.load').onclick=()=>loadSlot(i);
     row.querySelector('.del').onclick=()=>clearSlot(i);
@@ -1151,13 +1198,13 @@ function renderSlots(){
   }
 }
 async function clearSlot(i){
-  if(!fbDB){alert('Firebase 尚未連線');return;}
+  if(!fbDB){alert(U('Firebase 尚未連線','Firebase is not connected yet'));return;}
   const m=slotMeta[i]||{};
-  if(!(m.html||m.at)){alert('第 '+i+' 格本來就是空的。');return;}
-  if(!confirm('要清空第 '+i+' 格「'+(m.name||'未命名')+'」嗎？'))return;
-  if(!confirm('再確認一次：清空後無法復原，確定嗎？'))return;
-  try{await fbDB.db.ref(FB_PATH+'/'+i).remove();alert('第 '+i+' 格已清空。');}
-  catch(e){alert('清空失敗：'+e.message);}
+  if(!(m.html||m.at)){alert(U('第 '+i+' 格本來就是空的。','Slot '+i+' is already empty.'));return;}
+  if(!confirm(U('要清空第 '+i+' 格「'+(m.name||'未命名')+'」嗎？','Clear slot '+i+' "'+(m.name||'Untitled')+'"?')))return;
+  if(!confirm(U('再確認一次：清空後無法復原，確定嗎？','Are you sure? This cannot be undone.')))return;
+  try{await fbDB.db.ref(FB_PATH+'/'+i).remove();alert(U('第 '+i+' 格已清空。','Slot '+i+' cleared.'));}
+  catch(e){alert(U('清空失敗：','Clear failed: ')+e.message);}
 }
 function initFirebase(){
   try{
@@ -1172,24 +1219,24 @@ function initFirebase(){
   }catch(e){console.warn(e);}
 }
 async function saveSlot(i){
-  if(!fbDB){alert('Firebase not connected yet, try again shortly');return;}
+  if(!fbDB){alert(U('Firebase 還沒連上，請稍等再試','Firebase not connected yet, try again shortly'));return;}
   const row=slotsEl.querySelector('.slot[data-i="'+i+'"]');let name=row.querySelector('input').value.trim();
-  if(!name){name=prompt('Name for slot '+i+' (name / event):','')||'';name=name.trim();row.querySelector('input').value=name;}
-  if(slotMeta[i]&&(slotMeta[i].html)&&!confirm('第 '+i+' 格「'+(slotMeta[i].name||'未命名')+'」已有內容，要覆蓋嗎？'))return;
+  if(!name){name=prompt(U('第 '+i+' 格的名稱（名稱／活動）：','Name for slot '+i+' (name / event):'),'')||'';name=name.trim();row.querySelector('input').value=name;}
+  if(slotMeta[i]&&(slotMeta[i].html)&&!confirm(U('第 '+i+' 格「'+(slotMeta[i].name||'未命名')+'」已有內容，要覆蓋嗎？','Slot '+i+' "'+(slotMeta[i].name||'Untitled')+'" already has content. Overwrite it?')))return;
   const css=['--c1','--c2','--c3','--c4'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
-  try{await fbDB.db.ref(FB_PATH+'/'+i).set({name,at:new Date().toLocaleString('zh-TW'),html:cleanForSave(),css,tpl:curTpl,lang:curLang});alert('已存到第 '+i+' 格'+(name?'：'+name:'')+'（'+tplTag(curTpl,curLang)+'）');}
-  catch(e){alert('Save failed: '+e.message);}
+  try{await fbDB.db.ref(FB_PATH+'/'+i).set({name,at:new Date().toLocaleString('zh-TW'),html:cleanForSave(),css,tpl:curTpl,lang:curLang});alert(U('已存到第 '+i+' 格'+(name?'：'+name:''),'Saved to slot '+i+(name?': '+name:''))+'（'+tplTag(curTpl,curLang)+'）');}
+  catch(e){alert(U('存檔失敗：','Save failed: ')+e.message);}
 }
 async function loadSlot(i){
-  if(!fbDB){alert('Firebase not connected');return;}
-  if(!confirm('Load slot '+i+' "'+(slotMeta[i]?.name||'Untitled')+'"? Current edits will be replaced.'))return;
+  if(!fbDB){alert(U('Firebase 尚未連線','Firebase is not connected'));return;}
+  if(!confirm(U('要讀取第 '+i+' 格「'+(slotMeta[i]?.name||'未命名')+'」嗎？目前的編輯會被取代。','Load slot '+i+' "'+(slotMeta[i]?.name||'Untitled')+'"? Current edits will be replaced.')))return;
   try{let snap=await fbDB.db.ref(FB_PATH+'/'+i).get();let o=snap.val();
     if(!o||!o.html){ /* 舊路徑相容 */ try{const s2=await fbDB.db.ref(FB_PATH_OLD+'/'+i).get();const o2=s2.val();if(o2&&o2.html)o=o2;}catch(e2){} }
-    if(!o||!o.html){alert('這一格是空的。');return;}
+    if(!o||!o.html){alert(U('這一格是空的。','This slot is empty.'));return;}
     page.innerHTML=o.html;if(o.css)['--c1','--c2','--c3','--c4'].forEach((v,k)=>{if(o.css[k])document.documentElement.style.setProperty(v,o.css[k]);});
     if(o.tpl)curTpl=+o.tpl;if(o.lang)curLang=o.lang;paintTplBtns();
-    initAll();persist();pushHistory();alert('Loaded slot '+i+(o.name?': '+o.name:''));}
-  catch(e){alert('Load failed: '+e.message);}
+    initAll();persist();pushHistory();alert(U('已讀取第 '+i+' 格','Loaded slot '+i)+(o.name?': '+o.name:''));}
+  catch(e){alert(U('讀取失敗：','Load failed: ')+e.message);}
 }
 renderSlots();initFirebase();
 
@@ -1452,13 +1499,20 @@ document.querySelectorAll('.langgrid button').forEach(b=>{
   b.onclick=()=>switchTL(+b.dataset.tpl,b.dataset.lang);
 });
 const ONB_STEPS=[
-  {t:'Welcome to the Email Builder',b:'This is an email layout (600px wide). Every piece of text is editable — just click it. The next steps show you how.'},
-  {t:'① Upload the Hero KV',b:'Click or drag an image into the "Hero KV Image" box on the left. Once uploaded, an "↕ height" handle appears on the image to adjust the banner height and crop.'},
-  {t:'② Edit text / font size / copy',b:'Click any text to edit it. A small toolbar pops up: A− / A+ for size, B for bold, ⧉ to copy the whole block.'},
-  {t:'③ Colors',b:'First click the element you want to color (a heading, block, or button). The "Colors" panel on the left shows what is selected; pick "Text" or "Background", choose a color, and press "✓ Apply".'},
-  {t:'④ Move / delete / resize (ALT)',b:'ALT + left-click drag moves any element — the bin sits between the panel and the email; drop an item on it to delete. / ALT + sol tık ile sürükleyerek her ögeyi taşıyın; silmek için çöp kutusuna bırakın. Images have a corner handle to resize; each section has an "↕ height" handle.'},
-  {t:'⑤ Templates',b:'Top-left of the panel: pick a template (A Invitation, B Big date, C How it works, D Personal letter, or the old templates 1/2), then EN or TR. Click any photo to replace it; use the purple ＋ on a row to add another item. Each template and language keeps its own edits.'},
-  {t:'⑥ Save / export',b:'The three slots on the left save to the cloud (Firebase) so you can reload across devices. When done, use "Download PNG" or "Export HTML". Undo anytime with Ctrl+Z.'}
+  {tz:'歡迎使用 EDM Builder',bz:'這是寬 600px 的信件版面，所有文字都能直接點來改。接下來幾步帶你看怎麼用。',
+   t:'Welcome to the Email Builder',b:'This is an email layout (600px wide). Every piece of text is editable — just click it. The next steps show you how.'},
+  {tz:'① 上傳主視覺 KV',bz:'把圖片點選或拖曳到左側「主視覺 KV」框。上傳後，圖片上會出現「↕ 高度」把手，可以調整橫幅高度和裁切。',
+   t:'① Upload the Hero KV',b:'Click or drag an image into the "Hero KV image" box on the left. Once uploaded, an "↕ Height" handle appears on the image to adjust the banner height and crop.'},
+  {tz:'② 改文字／字級／複製',bz:'點任何文字就能改。會跳出小工具列：A− / A+ 調字級，B 加粗，⧉ 複製整個區塊。',
+   t:'② Edit text / font size / copy',b:'Click any text to edit it. A small toolbar pops up: A− / A+ for size, B for bold, ⧉ to copy the whole block.'},
+  {tz:'③ 顏色',bz:'先點你要上色的元素（標題、區塊或按鈕）。左側「顏色」面板會顯示選到什麼；選「文字」或「背景」，挑顏色，按「✓ 套用」。',
+   t:'③ Colors',b:'First click the element you want to color (a heading, block, or button). The "Colors" panel on the left shows what is selected; pick "Text" or "Background", choose a color, and press "✓ Apply".'},
+  {tz:'④ 移動／刪除／縮放（ALT）',bz:'按住 ALT＋左鍵拖曳可以移動任何元素，垃圾桶在左側面板和信件之間，拖過去就刪除。圖片右下角有縮放把手，每個區塊也有「↕ 高度」把手。',
+   t:'④ Move / delete / resize (ALT)',b:'ALT + left-click drag moves any element — the bin sits between the panel and the email; drop an item on it to delete. / ALT + sol tık ile sürükleyerek her ögeyi taşıyın; silmek için çöp kutusuna bırakın. Images have a corner handle to resize; each section has an "↕ Height" handle.'},
+  {tz:'⑤ 版型',bz:'左側面板上方：先選版型（A 邀請函、B 大字報、C 媒合流程、D 個人信件，或舊版型 1／2），再選 EN 或 TR。點任何照片可以換圖；按一列右邊紫色的 ＋ 可以多加一項。每個版型和語言的編輯會分開保存。',
+   t:'⑤ Templates',b:'Top-left of the panel: pick a template (A Invitation, B Big date, C How it works, D Personal letter, or the old templates 1/2), then EN or TR. Click any photo to replace it; use the purple ＋ on a row to add another item. Each template and language keeps its own edits.'},
+  {tz:'⑥ 存檔／匯出',bz:'左側 5 格存檔會存到雲端（Firebase），換電腦也能讀回來。完成後用「下載 PNG」或「匯出 HTML」。隨時可以按 Ctrl+Z 復原。',
+   t:'⑥ Save / export',b:'The five slots on the left save to the cloud (Firebase) so you can reload them on another computer. When done, use "Download PNG" or "Export HTML". Undo anytime with Ctrl+Z.'}
 ];
 let onbIdx=0;
 function buildOnb(){let o=$('onbOverlay');if(o)return o;
@@ -1479,9 +1533,9 @@ function buildOnb(){let o=$('onbOverlay');if(o)return o;
   $('onbNext').onclick=()=>{if(onbIdx>=ONB_STEPS.length-1){closeOnb();}else{onbIdx++;renderOnb();}};
   return o;
 }
-function renderOnb(){const s=ONB_STEPS[onbIdx];$('onbT').textContent=s.t;$('onbB').textContent=s.b;
+function renderOnb(){const s=ONB_STEPS[onbIdx];$('onbT').textContent=U(s.tz,s.t);$('onbB').textContent=U(s.bz,s.b);$('onbSkip').textContent=U('略過','Skip');$('onbPrev').textContent=U('← 上一步','← Back');
   const d=$('onbDots');d.innerHTML='';ONB_STEPS.forEach((_,i)=>{const dot=document.createElement('span');dot.style.cssText='width:8px;height:8px;border-radius:50%;background:'+(i===onbIdx?'#E8552D':'#3a4152');d.appendChild(dot);});
-  $('onbPrev').style.visibility=onbIdx===0?'hidden':'visible';$('onbNext').textContent=onbIdx>=ONB_STEPS.length-1?'Start editing':'Next →';}
+  $('onbPrev').style.visibility=onbIdx===0?'hidden':'visible';$('onbNext').textContent=onbIdx>=ONB_STEPS.length-1?U('開始編輯','Start editing'):U('下一步 →','Next →');}
 function openOnb(){onbIdx=0;buildOnb().style.display='flex';renderOnb();}
 function closeOnb(){const o=$('onbOverlay');if(o)o.style.display='none';try{localStorage.setItem('t3_onb','1');}catch(e){}}
 $('btnHelp').onclick=openOnb;
