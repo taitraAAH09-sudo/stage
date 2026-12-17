@@ -11,6 +11,7 @@
     --o:#ff9f43; --o-l:#fff1e2; --o-d:#c86a12;
     --g:#2fbf8f; --g-l:#e2f7ef; --g-d:#1b8a64;
     --p:#8b6cf0; --p-l:#f0ebff; --p-d:#6247c9;
+    --k:#f2668b; --k-l:#ffe8ef; --k-d:#c23d63;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;
@@ -42,6 +43,7 @@
   .col[data-s=s2]{--c:var(--o);--l:var(--o-l);--d:var(--o-d)}
   .col[data-s=s3]{--c:var(--g);--l:var(--g-l);--d:var(--g-d)}
   .col[data-s=s4]{--c:var(--p);--l:var(--p-l);--d:var(--p-d)}
+  .col[data-s=s5]{--c:var(--k);--l:var(--k-l);--d:var(--k-d)}
   .colstack{display:flex;flex-direction:column;gap:24px;min-width:0}
   .ch{display:flex;align-items:center;gap:12px;background:var(--l);border-radius:20px;padding:10px 14px;margin-bottom:14px}
   .ch .emo{width:42px;height:42px;border-radius:14px;background:var(--c);display:grid;place-items:center;font-size:22px;box-shadow:0 4px 0 var(--d);flex:0 0 auto}
@@ -98,7 +100,7 @@
 <header>
   <div class="wrap hwrap">
     <div>
-      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V19</span></div>
+      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V20</span></div>
       <h1>今天要做哪一張？<span>👋</span></h1>
       <p class="intro">各表單獨立存檔，編輯需輸入同仁密碼；完成後可下載 PNG / HTML，供公告與新聞資料袋使用。</p>
     </div>
@@ -238,6 +240,22 @@
         <span class="go">→</span>
         <div class="sub">南一、南二場租算錢，模擬自動排攤位 <span class="en">Booth Planner</span></div>
         <div class="meta"><span class="st new">🆕 待試用</span><span class="tag">場租試算</span><span class="tag">自動排攤</span></div>
+      </a>
+    </div>
+    <p class="none">這區沒有符合的工具</p>
+  </section>
+
+  <!-- ⑤ 行政庶務 -->
+  <section class="col" data-s="s5">
+    <div class="ch"><span class="emo">🧾</span><div><h2>行政庶務</h2><small>Admin · 報銷</small></div><span class="cnt">1</span></div>
+    <div class="stack">
+      <a class="card" data-st="new" href="https://taitraaah09-sudo.github.io/booth/receipts">
+        <span class="newflag">NEW</span>
+        <span class="badge">🧾<b>帳</b></span>
+        <div class="ttl"><span class="num">16</span>報銷收據台</div>
+        <span class="go">→</span>
+        <div class="sub">手機拍收據直接上傳雲端，分資料夾、下載報銷 <span class="en">Receipt Snap</span></div>
+        <div class="meta"><span class="st new">🆕 待試用</span><span class="tag">手機拍照</span><span class="tag">雲端存檔</span></div>
       </a>
     </div>
     <p class="none">這區沒有符合的工具</p>
