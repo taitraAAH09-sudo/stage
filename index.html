@@ -86,6 +86,19 @@
   .divider{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:700;margin:4px 4px -2px}
   .divider::after{content:"";flex:1;border-top:2px dashed #e8e1d6}
 
+
+  /* 特殊連結：出口儀表板（不算工具，不參與篩選） */
+  .extra{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,var(--navy),#2f5ba3);color:#fff;border-radius:20px;padding:10px 12px 10px 14px;
+    box-shadow:0 5px 0 #10264a;transition:transform .18s cubic-bezier(.3,1.6,.6,1),box-shadow .18s;position:relative;overflow:hidden}
+  .extra::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#fff;opacity:.07;right:-30px;top:-60px}
+  .extra:hover{transform:translateY(-3px);box-shadow:0 8px 0 #10264a}
+  .extra:active{transform:translateY(2px);box-shadow:0 2px 0 #10264a}
+  .extra .ico{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+  .extra .t{font-size:15px;font-weight:800;line-height:1.25}
+  .extra .s{font-size:11.5px;opacity:.75}
+  .extra .lbl{margin-left:auto;background:#fff;color:var(--navy);font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 10px;white-space:nowrap;flex:0 0 auto}
+  .extra .arr{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 28px}
   footer span{display:inline-block;background:#fff;border-radius:99px;padding:7px 20px;border:2px solid #ece5da}
   .hide{display:none!important}
@@ -100,7 +113,7 @@
 <header>
   <div class="wrap hwrap">
     <div>
-      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V20</span></div>
+      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V21</span></div>
       <h1>今天要做哪一張？<span>👋</span></h1>
       <p class="intro">各表單獨立存檔，編輯需輸入同仁密碼；完成後可下載 PNG / HTML，供公告與新聞資料袋使用。</p>
     </div>
@@ -229,6 +242,13 @@
   </section>
 
   <div class="colstack">
+  <!-- ★ 特殊連結（不算工具） -->
+  <a class="extra" href="https://taitraaah09-sudo.github.io/booth/export" target="_blank" rel="noopener">
+    <span class="ico">📊</span>
+    <div><div class="t">台灣出口：賣什麼、賣去哪</div><div class="s">出口儀表板 · 資料自動更新 Export Dashboard</div></div>
+    <span class="lbl">參考資料</span>
+    <span class="arr">→</span>
+  </a>
   <!-- ④ 攤位規劃 -->
   <section class="col" data-s="s4">
     <div class="ch"><span class="emo">🧩</span><div><h2>攤位規劃</h2><small>Booth Planning · 南一／南二</small></div><span class="cnt">1</span></div>
