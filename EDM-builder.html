@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EDM Builder V11 · 中東採購媒合會 版型產生器</title>
+<title>EDM Builder V14 · 中東採購媒合會 版型產生器</title>
 <style>
 /* ===== 編輯器外殼 ===== */
 :root{--c1:#16305C;--c2:#6B2FA0;--c3:#2E6BE6;--c4:#ffffff;--ink:#1f2733;--dim:#5a6577;--line:#39414F}
@@ -33,6 +33,10 @@ body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-se
 .uibar h1{margin:0}
 .uilang{border:1px solid #39414F;background:#1c2433;color:#dfe6f2;border-radius:99px;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
 .uilang:hover{border-color:#E8552D;color:#fff}
+.themegrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.themegrid button{border:0;border-radius:8px;padding:10px 6px;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit;background:#2a3446;color:#cdd6e6;display:flex;align-items:center;justify-content:center;gap:7px}
+.themegrid button i{width:16px;height:16px;border-radius:4px;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+.themegrid button.on{background:#E8552D;color:#fff}
 /* Firebase 三格 */
 .slot{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .slot button.save{flex:0 0 54px;border:0;border-radius:7px;padding:8px 0;font-weight:800;font-size:12px;cursor:pointer;background:#2563c8;color:#fff}
@@ -289,6 +293,104 @@ img{display:block}
 .t6-info small{display:block;font-size:10.5px;font-weight:800;color:#8a7fb0;letter-spacing:.1em}
 .t6-foot{text-align:center;font-size:11.5px;color:#8a94a6;line-height:1.7;padding:20px 40px 26px}
 
+/* ===== 版型 E：預告式 Save the Date ===== */
+.t7-top{background:#13294b;color:#fff;text-align:center;padding:34px 40px 30px}
+.t7-label{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.3em;color:#E8552D;border:2px solid #E8552D;border-radius:99px;padding:5px 16px}
+.t7-cal{width:160px;margin:22px auto 18px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.t7-mon{background:#E8552D;color:#fff;font-size:18px;font-weight:900;letter-spacing:.2em;padding:8px 0}
+.t7-day{color:#13294b;font-size:76px;font-weight:900;line-height:1;padding:10px 0 2px}
+.t7-dow{color:#8a94a6;font-size:13px;font-weight:800;letter-spacing:.15em;padding:0 0 12px}
+.t7-h2{font-size:26px;line-height:1.25;font-weight:800;margin:0 0 8px}
+.t7-where{font-size:14.5px;color:#b8c4d6;margin:0}
+.t7-strip{width:100%;height:200px;overflow:hidden}
+.t7-strip img{width:100%;height:100%;object-fit:cover}
+.t7-pad{padding:30px 44px 10px;text-align:center}
+.t7-p{font-size:16px;line-height:1.7;color:#3a4454;margin:0 0 20px}
+.t7-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+.t7-chips span{background:#f1f4f9;color:#13294b;font-size:13px;font-weight:700;border-radius:99px;padding:7px 14px}
+.t7-btn{display:inline-block;background:#E8552D;color:#fff;font-weight:800;font-size:16px;text-decoration:none;padding:15px 30px;border-radius:6px}
+.t7-sub{font-size:13px;color:#8a94a6;margin:12px 0 0}
+.t7-sub a{color:#13294b;font-weight:700;text-decoration:underline}
+.t7-soon{margin:26px 44px 0;border-top:1px dashed #cfd6e2;padding:18px 0 28px;text-align:center;font-size:13px;color:#5a6577;line-height:1.6}
+.t7-foot{background:#f5f7fa;font-size:11px;color:#8a94a6;text-align:center;padding:16px 40px;line-height:1.7}
+
+/* ===== 版型 F：來台看展邀請 ===== */
+.t9-head{background:linear-gradient(135deg,#13294b,#1f4d8f);color:#fff;padding:30px 40px 28px}
+.t9-kick{font-size:12px;font-weight:900;letter-spacing:.2em;color:#ffcf5a}
+.t9-h2{font-size:28px;line-height:1.2;font-weight:900;margin:8px 0 10px}
+.t9-p{font-size:14.5px;line-height:1.65;color:#c9d5e8;margin:0}
+.t9-pad{padding:26px 40px}
+.t9-h3{font-size:18px;font-weight:900;color:#13294b;margin:0 0 14px}
+.t9-shows{display:flex;flex-direction:column;gap:12px}
+.t9-show{display:flex;gap:16px;align-items:center;border:1.5px solid #e1e6ee;border-radius:12px;padding:14px 16px}
+.t9-date{flex:0 0 84px;width:84px;text-align:center;border-radius:10px;overflow:hidden;background:#f3f6fb}
+.t9-mon{background:#E8552D;color:#fff;font-size:12px;font-weight:900;letter-spacing:.15em;padding:4px 0}
+.t9-days{font-size:22px;font-weight:900;color:#13294b;padding:8px 0 2px;line-height:1}
+.t9-yr{font-size:11px;font-weight:800;color:#8a94a6;padding:0 0 7px}
+.t9-sx{flex:1;min-width:0}
+.t9-sx b{display:block;font-size:16px;color:#13294b;line-height:1.3}
+.t9-sx span{display:block;font-size:12.5px;color:#5a6577;margin-top:2px}
+.t9-sx p{font-size:13px;line-height:1.5;color:#3a4454;margin:6px 0 4px}
+.t9-sx a{font-size:12.5px;font-weight:800;color:#1f4d8f;text-decoration:underline}
+.t9-perks{background:#fff8ec;border:1.5px solid #f3dfb8;border-radius:12px;padding:18px 20px}
+.t9-perks ul{margin:0;padding:0}
+.t9-perks li{list-style:none;font-size:14px;line-height:1.6;color:#3a4454;padding-left:30px;position:relative;margin-bottom:10px}
+.t9-perks li:last-child{margin-bottom:0}
+.t9-perks li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#E8552D;color:#fff;font-size:12px;font-weight:800;text-align:center;line-height:20px}
+.t9-perks li b{color:#13294b}
+.t9-note{font-size:11.5px;color:#8a94a6;margin:10px 0 0}
+.t9-steps{display:flex;gap:10px}
+.t9-step{flex:1;text-align:center;background:#f3f6fb;border-radius:12px;padding:16px 10px}
+.t9-n{width:34px;height:34px;border-radius:50%;margin:0 auto 8px;background:#13294b;color:#fff;font-weight:900;font-size:16px;line-height:34px;text-align:center}
+.t9-step b{display:block;font-size:13.5px;color:#13294b;margin-bottom:4px}
+.t9-step p{font-size:12px;line-height:1.5;color:#5a6577;margin:0}
+.t9-cta{text-align:center;padding:4px 40px 26px}
+.t9-dead{display:inline-block;background:#fdeee9;color:#b23a17;font-size:13px;font-weight:800;border-radius:99px;padding:7px 16px;margin-bottom:14px}
+.t9-btn{display:inline-block;background:#E8552D;color:#fff;font-weight:800;font-size:16px;text-decoration:none;padding:15px 32px;border-radius:6px}
+.t9-sig{font-size:13px;line-height:1.6;color:#4a5566;padding:0 40px 26px}
+.t9-sig b{color:#13294b;font-size:14px}
+.t9-foot{background:#13294b;color:#b8c4d6;font-size:11.5px;line-height:1.7;padding:20px 40px;text-align:center}
+
+/* ===== 配色：淺色系列（.th-light）===== */
+.page.th-light .t4-foot{background:#f1f4f9;color:#5a6577}
+.page.th-light .t4-foot b{color:#13294b}
+.page.th-light .t5-hero{background:#fbf7ee;color:#0d1b2e}
+.page.th-light .t5-hero>img.t5-bg{opacity:.22;filter:grayscale(.2)}
+.page.th-light .t5-shade{background:linear-gradient(90deg,rgba(251,247,238,.97) 40%,rgba(251,247,238,.6))}
+.page.th-light .t5-day{color:#e08a00}
+.page.th-light .t5-mon small{color:#7a8594}
+.page.th-light .t5-p{color:#4a5566}
+.page.th-light .t5-stats{background:#fff;border-top:1px solid #ece6d6;border-bottom:1px solid #ece6d6}
+.page.th-light .t5-band{background:#f3f0fb;color:#1f2040}
+.page.th-light .t5-band h3{color:#1f2040}
+.page.th-light .t5-btn2{background:var(--c2);color:#fff}
+.page.th-light .t5-foot{background:#f1f4f9;color:#5a6577}
+.page.th-light .t5-foot b{color:#0d1b2e}
+.page.th-light .t6-top{background:#f3f0fb}
+.page.th-light .t7-top{background:#f4f6fb;color:#13294b}
+.page.th-light .t7-where{color:#5a6577}
+.page.th-light .t7-cal{box-shadow:0 6px 18px rgba(19,41,75,.14);border:1px solid #e1e6ee}
+.page.th-light .t9-head{background:#eef3fb;color:#13294b}
+.page.th-light .t9-kick{color:#E8552D}
+.page.th-light .t9-p{color:#4a5566}
+.page.th-light .t9-foot{background:#f1f4f9;color:#5a6577}
+
+/* ===== 配色：深色系列（.th-dark）— C、D 本來偏淺，深色時加深開場與頁尾 ===== */
+.page.th-dark .t6-top{background:#1f1640}
+.page.th-dark .t6-title{background:#1f1640;padding-bottom:30px}
+.page.th-dark .t6-small{color:#c6a8ff}
+.page.th-dark .t6-h2{color:#fff}
+.page.th-dark .t6-p{color:#c9c2e6}
+.page.th-dark .t6-pills span{background:rgba(255,255,255,.12);color:#fff}
+.page.th-dark .t6-cta{background:#1f1640}
+.page.th-dark .t6-links{color:#c9c2e6}
+.page.th-dark .t6-links a{color:#fff}
+.page.th-dark .t6-foot{background:#160f30;color:#9d95bd}
+.page.th-dark .t3-head{background:#13294b;padding:18px 48px}
+.page.th-dark .t3-org{color:#fff}
+.page.th-dark .t3-mark{background:#c8992f}
+.page.th-dark .t3-foot{background:#13294b;color:#b8c4d6}
+
 /* ===== 編輯輔助 ===== */
 .sec{position:relative}
 /* 編輯時每個區塊有淡邊界，方便單獨辨識與縮放；Export時移除 */
@@ -369,19 +471,26 @@ body.exporting .secResize,body.exporting .imgRz,body.exporting .imgH,body.export
 <body>
 <div class="app">
   <aside class="side">
-    <div class="uibar"><h1><span class="verBadge" id="verBadge">V11</span>EDM <span>Builder</span></h1><button type="button" id="btnUILang" class="uilang">🌐 English</button></div>
+    <div class="uibar"><h1><span class="verBadge" id="verBadge">V14</span>EDM <span>Builder</span></h1><button type="button" id="btnUILang" class="uilang">🌐 English</button></div>
     <div class="tip" data-u="sub"></div>
 
     <h5 data-u="hTpl"></h5>
     <div class="langgrid tplgrid">
-      <span class="tl" data-u="tA"></span><button type="button" data-tpl="4" data-lang="en">EN</button><button type="button" data-tpl="4" data-lang="tr">TR</button>
+      <span class="tl" data-u="tE"></span><button type="button" data-tpl="7" data-lang="en">EN</button><button type="button" data-tpl="7" data-lang="tr">TR</button>
+      <span class="tl" data-u="tA"></span><button type="button" class="on" data-tpl="4" data-lang="en">EN</button><button type="button" data-tpl="4" data-lang="tr">TR</button>
       <span class="tl" data-u="tB"></span><button type="button" data-tpl="5" data-lang="en">EN</button><button type="button" data-tpl="5" data-lang="tr">TR</button>
       <span class="tl" data-u="tC"></span><button type="button" data-tpl="6" data-lang="en">EN</button><button type="button" data-tpl="6" data-lang="tr">TR</button>
       <span class="tl" data-u="tD"></span><button type="button" data-tpl="3" data-lang="en">EN</button><button type="button" data-tpl="3" data-lang="tr">TR</button>
-      <span class="tl old" data-u="t1"></span><button type="button" class="on" data-tpl="1" data-lang="en">EN</button><button type="button" data-tpl="1" data-lang="tr">TR</button>
-      <span class="tl old" data-u="t2"></span><button type="button" data-tpl="2" data-lang="en">EN</button><button type="button" data-tpl="2" data-lang="tr">TR</button>
+      <span class="tl" data-u="tF"></span><button type="button" data-tpl="9" data-lang="en">EN</button><button type="button" data-tpl="9" data-lang="tr">TR</button>
     </div>
     <p class="tip" data-u="tplTip"></p>
+
+    <h5 data-u="hTheme"></h5>
+    <div class="themegrid">
+      <button type="button" data-theme="dark" data-u="thDark"></button>
+      <button type="button" data-theme="light" data-u="thLight"></button>
+    </div>
+    <p class="tip" data-u="themeTip"></p>
 
     <h5 data-u="hSlots"></h5>
     <div id="slots"></div>
@@ -508,7 +617,7 @@ const page=document.getElementById('page');
 const $=id=>document.getElementById(id);
 
 /* ---------- 版本號（每次改版 +1）---------- */
-const APP_VER='V11';
+const APP_VER='V14';
 try{document.title='EDM Builder '+APP_VER+' · 中東採購媒合會 版型產生器';}catch(e){}
 
 /* =========================================================
@@ -526,16 +635,17 @@ const UI_TXT={
   tB:['B · 大字報式<em>巨大日期＋數字＋議程</em>','B · Big date<em>Huge date, key numbers, programme</em>'],
   tC:['C · 媒合流程式<em>三步驟說明怎麼參加</em>','C · How it works<em>3 steps to join</em>'],
   tD:['D · 個人信件式<em>信件＋參展公司介紹</em>','D · Personal letter<em>Letter + company profiles</em>'],
-  t1:['舊版型 1<em>原信件</em>','Old template 1<em>Original email</em>'],
-  t2:['舊版型 2<em>PDF 第 7–9 頁</em>','Old template 2<em>PDF pages 7–9</em>'],
-  tplTip:['每個版型都有英文（EN）和土耳其文（TR）。切換時各版型與各語言的編輯內容會分開保留。','Every template comes in English (EN) and Turkish (TR). Your edits are kept separately for each template and language.'],
+  tE:['E · 預告式<em>Save the Date，活動前 4–6 週先寄</em>','E · Save the date<em>Teaser, send 4–6 weeks ahead</em>'],
+  tF:['F · 來台看展邀請<em>台北國際專業展＋採購洽談，多檔展一次介紹</em>','F · Visit Taiwan shows<em>Taipei trade shows + sourcing meetings</em>'],
+  tplTip:['照寄送順序排：E 先預告 → A／B／C／F 正式邀請 → D 個人追蹤。邀請買主來台看展用 E 和 F。每個版型都有英文（EN）和土耳其文（TR），編輯內容會分開保留。','In sending order: E teaser → A/B/C/F invitation → D personal follow-up. For inviting buyers to Taipei shows, use E and F. Every template comes in English (EN) and Turkish (TR); your edits are kept separately.'],
   hSlots:['雲端存檔紀錄（Firebase · 5 格）','Cloud saves (Firebase · 5 slots)'],
   slotTip:['存檔會記錄名稱、時間與當時的版型／語言（例：A·EN、D·TR）。✕ 需兩次確認才會清空。','Each save records its name, time and template/language (e.g. A·EN, D·TR). ✕ asks twice before clearing a slot.'],
   hKV:['主視覺 KV','Hero KV image'],
   drop:['點一下或拖曳上傳 KV<br>JPG / PNG<span class="dHint">建議 1200×678px（JPG / PNG）</span>','Click or drag to upload the KV<br>JPG / PNG<span class="dHint">Recommended 1200×678px (JPG / PNG)</span>'],
   hSizes:['圖片建議尺寸','Recommended image sizes'],
-  sizes:['主視覺 KV　<b>1200×678</b><br>商洽照片　<b>寬 1200</b>（高度不限）<br>產業類別圖　<b>600×450</b><br>底部橫幅　<b>1200×390</b><br>版型2 四宮格　<b>600×300</b><br>版型2 卡片小圖　<b>200×200</b><br>D 產品照片　<b>300×224</b>／公司 Logo　<b>160×52</b><br>A 產業小圖　<b>260×172</b>／活動照片　<b>520×300</b><br>B 開場背景　<b>1200×700</b>／產業卡片　<b>360×200</b><br>C 產業圖　<b>340×300</b><br><span style="opacity:.7">＊皆為顯示尺寸的 2 倍，手機高解析螢幕才不會糊。滑到圖片上也會顯示建議尺寸。</span>',
-         'Hero KV　<b>1200×678</b><br>Meeting photos　<b>1200 wide</b> (any height)<br>Industry images　<b>600×450</b><br>Bottom banner　<b>1200×390</b><br>Template 2 tiles　<b>600×300</b><br>Template 2 card images　<b>200×200</b><br>D product photo　<b>300×224</b> / company logo　<b>160×52</b><br>A industry thumbnail　<b>260×172</b> / event photo　<b>520×300</b><br>B opening background　<b>1200×700</b> / industry card　<b>360×200</b><br>C industry image　<b>340×300</b><br><span style="opacity:.7">* All twice the display size so they stay sharp on high-resolution phone screens. Hover over an image to see its size too.</span>'],
+  sizes:['主視覺 KV　<b>1200×678</b><br>A 產業小圖　<b>260×172</b>／活動照片　<b>520×300</b><br>B 開場背景　<b>1200×700</b>／產業卡片　<b>360×200</b><br>B 底部橫幅　<b>1200×390</b><br>C 產業圖　<b>340×300</b><br>D 產品照片　<b>300×224</b>／公司 Logo　<b>160×52</b><br>E 預告橫幅　<b>1200×400</b><br>F 開場橫幅　<b>1200×390</b><br><span style="opacity:.7">＊皆為顯示尺寸的 2 倍，手機高解析螢幕才不會糊。滑到圖片上也會顯示建議尺寸。</span>',
+         'Hero KV　<b>1200×678</b><br>A industry thumbnail　<b>260×172</b> / event photo　<b>520×300</b><br>B opening background　<b>1200×700</b> / industry card　<b>360×200</b><br>B bottom banner　<b>1200×390</b><br>C industry image　<b>340×300</b><br>D product photo　<b>300×224</b> / company logo　<b>160×52</b><br>E teaser banner　<b>1200×400</b><br>F opening banner　<b>1200×390</b><br><span style="opacity:.7">* All twice the display size so they stay sharp on high-resolution phone screens. Hover over an image to see its size too.</span>'],
+
   hColors:['顏色（先點一個元素）','Colors (click an element first)'],
   cText:['文字','Text'], cBg:['背景','Background'],
   cApply:['✓ 套用','✓ Apply'], cClear:['✕ 清除','✕ Clear'],
@@ -548,6 +658,10 @@ const UI_TXT={
   png:['🖼 下載 PNG','🖼 Download PNG'], html:['⬇ 匯出 HTML（單檔）','⬇ Export HTML (single file)'],
   hOther:['其他','Other'],
   help:['❓ 再看一次教學','❓ Show tutorial again'], reset:['🔄 重設版型','🔄 Reset template'],
+  hTheme:['配色','Color theme'],
+  thDark:['<i style="background:#13294b"></i>深色','<i style="background:#13294b"></i>Dark'],
+  thLight:['<i style="background:#f4f6fb"></i>淺色','<i style="background:#f4f6fb"></i>Light'],
+  themeTip:['每個版型都可以切深色或淺色，只換開場、按鈕區和頁尾的底色，文字內容不變。','Every template can be dark or light. Only the opening, button band and footer backgrounds change; your text stays the same.'],
   fsSize:['字級','Size'], fsCopy:['⧉ 複製','⧉ Copy']
 };
 function applyUILang(){
@@ -698,8 +812,33 @@ function buildTPL6(){
     +'<div class="t6-info">'+E('div','','c20')+E('div','','c21')+E('div','','c22')+E('div','','c23')+'</div></div>')
   +SEC('t6foot','Footer','    '+E('div','t6-foot','c24'));
 }
-const TPL_BUILD={1:()=>TPL1_HTML,2:()=>buildTPL2(),3:()=>buildTPL3(),4:()=>buildTPL4(),5:()=>buildTPL5(),6:()=>buildTPL6()};
-const TPL_NAME={1:'舊1',2:'舊2',3:'D',4:'A',5:'B',6:'C'};
+function buildTPL7(){
+  return SEC('t7top','Save the Date','    <div class="t7-top">'+E('span','t7-label','e0')
+    +'<div class="t7-cal">'+E('div','t7-mon','e1')+E('div','t7-day','e2')+E('div','t7-dow','e3')+'</div>'
+    +E('div','t7-h2','e4')+E('p','t7-where','e5')+'</div>')
+  +SEC('t7strip','Teaser Banner','    <div class="t7-strip"><img src="'+ASSETS.ph1+'" alt=""></div>')
+  +SEC('t7body','Teaser Text','    <div class="t7-pad">'+E('p','t7-p','e6')+E('div','t7-chips','e7')+E('a','t7-btn','e8')+E('p','t7-sub','e9')+'</div>')
+  +SEC('t7soon','Coming Soon','    '+E('div','t7-soon','e10'))
+  +SEC('t7foot','Footer','    '+E('div','t7-foot','e11'));
+}
+function t9Show(i){const b=2+i*7;
+  return '<div class="t9-show"><div class="t9-date">'+E('div','t9-mon','g'+b)+E('div','t9-days','g'+(b+1))+E('div','t9-yr','g'+(b+2))+'</div>'
+    +'<div class="t9-sx">'+E('b','','g'+(b+3))+E('span','','g'+(b+4))+E('p','','g'+(b+5))+E('a','','g'+(b+6))+'</div></div>';}
+function buildTPL9(){
+  return SEC('banner','Opening Banner','    <div class="banner"><img src="'+ASSETS.banner+'" alt=""></div>')
+  +SEC('t9head','Invitation','    <div class="t9-head">'+E('div','t9-kick','g0')+E('div','t9-h2','g1')+E('p','t9-p','g23')+'</div>')
+  +SEC('t9shows','Shows','    <div class="t9-pad">'+E('div','t9-h3','g24')+'<div class="t9-shows">'+t9Show(0)+t9Show(1)+t9Show(2)+'</div></div>')
+  +SEC('t9perks','Buyer Support','    <div class="t9-pad" style="padding-top:0">'+E('div','t9-h3','g25')+'<div class="t9-perks"><ul>'+E('li','','g26')+E('li','','g27')+E('li','','g28')+'</ul>'+E('p','t9-note','g29')+'</div></div>')
+  +SEC('t9steps','How To Apply','    <div class="t9-pad" style="padding-top:0">'+E('div','t9-h3','g30')+'<div class="t9-steps">'
+    +'<div class="t9-step"><div class="t9-n">1</div>'+E('b','','g31')+E('p','','g32')+'</div>'
+    +'<div class="t9-step"><div class="t9-n">2</div>'+E('b','','g33')+E('p','','g34')+'</div>'
+    +'<div class="t9-step"><div class="t9-n">3</div>'+E('b','','g35')+E('p','','g36')+'</div></div></div>')
+  +SEC('t9cta','Apply','    <div class="t9-cta">'+E('div','t9-dead','g37')+'<br>'+E('a','t9-btn','g38')+'</div>')
+  +SEC('t9sig','Signature','    '+E('div','t9-sig','g39'))
+  +SEC('t9foot','Footer','    '+E('div','t9-foot','g40'));
+}
+const TPL_BUILD={1:()=>TPL1_HTML,2:()=>buildTPL2(),3:()=>buildTPL3(),4:()=>buildTPL4(),5:()=>buildTPL5(),6:()=>buildTPL6(),7:()=>buildTPL7(),9:()=>buildTPL9()};
+const TPL_NAME={1:'舊1',2:'舊2',3:'D',4:'A',5:'B',6:'C',7:'E',8:'舊F',9:'F'};
 function tplTag(t,l){return (TPL_NAME[+t]||t)+'·'+((l==='tr')?'TR':'EN');}
 
 /* ---------- 工具：顏色轉 rgb（給 PNG 用）---------- */
@@ -732,7 +871,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 
 /* ---------- 自動保存 ---------- */
 let _t;function persist(){clearTimeout(_t);_t=setTimeout(async()=>{
-  const snap={html:cleanForSave(), css:['--c1','--c2','--c3','--c4'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()), tpl:curTpl, lang:curLang, snaps:tplSnap, edits:userEdits};
+  const snap={html:cleanForSave(), css:['--c1','--c2','--c3','--c4'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()), tpl:curTpl, lang:curLang, theme:curTheme, snaps:tplSnap, edits:userEdits};
   try{await idbSet('draft',snap);}catch(e){}
 },400);}
 page.addEventListener('input',()=>{persist();pushHistory();});
@@ -776,7 +915,7 @@ function addSecResize(sec){
 }
 
 /* ---------- 區塊工具（複製/縮放/刪除）---------- */
-const BLK_SEL='.info,.meta,.org,.lead,.pillars,.pillars .h,.pillars .ps p,.regbar,.reg2,.gcard,.twocards,.look-t,.cat,.darkinfo,.card3,.t2-tile,.t2-card,.t2-cards,.t2-blk,.t2-cta,.t2-lead,.t2-h1,.imgHold,.t3-co,.t3-box,.t3-sig,.t3-ps,.t3-cta,.t3-more,.t4-row,.t4-ticket,.t4-contact,.t4-cta,.t5-card,.t5-cards,.t5-ag,.t5-stats,.t5-quote,.t6-step,.t6-steps,.t6-ic,.t6-why,.t6-info';
+const BLK_SEL='.info,.meta,.org,.lead,.pillars,.pillars .h,.pillars .ps p,.regbar,.reg2,.gcard,.twocards,.look-t,.cat,.darkinfo,.card3,.t2-tile,.t2-card,.t2-cards,.t2-blk,.t2-cta,.t2-lead,.t2-h1,.imgHold,.t3-co,.t3-box,.t3-sig,.t3-ps,.t3-cta,.t3-more,.t4-row,.t4-ticket,.t4-contact,.t4-cta,.t5-card,.t5-cards,.t5-ag,.t5-stats,.t5-quote,.t6-step,.t6-steps,.t6-ic,.t6-why,.t6-info,.t7-cal,.t7-soon,.t9-show,.t9-perks,.t9-steps,.t9-step,.t9-dead';
 /* 橫向並排的容器：在裡面的項目按「⧉ 複製」時，複製的是整排並放到下一排，
    而不是硬塞成同一排的第 4 張（TAITRA 要的是往下長，不是往右擠）。 */
 const HROW_SEL='.t2-cards,.twocards,.t5-cards,.t6-steps,.t6-ind,.t6-why';
@@ -848,6 +987,7 @@ const IMG_HINTS=[
   {sel:'.t4-photos',name:'活動照片',nameEn:'Event photo',     w:520,  h:300},
   {sel:'.t5-hero',  name:'開場背景',nameEn:'Opening background',     w:1200, h:700},
   {sel:'.t5-card',  name:'產業卡片',nameEn:'Industry card',     w:360,  h:200},
+  {sel:'.t7-strip', name:'預告橫幅', nameEn:'Teaser banner', w:1200, h:400},
   {sel:'.t6-ic',    name:'產業圖',nameEn:'Industry image',       w:340,  h:300}
 ];
 function hintFor(img){
@@ -891,7 +1031,7 @@ function bindImages(){
     const box=img.parentElement;
     box.dataset.imgbound='1';   /* 只作為 initAll 清理用的標記，不再拿來擋重新綁定 */box.classList.add('sizable');
     if(getComputedStyle(box).position==='static')box.style.position='relative';
-    const isKV=box.id==='kvbox'||img.closest('.kv-wrap')||img.closest('.banner')||box.classList.contains('t2-tile')||box.classList.contains('t5-hero')||box.classList.contains('t6-ic');
+    const isKV=box.id==='kvbox'||img.closest('.kv-wrap')||img.closest('.banner')||box.classList.contains('t2-tile')||box.classList.contains('t5-hero')||box.classList.contains('t6-ic')||box.classList.contains('t7-strip');
     /* 點圖片換照片 */
     img.style.cursor='pointer';
     const hint=hintFor(img);
@@ -1033,7 +1173,8 @@ const ADD_ROWS=[
   {sel:'.t4-row',   label:'＋ 複製這一個產業往下 / Duplicate this item'},
   {sel:'.t5-cards', label:'＋ 複製整排卡片（3 張）往下 / Duplicate this row'},
   {sel:'.t5-ag',    label:'＋ 複製這一行議程往下 / Duplicate this line'},
-  {sel:'.t6-ind',   label:'＋ 複製整排產業圖往下 / Duplicate this row'}
+  {sel:'.t6-ind',   label:'＋ 複製整排產業圖往下 / Duplicate this row'},
+  {sel:'.t9-show',  label:'＋ 複製這一檔展覽往下 / Duplicate this show'}
 ];
 const ADD_SEL=ADD_ROWS.map(r=>r.sel).join(',');
 
@@ -1057,7 +1198,7 @@ function duplicateRow(row){
   if(!row||!row.parentNode)return;
   const c=rekeyClone(scrubClone(row.cloneNode(true)));
   c.style.position='';                       /* 讓 addRowButtons 重新設定 */
-  if(!['imgHold','cat','t3-co','t4-row','t5-ag'].some(k=>c.classList.contains(k))&&!c.style.marginTop)c.style.marginTop='12px';
+  if(!['imgHold','cat','t3-co','t4-row','t5-ag','t9-show'].some(k=>c.classList.contains(k))&&!c.style.marginTop)c.style.marginTop='12px';
   row.parentNode.insertBefore(c,row.nextSibling);
   initAll();persist();pushHistory();
   try{c.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
@@ -1153,7 +1294,7 @@ $('btnHTML').onclick=()=>{
   clone.querySelectorAll('[data-has-resize]').forEach(e=>e.removeAttribute('data-has-resize'));
   const css=document.querySelector('style').textContent.split('/* ===== 頁面樣式（來自骨架）===== */')[1].split('/* ===== 編輯輔助 ===== */')[0];
   const root=':root{'+['--c1','--c2','--c3','--c4','--ink','--dim'].map(v=>v+':'+getComputedStyle(document.documentElement).getPropertyValue(v).trim()).join(';')+'}';
-  const doc='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taiwan Trade Mission</title><style>*{box-sizing:border-box}body{margin:0;background:#e9edf2;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}'+root+css+'.page{width:600px;max-width:100%;margin:0 auto;background:#fff;overflow:hidden}</style></head><body><div class="page">'+clone.innerHTML+'</div></body></html>';
+  const doc='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taiwan Trade Mission</title><style>*{box-sizing:border-box}body{margin:0;background:#e9edf2;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}'+root+css+'.page{width:600px;max-width:100%;margin:0 auto;background:#fff;overflow:hidden}</style></head><body><div class="page th-'+curTheme+'">'+clone.innerHTML+'</div></body></html>';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download='EDM.html';a.click();
 };
 
@@ -1172,7 +1313,7 @@ let fbDB=null,slotMeta={};
 const slotsEl=$('slots');
 function slotTag(m){
   if(!m||!m.at)return '';
-  return tplTag(+m.tpl||1,m.lang);
+  return tplTag(+m.tpl||1,m.lang)+(m.theme==='light'?U('·淺','·Light'):'');
 }
 function renderSlots(){
   slotsEl.innerHTML='';
@@ -1224,7 +1365,7 @@ async function saveSlot(i){
   if(!name){name=prompt(U('第 '+i+' 格的名稱（名稱／活動）：','Name for slot '+i+' (name / event):'),'')||'';name=name.trim();row.querySelector('input').value=name;}
   if(slotMeta[i]&&(slotMeta[i].html)&&!confirm(U('第 '+i+' 格「'+(slotMeta[i].name||'未命名')+'」已有內容，要覆蓋嗎？','Slot '+i+' "'+(slotMeta[i].name||'Untitled')+'" already has content. Overwrite it?')))return;
   const css=['--c1','--c2','--c3','--c4'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
-  try{await fbDB.db.ref(FB_PATH+'/'+i).set({name,at:new Date().toLocaleString('zh-TW'),html:cleanForSave(),css,tpl:curTpl,lang:curLang});alert(U('已存到第 '+i+' 格'+(name?'：'+name:''),'Saved to slot '+i+(name?': '+name:''))+'（'+tplTag(curTpl,curLang)+'）');}
+  try{await fbDB.db.ref(FB_PATH+'/'+i).set({name,at:new Date().toLocaleString('zh-TW'),html:cleanForSave(),css,tpl:curTpl,lang:curLang,theme:curTheme});alert(U('已存到第 '+i+' 格'+(name?'：'+name:''),'Saved to slot '+i+(name?': '+name:''))+'（'+tplTag(curTpl,curLang)+'）');}
   catch(e){alert(U('存檔失敗：','Save failed: ')+e.message);}
 }
 async function loadSlot(i){
@@ -1234,7 +1375,8 @@ async function loadSlot(i){
     if(!o||!o.html){ /* 舊路徑相容 */ try{const s2=await fbDB.db.ref(FB_PATH_OLD+'/'+i).get();const o2=s2.val();if(o2&&o2.html)o=o2;}catch(e2){} }
     if(!o||!o.html){alert(U('這一格是空的。','This slot is empty.'));return;}
     page.innerHTML=o.html;if(o.css)['--c1','--c2','--c3','--c4'].forEach((v,k)=>{if(o.css[k])document.documentElement.style.setProperty(v,o.css[k]);});
-    if(o.tpl)curTpl=+o.tpl;if(o.lang)curLang=o.lang;paintTplBtns();
+    if(o.tpl)curTpl=+o.tpl;if(o.lang)curLang=o.lang;paintTplBtns();applyTheme(o.theme||'dark');
+    if(curTpl<3||curTpl===8)alert(U('這格存的是已下架的舊版型，內容照樣讀進來；版型按鈕已下架，切到其他版型後就回不去了。','This slot uses a retired template. It has been loaded as saved, but once you switch templates you cannot come back to it.'));
     initAll();persist();pushHistory();alert(U('已讀取第 '+i+' 格','Loaded slot '+i)+(o.name?': '+o.name:''));}
   catch(e){alert(U('讀取失敗：','Load failed: ')+e.message);}
 }
@@ -1462,8 +1604,82 @@ Object.assign(DICT.tr,{
   c24:"Organizatör: Tayvan Dış Ticareti Geliştirme Konseyi (TAITRA)<br>Tayvan Ticaret Merkezi İstanbul · istanbul@taitra.org.tw · Abonelikten çık"
 });
 
+/* ---- 版型 E／F 文案（台北國際專業展邀請買主）---- */
+Object.assign(DICT.en,{
+  e0:"SAVE THE DATE", e1:"MAR", e2:"24", e3:"WED · 2027",
+  e4:"TAIPEI CYCLE 2027<br>Taipei, Taiwan",
+  e5:"24 – 27 March 2027 · Taipei Nangang Exhibition Center",
+  e6:"Asia's leading cycling trade show returns to Taipei. Turkish buyers are invited to visit the show and join pre-arranged 1:1 sourcing meetings with Taiwanese suppliers. Mark your calendar — the full invitation with buyer support details will follow soon.",
+  e7:"<span>🚲 Bicycles &amp; E-bikes</span><span>⚙️ Parts &amp; Components</span><span>🧢 Accessories &amp; Gear</span>",
+  e8:"Pre-register as a buyer →",
+  e9:"Or simply reply to this email and we'll keep you on the buyer list.",
+  e10:"The full invitation with buyer support details will be sent in a few weeks.<br>Questions? Osman GEDIK · +90 (212) 290 40 00 · osman@taitra.org.tw",
+  e11:"Organized by Taiwan External Trade Development Council (TAITRA) · Taiwan Trade Center Istanbul<br>Eski Büyükdere Cad., Meydan Sok No:3 Veko Giz Plaza, Kat:13, Maslak, Istanbul · Unsubscribe",
+
+  g0:"TAIWAN BUYER INVITATION 2027",
+  g1:"Visit Taiwan's Leading Trade Shows in Taipei",
+  g23:"Meet hundreds of Taiwanese manufacturers at Taipei Nangang Exhibition Center and join pre-arranged 1:1 sourcing meetings during the shows.",
+  g24:"Shows you can visit",
+  g2:"MAR", g3:"24–27", g4:"2027", g5:"TAIPEI CYCLE 2027", g6:"Taipei Nangang Exhibition Center, Halls 1 &amp; 2", g7:"Bicycles, e-bikes, parts, components and accessories.", g8:"Show website →",
+  g9:"APR", g10:"13–16", g11:"2027", g12:"TAIPEI AMPA &amp; E-Mobility Taiwan 2027", g13:"Taipei Nangang Exhibition Center, Hall 1", g14:"Auto &amp; motorcycle parts, vehicle electronics, EV and smart mobility.", g15:"Show website →",
+  g16:"[MON]", g17:"[DD]", g18:"2027", g19:"[Show name / Sourcing meetings]", g20:"[Venue]", g21:"[One line about the show or the 1:1 sourcing meetings]", g22:"Details →",
+  g25:"Support for qualified buyers",
+  g26:"<b>1:1 sourcing meetings</b> — we pre-arrange meetings with suppliers that match what you source.",
+  g27:"<b>[Accommodation support]</b> — [number of hotel nights / conditions].",
+  g28:"<b>[Buyer services]</b> — [fast-track badge, buyer lounge, interpreter, etc.].",
+  g29:"* Support is limited and subject to TAITRA's review of each application.",
+  g30:"How to apply",
+  g31:"Apply online", g32:"Fill in the buyer form and tell us what you source.",
+  g33:"Get confirmed", g34:"We review your application and confirm your support.",
+  g35:"Meet in Taipei", g36:"Visit the show and meet your matched suppliers.",
+  g37:"⏰ Application deadline: [DD Month 2027]",
+  g38:"Apply as a buyer →",
+  g39:"With best regards,<br><b>Osman GEDIK</b><br>Taiwan Trade Center Istanbul · +90 (212) 290 40 00 · osman@taitra.org.tw",
+  g40:"Taiwan External Trade Development Council (TAITRA) · Taiwan Trade Center Istanbul<br>istanbul@taitra.org.tw · Unsubscribe"
+});
+Object.assign(DICT.tr,{
+  e0:"TARİHİ AYIRIN", e1:"MAR", e2:"24", e3:"ÇAR · 2027",
+  e4:"TAIPEI CYCLE 2027<br>Taipei, Tayvan",
+  e5:"24 – 27 Mart 2027 · Taipei Nangang Fuar Merkezi",
+  e6:"Asya'nın önde gelen bisiklet fuarı Taipei'de yeniden kapılarını açıyor. Türk alıcıları fuarı ziyaret etmeye ve Tayvanlı tedarikçilerle önceden planlanmış birebir satın alma görüşmelerine davet ediyoruz. Takviminize not edin — alıcı destek ayrıntılarını içeren davetiye yakında gönderilecek.",
+  e7:"<span>🚲 Bisiklet ve E-bisiklet</span><span>⚙️ Parça ve Bileşenler</span><span>🧢 Aksesuar ve Ekipman</span>",
+  e8:"Alıcı olarak ön kayıt olun →",
+  e9:"Ya da bu e-postayı yanıtlayın, sizi alıcı listemize ekleyelim.",
+  e10:"Alıcı destek ayrıntılarını içeren davetiye birkaç hafta içinde gönderilecek.<br>Sorularınız için: Osman GEDİK · +90 (212) 290 40 00 · osman@taitra.org.tw",
+  e11:"Organizatör: Tayvan Dış Ticareti Geliştirme Konseyi (TAITRA) · Tayvan Ticaret Merkezi İstanbul<br>Eski Büyükdere Cad., Meydan Sok No:3 Veko Giz Plaza, Kat:13, Maslak, İstanbul · Abonelikten çık",
+
+  g0:"TAYVAN ALICI DAVETİ 2027",
+  g1:"Tayvan'ın Önde Gelen Fuarlarını Taipei'de Ziyaret Edin",
+  g23:"Taipei Nangang Fuar Merkezi'nde yüzlerce Tayvanlı üreticiyle tanışın ve fuar süresince önceden planlanmış birebir satın alma görüşmelerine katılın.",
+  g24:"Ziyaret edebileceğiniz fuarlar",
+  g2:"MAR", g3:"24–27", g4:"2027", g5:"TAIPEI CYCLE 2027", g6:"Taipei Nangang Fuar Merkezi, Salon 1 ve 2", g7:"Bisiklet, e-bisiklet, parça, bileşen ve aksesuarlar.", g8:"Fuar web sitesi →",
+  g9:"NİS", g10:"13–16", g11:"2027", g12:"TAIPEI AMPA ve E-Mobility Taiwan 2027", g13:"Taipei Nangang Fuar Merkezi, Salon 1", g14:"Otomobil ve motosiklet parçaları, araç elektroniği, elektrikli araç ve akıllı mobilite.", g15:"Fuar web sitesi →",
+  g16:"[AY]", g17:"[GG]", g18:"2027", g19:"[Fuar adı / Satın alma görüşmeleri]", g20:"[Yer]", g21:"[Fuar veya birebir görüşmeler hakkında tek satır]", g22:"Ayrıntılar →",
+  g25:"Nitelikli alıcılara destek",
+  g26:"<b>Birebir satın alma görüşmeleri</b> — aradığınız ürünlere uygun tedarikçilerle görüşmelerinizi önceden ayarlıyoruz.",
+  g27:"<b>[Konaklama desteği]</b> — [otel gecesi sayısı / koşullar].",
+  g28:"<b>[Alıcı hizmetleri]</b> — [hızlı giriş kartı, alıcı salonu, tercüman vb.].",
+  g29:"* Destekler sınırlıdır ve her başvuru TAITRA tarafından değerlendirilir.",
+  g30:"Nasıl başvurulur",
+  g31:"Online başvurun", g32:"Alıcı formunu doldurun ve aradığınız ürünleri bize bildirin.",
+  g33:"Onay alın", g34:"Başvurunuzu değerlendirip desteğinizi onaylıyoruz.",
+  g35:"Taipei'de buluşun", g36:"Fuarı ziyaret edin ve eşleştiğiniz tedarikçilerle görüşün.",
+  g37:"⏰ Son başvuru tarihi: [GG Ay 2027]",
+  g38:"Alıcı olarak başvurun →",
+  g39:"Saygılarımızla,<br><b>Osman GEDİK</b><br>Tayvan Ticaret Merkezi İstanbul · +90 (212) 290 40 00 · osman@taitra.org.tw",
+  g40:"Tayvan Dış Ticareti Geliştirme Konseyi (TAITRA) · Tayvan Ticaret Merkezi İstanbul<br>istanbul@taitra.org.tw · Abonelikten çık"
+});
+
 let curLang='en',curTpl=1;
-const tplSnap={1:null,2:null,3:null,4:null,5:null,6:null};
+let curTheme='dark';
+function applyTheme(t){
+  curTheme=(t==='light')?'light':'dark';
+  page.classList.toggle('th-light',curTheme==='light');
+  page.classList.toggle('th-dark',curTheme==='dark');
+  document.querySelectorAll('.themegrid button').forEach(b=>b.classList.toggle('on',b.dataset.theme===curTheme));
+}
+document.querySelectorAll('.themegrid button').forEach(b=>{b.onclick=()=>{applyTheme(b.dataset.theme);persist();};});
+const tplSnap={1:null,2:null,3:null,4:null,5:null,6:null,7:null,9:null};
 const userEdits={en:{},tr:{}};   /* 記錄使用者「改過」的內容，切換時保留 */
 /* 監看編輯：記到目前語言 */
 page.addEventListener('input',e=>{const el=e.target.closest('[data-lk]');if(el){userEdits[curLang][el.dataset.lk]=el.innerHTML;}});
@@ -1509,8 +1725,8 @@ const ONB_STEPS=[
    t:'③ Colors',b:'First click the element you want to color (a heading, block, or button). The "Colors" panel on the left shows what is selected; pick "Text" or "Background", choose a color, and press "✓ Apply".'},
   {tz:'④ 移動／刪除／縮放（ALT）',bz:'按住 ALT＋左鍵拖曳可以移動任何元素，垃圾桶在左側面板和信件之間，拖過去就刪除。圖片右下角有縮放把手，每個區塊也有「↕ 高度」把手。',
    t:'④ Move / delete / resize (ALT)',b:'ALT + left-click drag moves any element — the bin sits between the panel and the email; drop an item on it to delete. / ALT + sol tık ile sürükleyerek her ögeyi taşıyın; silmek için çöp kutusuna bırakın. Images have a corner handle to resize; each section has an "↕ Height" handle.'},
-  {tz:'⑤ 版型',bz:'左側面板上方：先選版型（A 邀請函、B 大字報、C 媒合流程、D 個人信件，或舊版型 1／2），再選 EN 或 TR。點任何照片可以換圖；按一列右邊紫色的 ＋ 可以多加一項。每個版型和語言的編輯會分開保存。',
-   t:'⑤ Templates',b:'Top-left of the panel: pick a template (A Invitation, B Big date, C How it works, D Personal letter, or the old templates 1/2), then EN or TR. Click any photo to replace it; use the purple ＋ on a row to add another item. Each template and language keeps its own edits.'},
+  {tz:'⑤ 版型',bz:'左側面板上方：先選版型（E 預告、A 邀請函、B 大字報、C 媒合流程、D 個人信件、F 來台看展邀請），再選 EN 或 TR。點任何照片可以換圖；按一列右邊紫色的 ＋ 可以多加一項。每個版型和語言的編輯會分開保存。',
+   t:'⑤ Templates',b:'Top-left of the panel: pick a template (E Save the date, A Invitation, B Big date, C How it works, D Personal letter, F Visit Taiwan shows), then EN or TR. Click any photo to replace it; use the purple ＋ on a row to add another item. Each template and language keeps its own edits.'},
   {tz:'⑥ 存檔／匯出',bz:'左側 5 格存檔會存到雲端（Firebase），換電腦也能讀回來。完成後用「下載 PNG」或「匯出 HTML」。隨時可以按 Ctrl+Z 復原。',
    t:'⑥ Save / export',b:'The five slots on the left save to the cloud (Firebase) so you can reload them on another computer. When done, use "Download PNG" or "Export HTML". Undo anytime with Ctrl+Z.'}
 ];
@@ -1548,13 +1764,14 @@ function addAllSecResize(){page.querySelectorAll('.sec').forEach(sec=>{sec.query
   try{const d=await idbGet('draft');if(d&&d.html){
     page.innerHTML=d.html;
     if(d.css)['--c1','--c2','--c3','--c4'].forEach((v,i)=>{if(d.css[i])document.documentElement.style.setProperty(v,d.css[i]);});
-    if(d.tpl)curTpl=+d.tpl; if(d.lang)curLang=d.lang;
+    if(d.tpl)curTpl=+d.tpl; if(d.lang)curLang=d.lang; if(d.theme)curTheme=d.theme;
     if(d.snaps){for(const k in tplSnap)tplSnap[k]=d.snaps[k]||null;}
     if(d.edits){Object.assign(userEdits.en,d.edits.en||{});Object.assign(userEdits.tr,d.edits.tr||{});}
+    if(curTpl<3||curTpl===8){ /* 舊版型 1／2、V12 展後感謝信已下架：改開版型 A */ tplSnap[curTpl]=d.html; curTpl=4; page.innerHTML=tplSnap[4]||buildTPL4(); applyLang(curLang); }
   }else{ /* 第一次使用：預設開新版型 A（邀請函式）*/
     page.innerHTML=buildTPL4();curTpl=4;curLang='en';applyLang('en');
   }}catch(e){}
-  paintTplBtns();
+  paintTplBtns();applyTheme(curTheme);
   initAll();pushHistory();positionTrash();
   try{if(!localStorage.getItem('t3_onb'))setTimeout(openOnb,400);}catch(e){}
 })();
