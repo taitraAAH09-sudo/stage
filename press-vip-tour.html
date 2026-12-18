@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>導覽路線產生台 V29 白色版</title>
+<title>導覽路線產生台 V31 白色版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -217,13 +217,42 @@ aside{scrollbar-color:#9aa8bd #e3e8f0}
 .xlcols .y{color:var(--ok)}.xlcols .n{color:var(--mute)}
 @media(max-width:900px){body{overflow:auto}main{height:auto!important;overflow:visible}aside,.stage{overflow:visible}.bar{position:static}}
 @media(max-width:900px){main{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}}
+/* ===== V30 展期總覽 ===== */
+.ovbtn{background:#ffd9c8;color:#8a2a0a;border:0;border-radius:8px;font-weight:900;min-height:34px;padding:4px 16px;font-size:14.5px;align-self:center;margin-left:auto}
+.ovbtn:hover{background:#fff}
+.ovbtn + .detailbtn{margin-left:auto}
+#ovModal{z-index:40}#ovBox>*{flex-shrink:0}#ovBox{width:min(1240px,96vw)}
+.ovtop{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ovtop select{width:auto;min-height:36px;font-size:14.5px}
+.ovsum{color:var(--mute);font-size:13.5px}
+.ovsum b{color:var(--ink);font:800 17px "Sofia Sans Condensed",sans-serif}
+.ovdemo{background:#fff4e0;color:#7a4a00;border-radius:6px;padding:6px 10px;font-size:13.5px}
+.ovchart{border:1px solid var(--line);border-radius:8px;overflow-x:auto;background:#fff}
+.ovchart svg{display:block;min-width:900px;width:100%;height:auto}
+.ovchart g[data-k]{cursor:pointer}
+.ovdays{display:flex;flex-direction:column;gap:14px}
+.ovday h3{margin:0 0 6px;font-size:15.5px;color:#132b52}
+.ovday h3 small{color:var(--mute);font-weight:500;margin-left:6px}
+.ovcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.ovcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.ovcard.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.ovcard .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ovcard .tm{font:800 18px "Sofia Sans Condensed",sans-serif;color:var(--red)}
+.ovcard .kd{font-size:12px;border:1px solid currentColor;border-radius:20px;padding:0 7px;color:#1d4f91}
+.ovcard .nm{font-weight:700}
+.ovcard ol{margin:0;padding-left:22px;font-size:13.5px}
+.ovcard ol li span{color:var(--mute);font-variant-numeric:tabular-nums;margin-right:6px}
+.ovcard .ft{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.ovnod{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.ovnod span{border:1px dashed var(--line);border-radius:20px;padding:2px 9px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1>媒體／貴賓導覽路線產生台</h1><span class="ver">V29</span>
+  <h1>媒體／貴賓導覽路線產生台</h1><span class="ver">V31</span>
   <button class="newbtn" id="newFile" title="清空目前畫面，從頭開始（雲端存檔點不會被刪）">＋ 開新檔案</button>
+  <button class="ovbtn" id="ovOpen" title="把所有雲端存檔點依日期排在一起，用長條圖看每天幾點有導覽">📅 展期導覽總覽</button>
   <a class="detailbtn" href="https://taitraaah09-sudo.github.io/stage/tour" target="_blank" rel="noopener" title="開新分頁：開幕巡場產出台，可從左邊匯入這裡的存檔">📑 要做更細節的導覽圖點我</a>
   <button class="helpbtn" id="help">❓ 操作導覽</button>
 </header>
@@ -252,8 +281,8 @@ aside{scrollbar-color:#9aa8bd #e3e8f0}
     <h2>4　活動資訊</h2>
     <div class="grid2">
       <label class="f" style="grid-column:1/-1">展名<input id="expo" placeholder="例：TaipeiPLAS 2026"></label>
-      <label class="f">日期<input id="date" type="date" min="2000-01-01" max="2099-12-31"></label>
-      <label class="f">導覽開始<input id="time" type="time" value="13:30"></label>
+      <label class="f">日期<input id="date" type="text" inputmode="numeric" autocomplete="off" placeholder="例：20260916 或 0916"></label>
+      <label class="f">導覽開始（24 小時制）<input id="time" type="text" inputmode="numeric" autocomplete="off" value="13:30" placeholder="例：1335"></label>
       <label class="f">每家預設（分）<input id="per" type="number" min="5" step="5" value="20"></label>
       <label class="f">提前集合（分）<input id="gather" type="number" min="0" step="5" value="10"></label>
       <label class="f" style="grid-column:1/-1">說明（印在廠商資料表上，可空白）<input id="note" placeholder="例：14 位國際記者（來自 12 個國家），廠商用全英文介紹"></label>
@@ -321,6 +350,7 @@ aside{scrollbar-color:#9aa8bd #e3e8f0}
 </div>
 </main>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="modal" id="ovModal"><div class="box" id="ovBox"></div></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.min.js"></script>
@@ -721,8 +751,8 @@ $('paste').onclick = () => {
   $('pasteOk').onclick = () => go(true); $('pasteAdd').onclick = () => go(false); $('mclose').onclick = () => $('modal').classList.remove('on');
 };
 $('modal').onclick = e => { if (e.target === $('modal')) $('modal').classList.remove('on'); };
-['expo', 'date', 'time', 'per', 'gather', 'kind', 'note'].forEach(k => { const el = $(k); el.value = st[k] ?? el.value; el.oninput = () => {
-    if (k === 'date' && el.value && !/^\d{4}-/.test(el.value)) { toast('年份請輸入 4 碼（例如 2027）'); return; } st[k] = el.type === 'number' ? +el.value : el.value; if (k === 'per') renderStops(); renderSched(); save(); }; });
+['expo', 'per', 'gather', 'kind', 'note'].forEach(k => { const el = $(k); el.value = st[k] ?? el.value; el.oninput = () => {
+    st[k] = el.type === 'number' ? +el.value : el.value; if (k === 'per') renderStops(); renderSched(); save(); }; });
 $('startName').value = st.start.name; $('startName').oninput = e => { st.start.name = e.target.value; renderSched(); save(); };
 function syUI() { const Y = sty(); [['C', 'c'], ['A', 'a'], ['H', 'h']].forEach(([u, k]) => { $('sy' + u).value = Y[k]; $('sy' + u + 'v').textContent = Math.round(Y[k] * 100) + '%'; }); }
 [['C', 'c'], ['A', 'a'], ['H', 'h']].forEach(([u, k]) => $('sy' + u).addEventListener('input', e => { st.sty = Object.assign(sty(), { [k]: +e.target.value }); $('sy' + u + 'v').textContent = Math.round(st.sty[k] * 100) + '%'; drawRoute(); save(); }));
@@ -1372,7 +1402,35 @@ $('cpVen').onclick = () => { const r = rows().slice(1).filter(x => !x.walk); cop
 
 /* ---------- export: PNG + 2 docx, one click ---------- */
 const dlP = (window.claude && typeof window.claude.use === 'function') ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
-$('date').addEventListener('change', () => { const v = $('date').value; if (v && !/^\d{4}-/.test(v)) { $('date').value = ''; st.date = ''; toast('年份請填 4 碼'); renderSched(); save(); } });
+/* 日期／時間：用數字鍵直接打。日期 20260916、0916、2026/9/16 都可以；時間 1335、935、13:35、13 都可以（24 小時制） */
+const pad2 = n => String(n).padStart(2, '0');
+function parseDate(v) {
+  v = String(v || '').trim(); if (!v) return '';
+  let y, m, d; const p = v.split(/[^\d]+/).filter(Boolean), dg = v.replace(/\D/g, '');
+  if (p.length >= 3) [y, m, d] = p.map(Number);
+  else if (p.length === 2) { [m, d] = p.map(Number); y = null; }
+  else if (dg.length === 8) { y = +dg.slice(0, 4); m = +dg.slice(4, 6); d = +dg.slice(6); }
+  else if (dg.length === 4) { y = null; m = +dg.slice(0, 2); d = +dg.slice(2); }
+  else if (dg.length === 3) { y = null; m = +dg.slice(0, 1); d = +dg.slice(1); }
+  else return null;
+  if (y == null) y = st.date ? +st.date.slice(0, 4) : new Date().getFullYear();
+  if (y < 100) y += 2000;
+  const x = new Date(y, m - 1, d);
+  return x.getFullYear() === y && x.getMonth() === m - 1 && x.getDate() === d ? `${y}-${pad2(m)}-${pad2(d)}` : null;
+}
+function parseTime(v) {
+  v = String(v || '').trim(); if (!v) return null;
+  let h, m; const p = v.split(/[^\d]+/).filter(Boolean);
+  if (p.length >= 2) { h = +p[0]; m = +p[1]; }
+  else { const dg = p[0] || ''; if (dg.length <= 2) { h = +dg; m = 0; } else if (dg.length <= 4) { h = +dg.slice(0, -2); m = +dg.slice(-2); } else return null; }
+  return h >= 0 && h < 24 && m >= 0 && m < 60 ? `${pad2(h)}:${pad2(m)}` : null;
+}
+const showDate = d => d ? d.replace(/-/g, '/') : '';
+$('date').value = showDate(st.date); $('time').value = st.time || '13:30';
+// 打字時不動，按 Enter 或離開欄位才確定；看不懂就退回原本的值
+$('date').addEventListener('blur', () => { const v = parseDate($('date').value); if (v == null) toast('日期看不懂，請打像 20260916 或 0916'); else if (v !== st.date) { st.date = v; renderSched(); save(); } $('date').value = showDate(st.date); });
+$('time').addEventListener('blur', () => { const v = parseTime($('time').value); if (!v) toast('時間看不懂，請打像 1335（下午 1 點 35 分）'); else if (v !== st.time) { st.time = v; renderSched(); save(); } $('time').value = st.time || '13:30'; });
+['date', 'time'].forEach(k => $(k).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $(k).blur(); } }));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function saveFile(name, blob) {
   const dl = await Promise.race([dlP, sleep(1500).then(() => null)]);
@@ -1575,7 +1633,7 @@ async function refreshSlots(msg) {
 }
 function applyForm() {
   syncWalkForm();
-  ['expo', 'date', 'time', 'per', 'gather', 'kind', 'note'].forEach(k => { $(k).value = st[k] ?? ''; });
+  ['expo', 'per', 'gather', 'kind', 'note'].forEach(k => { $(k).value = st[k] ?? ''; }); $('date').value = showDate(st.date); $('time').value = st.time || '13:30';
   $('startName').value = st.start.name || '';
   syUI();
 }
@@ -1600,7 +1658,7 @@ $('slots').addEventListener('click', async e => {
       if (routeImg) { try { routePpt = { ops: await buildPpt('view', true), v: 1 }; } catch (e) { console.warn('PPT 版面記錄失敗', e); } }
       const stopsOut = st.stops.filter(live).map(s => { const c = contactOf(s); return { name: dispName(s) || (s.code ? '攤位 ' + s.code : ''), code: s.code || '', ct: c ? { name: c.name || '', tel: c.tel || '', email: c.email || '' } : null }; });
       await fb('data/' + k, 'PUT', { st: JSON.stringify(st), map: mapSrc || null, routeImg, routePpt, stopsOut });
-      await fb('meta/' + k, 'PUT', { name, savedAt: stamp, expo: st.expo || '', date: dateTxt() || '', n: st.stops.filter(live).length, map: !!mapSrc, xl: st.contacts ? st.contacts.file : '', img: !!routeImg, ppt: !!routePpt });
+      await fb('meta/' + k, 'PUT', { name, savedAt: stamp, expo: st.expo || '', date: dateTxt() || '', n: st.stops.filter(live).length, map: !!mapSrc, xl: st.contacts ? st.contacts.file : '', img: !!routeImg, ppt: !!routePpt, day: st.date || '', kind: st.kind || '', sc: schedOf(st) });
       curSlot = k; dirty = false; try { localStorage.setItem('tourCurSlot', k); } catch (e) {}
       await refreshSlots(`已存到「${name}」${st.contacts ? '（含 Excel 聯絡人）' : ''}`);
     } else if (act === 'load') {
@@ -1631,6 +1689,141 @@ $('slots').addEventListener('change', async e => {
   const k = e.target.closest('.slot').dataset.k; if (!slotMeta[k]) return;
   try { await fb('meta/' + k + '/name', 'PUT', e.target.value.trim() || slotMeta[k].name); slotMeta[k].name = e.target.value.trim() || slotMeta[k].name; renderSlots('已改名'); } catch (err) { renderSlots('改名失敗：' + err.message); }
 });
+
+/* ---------- V30 展期總覽：所有存檔點依日期排在一起，用長條圖看每天幾點有導覽 ---------- */
+function schedOf(S) {
+  const [h, m] = String(S.time || '13:30').split(':').map(Number), t0 = (h || 0) * 60 + (m || 0);
+  let t = t0; const stops = [];
+  for (const s of (S.stops || []).filter(live)) { const d = +s.min || +S.per || 20; stops.push({ n: dispName(s) || (s.code ? '攤位 ' + s.code : '（未命名）'), c: s.code || '', a: t, b: t + d }); t += d; }
+  return { g: t0 - (+S.gather || 0), a: t0, b: t, stops, place: (S.start && S.start.name) || '' };
+}
+const OV_WD = ['日', '一', '二', '三', '四', '五', '六'];
+const ovDayTxt = d => { const x = new Date(d + 'T00:00'); return isNaN(x) ? d : `${x.getMonth() + 1}/${x.getDate()}(${OV_WD[x.getDay()]})`; };
+const ovAdd = (d, n) => { const x = new Date(d + 'T00:00'); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+function ovDemo() {
+  const mk = (k, name, day, kind, time, list, per = 20) => { const t0 = +time.slice(0, 2) * 60 + +time.slice(3); let t = t0;
+    return { k, slot: k, name, expo: '範例展 2027', kind, day, savedAt: '', sc: { g: t0 - 10, a: t0, b: t0 + list.length * per, place: '舞台區', stops: list.map(n => ({ n, c: '', a: t, b: (t += per) })) } }; };
+  return [
+    mk(1, '第一天 國際媒體', '2027-03-10', '媒體導覽', '10:30', ['台中精機', '富強鑫', '全立發', '東毓', '百塑']),
+    mk(2, '第一天 部長巡場', '2027-03-10', '長官巡場', '14:00', ['震雄', '鳳記', '龍盟', '誠玉'], 15),
+    mk(3, '第二天 貴賓團 A', '2027-03-11', '貴賓導覽', '10:00', ['久鼎', '天崗', '方春', '巨馨', '合興', '萬明']),
+    mk(4, '第二天 外媒團', '2027-03-11', '媒體導覽', '10:30', ['台中精機', '超群', '琮偉']),
+    mk(5, '第四天 國內媒體', '2027-03-13', '媒體導覽', '13:30', ['富強鑫', '全立發', '一億', '頡懋', '世紀']),
+    mk(6, '還沒定日期的團', '', '貴賓導覽', '13:30', ['台中精機', '百塑'])];
+}
+async function ovCollect() {
+  if (!Object.keys(slotMeta).length) slotMeta = (await fb('meta')) || {};
+  const out = [];
+  for (const k of SLOTS) { const m = slotMeta[k]; if (!m) continue;
+    let day = m.day, sc = m.sc, kind = m.kind, expo = m.expo;
+    if (sc == null || day == null) {       // V29 以前存的檔：只抓它的表單資料（不抓地圖），現場算時段
+      try { const S = Object.assign(DEF(), JSON.parse((await fb('data/' + k + '/st')) || '{}')); day = S.date || ''; kind = S.kind || ''; expo = S.expo || expo; sc = schedOf(S); } catch (e) { continue; }
+    }
+    sc = Object.assign({ stops: [] }, sc); sc.stops = sc.stops || [];
+    out.push({ k, slot: SLOTS.indexOf(k) + 1, name: m.name || '', expo: expo || '', kind: kind || '', day: day || '', savedAt: m.savedAt || '', sc });
+  }
+  return out;
+}
+let ovAll = [], ovDemoOn = false, ovExpo = null, ovSel = null;
+async function openOverview() {
+  $('ovModal').classList.add('on');
+  $('ovBox').innerHTML = '<p class="note">從雲端讀取存檔點…</p>';
+  try { ovAll = await ovCollect(); ovDemoOn = !ovAll.length; }
+  catch (e) { ovAll = []; ovDemoOn = true; }
+  if (ovDemoOn) ovAll = ovDemo();
+  const ex = [...new Set(ovAll.map(i => i.expo))];
+  if (ovExpo == null || !ex.includes(ovExpo)) ovExpo = ex.includes(st.expo) ? st.expo : ex.sort((a, b) => ovAll.filter(i => i.expo === b).length - ovAll.filter(i => i.expo === a).length)[0] ?? '';
+  ovSel = null; ovRender();
+}
+function ovDays(items) {
+  const ds = [...new Set(items.filter(i => i.day).map(i => i.day))].sort(); if (!ds.length) return [];
+  const span = (new Date(ds[ds.length - 1]) - new Date(ds[0])) / 864e5;
+  if (span > 14) return ds;                                   // 日期差太遠就只列有導覽的日子
+  const out = []; for (let d = ds[0]; d <= ds[ds.length - 1]; d = ovAdd(d, 1)) out.push(d); return out;
+}
+function ovSvg(items, days, forPng) {
+  const dated = items.filter(i => i.day);
+  let lo = Math.min(...dated.map(i => i.sc.g)), hi = Math.max(...dated.map(i => i.sc.b));
+  if (!isFinite(lo)) { lo = 540; hi = 1080; }
+  lo = Math.floor(lo / 60) * 60; hi = Math.ceil(hi / 60) * 60; if (hi - lo < 300) hi = lo + 300;
+  const W = 1180, LX = 128, RX = W - 20, X = t => LX + (t - lo) / (hi - lo) * (RX - LX), LH = 50, HEAD = forPng ? 92 : 0, TOP = HEAD + 30;
+  const F = 'font-family="Noto Sans TC,Microsoft JhengHei,PingFang TC,sans-serif"', kindCol = { '媒體導覽': '#e8481c', '貴賓導覽': '#1d4f91', '長官巡場': '#0f7a5c' };
+  const body = [], bgs = []; let y = TOP;
+  days.forEach((d, di) => {
+    const its = dated.filter(i => i.day === d).sort((a, b) => a.sc.g - b.sc.g), lanes = [];
+    its.forEach(i => { let L = lanes.findIndex(e => e <= i.sc.g); if (L < 0) { L = lanes.length; lanes.push(0); } lanes[L] = i.sc.b + 5; i._lane = L; });
+    const h = Math.max(1, lanes.length) * LH + 12;
+    bgs.push(`<rect x="0" y="${y}" width="${W}" height="${h}" fill="${di % 2 ? '#f6f8fb' : '#fff'}"/>`);
+    body.push(`<text x="14" y="${y + 26}" ${F} font-size="19" font-weight="900" fill="#132b52">${esc(ovDayTxt(d).replace(/\(.*/, ''))}</text><text x="14" y="${y + 46}" ${F} font-size="13" fill="#6b625c">(${esc(OV_WD[new Date(d + 'T00:00').getDay()])}) 第 ${di + 1} 天</text>`);
+    if (!its.length) body.push(`<text x="${(LX + RX) / 2}" y="${y + h / 2 + 5}" ${F} font-size="14" fill="#b5ada7" text-anchor="middle">這天沒有導覽</text>`);
+    its.forEach(i => {
+      const c = kindCol[i.kind] || '#6b4bb3', y0 = y + 6 + i._lane * LH, by = y0 + 20, bh = 22, on = ovSel === i.k;
+      const tip = `${i.kind}｜${i.name}\n集合 ${hm(i.sc.g)}，導覽 ${hm(i.sc.a)}–${hm(i.sc.b)}\n` + i.sc.stops.map((s, n) => `${n + 1}. ${hm(s.a)} ${s.n}`).join('\n');
+      let g = `<g data-k="${esc(String(i.k))}"><title>${esc(tip)}</title>`;
+      g += `<text x="${X(i.sc.g)}" y="${y0 + 14}" ${F} font-size="13" font-weight="700" fill="${c}">${esc(i.kind)}・${esc(i.name || '存檔點 ' + i.slot)}<tspan fill="#16120f" font-weight="500">　${hm(i.sc.a)}–${hm(i.sc.b)}・${i.sc.stops.length} 家</tspan></text>`;
+      g += `<rect x="${X(i.sc.g)}" y="${by}" width="${Math.max(2, X(i.sc.a) - X(i.sc.g))}" height="${bh}" fill="${c}" opacity=".22" rx="3"/>`;
+      i.sc.stops.forEach((s, n) => { const x0 = X(s.a), w = Math.max(2, X(s.b) - x0);
+        g += `<rect x="${x0}" y="${by}" width="${w}" height="${bh}" fill="${c}" opacity="${n % 2 ? .8 : 1}"/>`;
+        if (w > 15) g += `<text x="${x0 + w / 2}" y="${by + 16}" font-family="Arial" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">${n + 1}</text>`; });
+      if (on) g += `<rect x="${X(i.sc.g) - 3}" y="${by - 3}" width="${X(i.sc.b) - X(i.sc.g) + 6}" height="${bh + 6}" fill="none" stroke="#16120f" stroke-width="2" rx="4"/>`;
+      body.push(g + '</g>');
+    });
+    y += h;
+  });
+  const H = y + 8, grid = [];
+  for (let t = lo; t <= hi; t += 30) { const full = t % 60 === 0;
+    grid.push(`<line x1="${X(t)}" x2="${X(t)}" y1="${TOP - 4}" y2="${H - 8}" stroke="${full ? '#d5dbe4' : '#eceff4'}" stroke-width="1" ${full ? '' : 'stroke-dasharray="3 3"'}/>`);
+    if (full) grid.push(`<text x="${X(t)}" y="${TOP - 10}" font-family="Sofia Sans Condensed,Arial" font-size="15" font-weight="800" fill="#16120f" text-anchor="middle">${hm(t)}</text>`); }
+  const head = forPng ? `<text x="14" y="38" ${F} font-size="26" font-weight="900" fill="#16120f">${esc(ovExpo || '')} 展期導覽總覽</text><text x="14" y="66" ${F} font-size="14" fill="#6b625c">${esc(ovSumTxt(items, days))}　｜　淡色＝集合時間，深淺色塊＝第 1、2、3… 站</text><rect x="0" y="${HEAD - 8}" width="${W}" height="3" fill="#e8481c"/>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${head}${bgs.join('')}${grid.join('')}${body.join('')}</svg>`;
+}
+function ovSumTxt(items, days) { const d = items.filter(i => i.day); return `展期 ${days.length} 天・共 ${d.length} 場導覽・${d.reduce((t, i) => t + i.sc.stops.length, 0)} 家次廠商`; }
+function ovRender() {
+  const ex = [...new Set(ovAll.map(i => i.expo))].sort();
+  const items = ovAll.filter(i => i.expo === ovExpo), days = ovDays(items), undated = items.filter(i => !i.day);
+  const cards = days.map((d, di) => { const its = items.filter(i => i.day === d).sort((a, b) => a.sc.g - b.sc.g); if (!its.length) return '';
+    return `<div class="ovday"><h3>${esc(ovDayTxt(d))}<small>第 ${di + 1} 天・${its.length} 場</small></h3><div class="ovcards">${its.map(i => `
+      <div class="ovcard ${ovSel === i.k ? 'sel' : ''}" data-ck="${esc(String(i.k))}">
+        <div class="hd"><span class="tm">${hm(i.sc.a)}–${hm(i.sc.b)}</span><span class="kd">${esc(i.kind)}</span><span class="nm">${esc(i.name || '存檔點 ' + i.slot)}</span></div>
+        <div class="note" style="margin:0">集合 ${hm(i.sc.g)}・${esc(i.sc.place || '—')}</div>
+        <ol>${i.sc.stops.map(s => `<li><span>${hm(s.a)}</span>${esc(s.n)}${s.c ? ' <small style="color:var(--mute)">' + esc(s.c) + '</small>' : ''}</li>`).join('')}</ol>
+        <div class="ft"><span>存檔點 ${i.slot}${i.savedAt ? '・' + esc(i.savedAt) + ' 存' : ''}</span>${ovDemoOn ? '' : `<button class="ghost sm" data-load="${esc(String(i.k))}">讀取這個存檔</button>`}</div>
+      </div>`).join('')}</div></div>`; }).join('');
+  $('ovBox').innerHTML = `
+    <div class="ovtop"><b style="font-size:19px">📅 展期導覽總覽</b>
+      <select id="ovEx" aria-label="選展覽">${ex.map(e => `<option value="${esc(e)}" ${e === ovExpo ? 'selected' : ''}>${esc(e || '（沒填展名）')}</option>`).join('')}</select>
+      <span class="ovsum">${ovSumTxt(items, days).replace(/(\d+)/g, '<b>$1</b>')}</span>
+      <span style="margin-left:auto;display:flex;gap:6px"><button class="ghost sm" id="ovRe">重新整理</button><button class="pri sm" id="ovPng">下載長條圖 PNG</button><button class="ghost sm" id="ovX">關閉</button></span></div>
+    ${ovDemoOn ? '<div class="ovdemo">雲端連不上或還沒有存檔，先用<b>範例資料</b>給你看版型。放到 GitHub Pages 開就會讀你真正的存檔點。</div>' : ''}
+    <p class="note" style="margin:0">資料直接讀雲端存檔點，每次打開會自動更新；日期或時段看起來不對，請按「重新整理」。同一個存檔點裡改了日期／時間，要按「存檔」才會反映在這裡。</p>
+    ${days.length ? `<div class="ovchart">${ovSvg(items, days)}</div>` : '<p class="note">這個展還沒有填日期的存檔。</p>'}
+    <div class="ovdays">${cards}</div>
+    ${undated.length ? `<div class="ovnod">還沒填日期（不會出現在長條圖）：${undated.map(i => `<span>${esc(i.name || '存檔點 ' + i.slot)}</span>`).join('')}</div>` : ''}`;
+  $('ovEx').onchange = e => { ovExpo = e.target.value; ovSel = null; ovRender(); };
+  $('ovRe').onclick = async () => { slotMeta = {}; await refreshSlots(); openOverview(); };
+  $('ovX').onclick = () => $('ovModal').classList.remove('on');
+  $('ovPng').onclick = () => ovPng(items, days);
+}
+$('ovBox').addEventListener('click', e => {
+  const ld = e.target.closest('[data-load]');
+  if (ld) { const b = document.querySelector(`.slot[data-k="${ld.dataset.load}"] button[data-s=load]`); $('ovModal').classList.remove('on'); if (b) b.click(); return; }
+  const g = e.target.closest('g[data-k],.ovcard'); if (!g) return;
+  const k = g.dataset.k ?? g.dataset.ck; ovSel = ovAll.find(i => String(i.k) === k)?.k ?? null; ovRender();
+  const c = $('ovBox').querySelector(`.ovcard[data-ck="${k}"]`); if (c && g.tagName.toLowerCase() === 'g') c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+});
+async function ovPng(items, days) {
+  if (!days.length) return toast('沒有填日期的導覽可以畫');
+  const keep = ovSel; ovSel = null; const svg = ovSvg(items, days, true); ovSel = keep;
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await new Promise(r => { img.onload = r; img.onerror = r; });
+  const c = document.createElement('canvas'); c.width = img.width * 2; c.height = img.height * 2;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  try { await saveFile(`${safe(ovExpo) || '導覽'}_展期導覽總覽.png`, blob); toast('已下載長條圖'); } catch (e) { toast('下載失敗'); }
+}
+$('ovOpen').onclick = openOverview;
+$('ovModal').onclick = e => { if (e.target === $('ovModal')) $('ovModal').classList.remove('on'); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('ovModal').classList.remove('on'); });
 renderSlots('連線中…'); refreshSlots();
 
 /* ---------- 步驟引導：目前該做哪一步就閃哪一區 ---------- */
