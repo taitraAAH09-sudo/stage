@@ -37,6 +37,27 @@
   .chip{border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer;color:#fff;opacity:.75;user-select:none;white-space:nowrap}
   .chip.on{background:#fff;color:var(--navy);opacity:1}
 
+  /* 篩選在上、搜尋在下，兩個置中 */
+  .hwrap{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+  .tools{display:contents}
+  .fsearch{display:flex;flex-direction:column;align-items:center;gap:10px;justify-self:center}
+  .daily{justify-self:end}
+  @media(max-width:1100px){.hwrap{grid-template-columns:1fr}.fsearch,.daily{justify-self:stretch}.fsearch{align-items:stretch}}
+  .fsearch .search{width:100%}
+
+  /* 右上角：日常生活（不算工具，不參與篩選） */
+  .daily{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:18px;padding:5px 6px 5px 12px}
+  .daily .dl{font-size:12px;font-weight:800;opacity:.85;white-space:nowrap}
+  .dbtn{display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border-radius:14px;padding:6px 12px 6px 6px;box-shadow:0 4px 0 rgba(0,0,0,.18);
+    transition:transform .18s cubic-bezier(.3,1.6,.6,1),box-shadow .18s;white-space:nowrap}
+  .dbtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+  .dbtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+  .dbtn .bi{width:30px;height:30px;border-radius:10px;background:#ffd84d;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 0 #d9a800}
+  .dbtn:hover .bi{animation:drive .6s ease-in-out}
+  @keyframes drive{30%{transform:translateX(3px) rotate(-4deg)}60%{transform:translateX(-2px)}}
+  .dbtn .dt{font-size:13.5px;font-weight:800;line-height:1.15}
+  .dbtn .ds{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+
   /* 三大欄 */
   .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:26px;padding-bottom:40px;align-items:start}
   .col{--c:var(--b);--l:var(--b-l);--d:var(--b-d);background:rgba(255,255,255,.55);border:2.5px solid var(--l);border-radius:28px;padding:16px;backdrop-filter:blur(2px)}
@@ -113,11 +134,12 @@
 <header>
   <div class="wrap hwrap">
     <div>
-      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V21</span></div>
+      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V22</span></div>
       <h1>今天要做哪一張？<span>👋</span></h1>
       <p class="intro">各表單獨立存檔，編輯需輸入同仁密碼；完成後可下載 PNG / HTML，供公告與新聞資料袋使用。</p>
     </div>
     <div class="tools">
+      <div class="fsearch">
       <div class="chips">
         <span class="chip on" data-f="all">全部</span>
         <span class="chip" data-f="used">✅ 已在用</span>
@@ -125,6 +147,14 @@
         <span class="chip" data-f="new">🆕 待試用</span>
       </div>
       <input class="search" id="q" placeholder="搜尋工具，例：EDM、比對">
+      </div>
+      <div class="daily">
+        <span class="dl">🏠 日常生活</span>
+        <a class="dbtn" href="https://taipeitransport.github.io/bus/" target="_blank" rel="noopener">
+          <span class="bi">🚌</span>
+          <span class="dt">公車追蹤器<span class="ds">台北公車 3D 追查</span></span>
+        </a>
+      </div>
     </div>
   </div>
 </header>
