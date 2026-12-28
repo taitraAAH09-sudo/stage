@@ -217,7 +217,7 @@
 <header>
   <div class="wrap hwrap">
     <div>
-      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V45</span></div>
+      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V47</span></div>
       <h1>今天要做哪一張？</h1>
       <p class="intro">各表單獨立存檔，編輯需輸入同仁密碼；完成後可下載 PNG / HTML，供公告與新聞資料袋使用。</p>
     </div>
@@ -4831,7 +4831,7 @@ function au(i){let t,e,n,s=-1,r=0;for(let l=0;l<i.length;++l){let h=i[l];if(t===
   /* 沿著點走；點有 y（搭手扶梯時 y 會變），r=搭乘中（腳不動） */
   walk=(o,sp,dt)=>{let q=o.pts[o.i],p=o.g.position,tx=q.x+(o.ox||0)*(q.r?.35:1),tz=q.z+(q.r?0:o.oz||0),dx=tx-p.x,dy=q.y-p.y,dz=tz-p.z,d=Math.hypot(dx,dy,dz);if(d<.05){p.set(tx,q.y,tz),o.i++;return}let st=Math.min(d,(q.r?1.15:sp)*dt);p.x+=dx/d*st,p.y+=dy/d*st,p.z+=dz/d*st,(Math.abs(dx)+Math.abs(dz)>.01)&&Jl(o.g,Math.atan2(dx,dz),Math.min(1,dt*8));o.v=q.r?0:st/dt};
  /* ---- 4F 地板挖出挑空 ---- */
- const VX0=19.35,VX1=21.15,VZ0=-1.8,VZ1=4.4;
+ const VX0=19.35,VX1=21.15,VZ0=1,VZ1=7.2;
  {let sp2=new wi;sp2.moveTo(-22.95,-26),sp2.lineTo(22.95,-26),sp2.lineTo(22.95,26),sp2.lineTo(-22.95,26),sp2.lineTo(-22.95,-26);let h2=new wi;h2.moveTo(VX0,10-VZ1),h2.lineTo(VX1,10-VZ1),h2.lineTo(VX1,10-VZ0),h2.lineTo(VX0,10-VZ0),h2.lineTo(VX0,10-VZ1),sp2.holes.push(h2);Ut.geometry.dispose(),Ut.geometry=new ss(sp2,{depth:.01,bevelEnabled:!1})}
  let cb=new be;
  /* 挑空井：往下看到深色牆，越下越暗 */
@@ -4841,15 +4841,15 @@ function au(i){let t,e,n,s=-1,r=0;for(let l=0;l<i.length;++l){let h=i[l];if(t===
  for(let[x0,z0,w,d]of[[VX0-.04,(VZ0+VZ1)/2,.05,VZ1-VZ0],[VX1+.04,(VZ0+VZ1)/2,.05,VZ1-VZ0],[(VX0+VX1)/2,VZ1+.04,VX1-VX0,.05]]){let g1=new we(new sn(w,1,d),glass);g1.position.set(x0,.55,z0),l.add(g1);cb.box("#2b2f36",Math.max(w,.07),.06,Math.max(d,.07),x0,1.06,z0,.01)}
  /* ---- 4F 廊道：地板、矮玻璃隔間，上下兩個展場入口 ---- */
  cb.box("#efe4d2",GX-CX,.02,VZ0+15,(CX+GX)/2,.013,(VZ0-15)/2,.005).box("#efe4d2",GX-CX,.02,36-VZ1,(CX+GX)/2,.013,(VZ1+36)/2,.005).box("#efe4d2",VX0-CX,.02,VZ1-VZ0,(CX+VX0)/2,.013,(VZ0+VZ1)/2,.005).box("#efe4d2",GX-VX1,.02,VZ1-VZ0,(VX1+GX)/2,.013,(VZ0+VZ1)/2,.005);
- [[-15,-12.6],[-3.7,4.9],[8.7,36]].forEach(([a,b2])=>{let ln=b2-a,mz=(a+b2)/2;cb.box("#c3ccd6",.18,.16,ln,CX,.08,mz,.02).box("#8f9ba8",.09,.08,ln,CX,2.3,mz,.02);for(let z=a;z<b2;z+=3.1)cb.box("#b7c1cb",.1,2.3,.1,CX,1.15,z,.01);cb.box("#b7c1cb",.1,2.3,.1,CX,1.15,b2,.01);let gp2=new we(new sn(.05,2.15,ln),glass);gp2.position.set(CX,1.15,mz),l.add(gp2)});
+ [[-15,-12.6],[-3.7,7.4],[10.6,36]].forEach(([a,b2])=>{let ln=b2-a,mz=(a+b2)/2;cb.box("#c3ccd6",.18,.16,ln,CX,.08,mz,.02).box("#8f9ba8",.09,.08,ln,CX,2.3,mz,.02);for(let z=a;z<b2;z+=3.1)cb.box("#b7c1cb",.1,2.3,.1,CX,1.15,z,.01);cb.box("#b7c1cb",.1,2.3,.1,CX,1.15,b2,.01);let gp2=new we(new sn(.05,2.15,ln),glass);gp2.position.set(CX,1.15,mz),l.add(gp2)});
  /* 中間的服務區塊（手扶梯在裡面，出口朝廊道） */
- cb.box("#e3d8c4",.18,2.6,5.3,CX,1.3,-6.35,.02).box("#e3d8c4",.18,2.6,5.3,21.25,1.3,-6.35,.02).box("#e3d8c4",2.0,2.6,.18,20.25,1.3,-9,.02).box("#cfc2aa",2.1,.08,5.4,20.25,2.62,-6.35,.01);
- cb.box("#e3d8c4",.18,1.1,6.4,21.25,.55,1.3,.02).box("#e3d8c4",2.0,1.1,.18,20.25,.55,4.9,.02).box("#2b2f36",.2,.06,6.4,21.25,1.12,1.3,.01).box("#2b2f36",2.0,.06,.2,20.25,1.12,4.9,.01);
- {let gq=new we(new sn(.05,1.4,6.4),glass);gq.position.set(21.25,1.8,1.3),l.add(gq);let es=plate("手扶梯",1.2,.4,"#1b3a6b","#ffffff");es.rotation.y=Math.PI/2,es.position.set(21.36,2.25,-2.7),l.add(es)}
- for(let z0 of[-10.8,6.8]){let fl=plate("展場入口",1.7,.5,"#ffffff","#1b3a6b");fl.rotation.x=-Math.PI/2,fl.position.set(CX,.03,z0),fl.material.transparent=!0,fl.material.opacity=.9,l.add(fl)}
- {let cf=plate("4F 廊道",1.5,.46,"#efe4d2","#8a6a3f");cf.rotation.x=-Math.PI/2,cf.position.set(22.1,.03,8.4),l.add(cf)}
+ cb.box("#e3d8c4",.18,1.1,5.3,CX,.55,-6.35,.02).box("#e3d8c4",.18,1.1,3.6,21.25,.55,-7.2,.02).box("#e3d8c4",2.0,1.1,.18,20.25,.55,-9,.02).box("#2b2f36",.2,.06,5.3,CX,1.12,-6.35,.01).box("#2b2f36",.2,.06,3.6,21.25,1.12,-7.2,.01).box("#2b2f36",2.0,.06,.2,20.25,1.12,-9,.01);{let gq2=new we(new sn(.05,1.4,5.3),glass);gq2.position.set(CX,1.8,-6.35),l.add(gq2);let gq3=new we(new sn(.05,1.4,3.6),glass);gq3.position.set(21.25,1.8,-7.2),l.add(gq3)}
+ cb.box("#e3d8c4",.18,1.1,6.5,21.25,.55,4.15,.02).box("#e3d8c4",2.0,1.1,.18,20.25,.55,7.4,.02).box("#2b2f36",.2,.06,6.5,21.25,1.12,4.15,.01).box("#2b2f36",2.0,.06,.2,20.25,1.12,7.4,.01);
+ {let gq=new we(new sn(.05,1.4,6.5),glass);gq.position.set(21.25,1.8,4.15),l.add(gq);let es=plate("手扶梯",1.2,.4,"#1b3a6b","#ffffff");es.rotation.y=Math.PI/2,es.position.set(21.36,2.25,-2.2),l.add(es)}
+ for(let z0 of[-10.8,9]){let fl=plate("展場入口",1.7,.5,"#ffffff","#1b3a6b");fl.rotation.x=-Math.PI/2,fl.position.set(CX,.03,z0),fl.material.transparent=!0,fl.material.opacity=.9,l.add(fl)}
+ {let cf=plate("4F 廊道",1.5,.46,"#efe4d2","#8a6a3f");cf.rotation.x=-Math.PI/2,cf.position.set(22.1,.03,11.2),l.add(cf)}
  /* ---- 手扶梯（兩道並排，中間分隔；一上一下） ---- */
- const UX=19.8,DX=20.7,H6=6.4,Y1=-3.6,E64={lo:-3.6,hi:-11.6},E14={lo:4.1,hi:-1.8},
+ const UX=19.8,DX=20.7,H6=6.4,Y1=-3.6,E64={lo:-5.3,hi:-12.2},E14={lo:7,hi:1},
   stepM=new xn({color:"#3a4049",roughness:.6}),steps=[],
   esc=(zLo,yLo,zHi,yHi,cut,upX,dnX)=>{let run=zLo-zHi,rise=yHi-yLo,len=Math.hypot(run,rise),ang=Math.atan2(rise,run),mz=(zLo+zHi)/2,my=(yLo+yHi)/2,cx=(UX+DX)/2;
    cb.box("#7d8794",1.9,.5,len,cx,my-.3,mz,.03,ang).box("#c9d1da",.14,.95,len,cx,my+.35,mz,.02,ang);
@@ -4861,6 +4861,7 @@ function au(i){let t,e,n,s=-1,r=0;for(let l=0;l<i.length;++l){let h=i[l];if(t===
  cb.box("#5c6670",1.9,.08,1,(UX+DX)/2,.05,E64.lo+.5,.02).box("#5c6670",1.9,.08,1,(UX+DX)/2,H6+.02,E64.hi-.5,.02).box("#5c6670",1.9,.06,.7,(UX+DX)/2,.04,E14.hi-.35,.02);
  {let s1=plate("↑ 6F 活動組・員工專用",1.9,.34,"#1b3a6b","#ffffff");s1.position.set((UX+DX)/2,2.5,E64.lo+.4),l.add(s1);cb.box("#9aa5b2",.04,.9,.04,(UX+DX)/2,3.0,E64.lo+.4,.01);
   let s3=plate("↓ 往 1F 大門",1.75,.34,"#ffffff","#1b3a6b");s3.position.set((VX0+VX1)/2,1.65,VZ1+.12),l.add(s3)}
+{let lf=plate("4F 出口 →",1.8,.6,"#ffffff","#1b3a6b");lf.rotation.x=-Math.PI/2,lf.rotation.z=-Math.PI/2,lf.position.set(20.25,.035,-2.2),l.add(lf);cb.box("#d6dde5",1.9,.02,6.2,20.25,.02,-2.15,.005)}
  /* ---- 6F 活動組辦公室（疊在廊道後段上方） ---- */
  const OZ0=-15,OZ1=E64.hi,OW=GX-CX,OH=2.8,ozm=(OZ0+OZ1)/2,OL=OZ1-OZ0;
  cb.box("#d9dee4",OW+.2,.3,OL+.2,(CX+GX)/2,H6-.15,ozm,.03).box("#e8ecf0",OW,.06,OL,(CX+GX)/2,H6+.03,ozm,.01).box("#cfd6de",OW+.2,.16,OL+.2,(CX+GX)/2,H6+OH,ozm,.03);
@@ -4871,7 +4872,7 @@ function au(i){let t,e,n,s=-1,r=0;for(let l=0;l<i.length;++l){let h=i[l];if(t===
  for(let k=0;k<2;k++){let dx=20.3+k*1.75,dz=OZ0+.95;cb.box("#ffffff",1.45,.08,.75,dx,H6+.78,dz,.02).box("#c9d1da",.06,.72,.06,dx-.6,H6+.4,dz,.01).box("#c9d1da",.06,.72,.06,dx+.6,H6+.4,dz,.01).box("#2b3546",.55,.4,.05,dx,H6+1.08,dz-.22,.02).box("#5aa9e6",.48,.32,.02,dx,H6+1.08,dz-.19,.01)}
  {let sg=plate("6F 活動組辦公室",OW-.1,.6,"#e5801c","#ffffff");sg.position.set((CX+GX)/2,H6+OH+.45,OZ1+.06),l.add(sg);cb.box("#b5600f",OW,.66,.08,(CX+GX)/2,H6+OH+.45,OZ1,.02);let sg2=plate("活動組辦公室",OL*.85,.6,"#e5801c","#ffffff");sg2.rotation.y=-Math.PI/2,sg2.position.set(CX-.07,H6+OH+.45,ozm),l.add(sg2);cb.box("#b5600f",.06,.66,OL*.85+.08,CX-.02,H6+OH+.45,ozm,.02)}
  /* 6F 辦公室玻璃前牆＋電動門（人靠近就自動打開，沒有櫃台） */
- const DZ6=-12.7,DL=19.35,DR=21.15,DW=(DR-DL)/2,frameM=new xn({color:"#2b3546",roughness:.5}),
+ const DZ6=-12.85,DL=19.35,DR=21.15,DW=(DR-DL)/2,frameM=new xn({color:"#2b3546",roughness:.5}),
   doorGlass=new xn({color:"#bfe2fb",roughness:.1,transparent:!0,opacity:.35,depthWrite:!1});
  cb.box("#2b3546",DR-DL+.2,.22,.16,(DL+DR)/2,H6+2.35,DZ6,.02).box("#2b3546",.1,2.35,.16,DL-.05,H6+1.17,DZ6,.01).box("#2b3546",.1,2.35,.16,DR+.05,H6+1.17,DZ6,.01).box("#2b3546",DR-DL,.03,.18,(DL+DR)/2,H6+.05,DZ6,.01);
  for(let[a2,b2]of[[CX,DL-.1],[DR+.1,GX]]){let g3=new we(new sn(b2-a2,OH,.05),glass);g3.position.set((a2+b2)/2,H6+OH/2,DZ6),l.add(g3)}
@@ -4889,10 +4890,10 @@ function au(i){let t,e,n,s=-1,r=0;for(let l=0;l<i.length;++l){let h=i[l];if(t===
  l.add(cb.mesh(ke,!0));
  /* ---- 路線：挑空左邊的走道 x=WX 連到廊道下方的展場入口 ---- */
  const WX=22.1,
-  up14=[V(DX,Y1,E14.lo+.3),V(DX,Y1,E14.lo),V(DX,0,E14.hi,1),P(DX,-2.7),P(WX,-2.7)],
-  down41=[P(18.5,6.8),P(WX,6.8),P(WX,-2.7),P(UX,-2.7),P(UX,E14.hi),V(UX,Y1,E14.lo,1),V(UX,Y1,E14.lo+3)],
-  rideDown=[V(DX,H6,-13.25),V(DX,H6,E64.hi-.6),V(DX,H6,E64.hi),V(DX,0,E64.lo,1),P(DX,-2.7),P(WX,-2.7),P(WX,6.8),P(xR,6.8)],
-  rideUp=[P(xR,6.8),P(WX,6.8),P(WX,-2.7),P(UX,-2.7),P(UX,E64.lo),V(UX,H6,E64.hi,1),V(UX,H6,E64.hi-.6),V(UX,H6,-13.25)];
+  up14=[V(DX,Y1,E14.lo+.3),V(DX,Y1,E14.lo),V(DX,0,E14.hi,1),P(DX,.2),P(WX,.2)],
+  down41=[P(18.5,9),P(WX,9),P(WX,.2),P(UX,.2),P(UX,E14.hi),V(UX,Y1,E14.lo,1),V(UX,Y1,E14.lo+3)],
+  rideDown=[V(DX,H6,-13.25),V(DX,H6,E64.hi-.6),V(DX,H6,E64.hi),V(DX,0,E64.lo,1),P(DX,-3.9),P(WX,-3.9),P(WX,9),P(xR,9)],
+  rideUp=[P(xR,9),P(WX,9),P(WX,-3.9),P(UX,-3.9),P(UX,E64.lo),V(UX,H6,E64.hi,1),V(UX,H6,E64.hi-.6),V(UX,H6,-13.25)];
  /* ---- 穿 STAFF 背心的同事：6F 搭下來 4F 巡場，再搭上去 ---- */
  const tours=[[P(xR,O),P(xBR,O),P(xBR,zb),P(xR,zb),P(xR,O)],[P(xR,O),P(xAB,O),P(xAB,zb),P(xBR,zb),P(xBR,O),P(xR,O)],[P(xR,O),P(xL,O),P(xL,zb),P(xAB,zb),P(xAB,O),P(xR,O)],[P(xR,O),P(xBR,O+.5),P(xAB,O+.5),P(xAB,zb+.5),P(xR,zb+.5),P(xR,O)]];
  const staff=tours.map((tr,k)=>{let q=mk({shirt:["#2b3546","#ffffff","#3d7fe8","#1f9d8b"][k]});vest(q);q.pts=[...rideDown,...tr,...rideUp],q.i=0,q.wait=1+k*6.5,q.sp=1.35+k*.07,q.g.position.set(k%2?UX:DX,H6,-13.2-k%2*.15);return q});
@@ -4906,13 +4907,15 @@ function au(i){let t,e,n,s=-1,r=0;for(let l=0;l<i.length;++l){let h=i[l];if(t===
  const groups=[grp([P(xAB,O+.4),P(xAB,zb),P(xBR,zb),P(xBR,O+.4)],"#e2465a",5,1.25,1),grp([P(xBR,O),P(xBR,zb),P(xR,zb),P(xR,O)],"#3d7fe8",4,1.15,3)];
  /* ---- 廊道與前走道來回逛的人 ---- */
  const loops=[
-  [[P(WX,-10.8),P(WX,6.8),P(xR,6.8),P(xR,-10.8)],1.5,0],
+  [[P(WX,-10.8),P(WX,9),P(xR,9),P(xR,-10.8)],1.5,0],
   [[P(xL+.3,O-.2),P(xR-.2,O-.2)],1.2,1],
   [[P(xAB+.3,zb+.4),P(xAB+.3,O+.6),P(xL-.3,O+.6),P(xL-.3,zb+.4)],1.3,2],
   [[P(xBR-.3,O+.7),P(xBR-.3,zb-.4),P(xAB-.3,zb-.4),P(xAB-.3,O+.7)],1.3,0]
  ].map(([pts,sp,i0])=>{let q=mk();q.pts=pts,q.i=i0,q.sp=sp*(.9+Math.random()*.2),q.g.position.copy(pts[(i0+pts.length-1)%pts.length]),q.wait=0;return q});
  /* 看完要走的人：從廊道搭手扶梯下 1F */
  const leave=[0,1].map(k=>{let q=mk({noSh:!0});q.pts=down41,q.i=0,q.wait=3+k*7,q.sp=1.3,q.g.position.copy(down41[0]);return q});
+ /* 自己上下的人：從 1F 搭上來逛一圈，再搭下去 */
+ const ride=[0,1,2,3].map(k=>{let q=mk({noSh:!0}),tr=[[P(WX,9),P(18.5,9),P(xR-.3,O),P(xBR+.3,O),P(xR-.3,O),P(18.5,9)],[P(WX,-10.8),P(18.5,-10.8),P(xR-.3,zb),P(xBR+.3,zb+.4),P(xR-.3,zb),P(18.5,-10.8),P(WX,-10.8),P(WX,9),P(18.5,9)]][k%2];q.pts=[V(DX,Y1,E14.lo+3),...up14,...tr,...down41],q.i=0,q.wait=2+k*5.5,q.sp=1.3+k*.05,q.g.position.copy(q.pts[0]),q.g.visible=!1;return q});
  /* ---- 公車下車 → 走進 1F 大門 → 搭手扶梯上 4F → 進展場 ---- */
  const bus=[...Array(8)].map(()=>{let q=mk({noSh:!0});q.g.visible=!1,q.st=0;return q});
  let lastY=0,spawn=0,sn2=0;
@@ -4924,7 +4927,7 @@ function au(i){let t,e,n,s=-1,r=0;for(let l=0;l<i.length;++l){let h=i[l];if(t===
    if(q.st===1){walk(q,q.sp,dt);q.i>=q.pts.length&&(q.st=2,q.fade=1);cu(q,dt,lt)}
    else if(q.st===2){q.st=3,q.g.visible=!1,q.wait=1+Math.random()*2}
    else if(q.st===3){if((q.wait-=dt)<0)q.st=4,q.pts=up14,q.i=0,q.g.position.set(DX+(Math.random()-.5)*.4,Y1,E14.lo+3)}
-   else if(q.st===4){walk(q,q.sp,dt);q.g.visible=!(q.g.position.y<-1&&q.g.position.z>VZ1+.3);q.i>=q.pts.length&&(q.st=5,q.pts=Math.random()<.5?[P(WX,-10.8),P(18.5,-10.8),P(18.5,O),P(15,13),P(13,15.5)]:[P(WX,6.8),P(18.5,6.8),P(16,12.8),P(13,15.5)],q.i=0);cu(q,dt,lt)}
+   else if(q.st===4){walk(q,q.sp,dt);q.g.visible=!(q.g.position.y<-1&&q.g.position.z>VZ1+.3);q.i>=q.pts.length&&(q.st=5,q.pts=Math.random()<.5?[P(WX,-10.8),P(18.5,-10.8),P(18.5,O),P(15,13),P(13,15.5)]:[P(WX,9),P(18.5,9),P(16,12.8),P(13,15.5)],q.i=0);cu(q,dt,lt)}
    else{walk(q,q.sp,dt);q.i>=q.pts.length&&(q.st=0,q.g.visible=!1);cu(q,dt,lt)}}
  };
  const stepTick=dt=>{for(let s2 of steps){s2.u=(s2.u+dt*.07)%1;let u=s2.dir>0?s2.u:1-s2.u,y=s2.yLo+(s2.yHi-s2.yLo)*u+.1;s2.m.position.set(s2.x,y,s2.zLo+(s2.zHi-s2.zLo)*u),s2.m.visible=!s2.cut||s2.m.position.z<VZ1+.2}};
@@ -4933,6 +4936,7 @@ function au(i){let t,e,n,s=-1,r=0;for(let l=0;l<i.length;++l){let h=i[l];if(t===
   stepTick(dt);doorTick(dt);
   off.forEach((q,k)=>{q.h.rotation.y=Math.sin(lt*.6+k*2)*.5,q.aR.rotation.x=-1.1+Math.sin(lt*7+k)*.08,q.aL.rotation.x=-1.1+Math.cos(lt*6+k)*.08});
   for(let q of staff){if(q.wait>0){q.wait-=dt,q.v=0,q.h.rotation.y=Math.sin(lt*.8+q.ph)*.6}else{walk(q,q.sp,dt);q.i>=q.pts.length&&(q.i=0,q.wait=5+Math.random()*6)}cu(q,dt,lt)}
+  for(let q of ride){if(q.wait>0){q.wait-=dt,q.v=0}else{walk(q,q.sp,dt);q.g.visible=!(q.g.position.y<-1&&q.g.position.z>VZ1+.3);q.i>=q.pts.length&&(q.i=0,q.g.position.copy(q.pts[0]),q.g.visible=!1,q.wait=4+Math.random()*6)}cu(q,dt,lt)}
   for(let q of leave){if(q.wait>0){q.wait-=dt,q.v=0}else{walk(q,q.sp,dt);q.g.visible=!(q.g.position.y<-1&&q.g.position.z>VZ1+.3);q.i>=q.pts.length&&(q.i=0,q.g.position.copy(q.pts[0]),q.g.visible=!0,q.wait=8+Math.random()*8)}cu(q,dt,lt)}
   for(let G2 of groups){walk(G2.ld,G2.sp,dt);G2.ld.i>=G2.ld.pts.length&&(G2.ld.i=0);cu(G2.ld,dt,lt);let lp=G2.ld.g.position,tr=G2.tr,need=(G2.fo.length+1)*.72+1;if(lp.distanceTo(tr[tr.length-1])>.04)tr.push(lp.clone());
    {let tot=0;for(let k=tr.length-1;k>0;k--){tot+=tr[k].distanceTo(tr[k-1]);if(tot>need){tr.splice(0,k-1);break}}}
