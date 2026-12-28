@@ -42,13 +42,7 @@
 
   /* ── 舞台切換列 ── */
   .filebar{ display:flex; flex-direction:column; gap:6px; margin-top:11px; align-items:flex-start; }
-  .slotwrap{ display:flex; align-items:stretch; gap:8px; margin-top:11px; }
   .slotcol{ display:flex; flex-direction:column; gap:6px; }
-  .newtab{ writing-mode:vertical-rl; text-orientation:upright; letter-spacing:.22em;
-           font-family:inherit; font-size:12.5px; font-weight:800; padding:10px 7px;
-           border-radius:8px; border:1.5px solid var(--gold); background:#fff;
-           color:var(--gold); cursor:pointer; white-space:nowrap; line-height:1; }
-  .newtab:hover{ background:var(--gold); color:#fff; }
   .stagetab.add{ background:#fff; border-color:var(--gold); color:var(--gold); font-weight:800; }
   .stagetab.add:hover{ background:var(--gold); color:#fff; }
   .stagebar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 4px; }
@@ -220,61 +214,121 @@
           color:#fff; padding:11px 20px; border-radius:8px; font-size:13.5px; font-weight:700;
           display:none; z-index:99; box-shadow:0 6px 20px rgba(0,0,0,.25); }
   @media print{
-    .toolbar,.dl-panel,.stagebar,.btn,.toast{ display:none !important; }
+    .topnav,.headrow,.agbar,.stagebar,.btn,.toast{ display:none !important; }
     .wrap{ padding:0; max-width:none; }
   }
+  /* ── 上方：三張表互相切換、一排常用按鈕、其餘收進選單 ── */
+  /* 三張表共用的切換列：位置、順序都一樣，切換時不會跳 */
+  .topnav{ display:flex; align-items:center; gap:4px; height:40px; padding:0 20px; background:#1c2b3a; }
+  .topnav a, .topnav b{ font-size:14px; font-weight:700; padding:0 16px; line-height:40px; color:#c3ced9; text-decoration:none; white-space:nowrap; }
+  .topnav a:hover{ color:#fff; background:rgba(255,255,255,.08); }
+  .topnav b{ color:#fff; box-shadow:inset 0 -3px 0 #d8b25f; }
+  .topnav .home{ padding-left:0; padding-right:18px; margin-right:8px; color:#d8b25f; border-right:1px solid rgba(255,255,255,.18); line-height:20px; }
+  .topnav .home:hover{ background:none; }
+  .topnav .sync{ margin-left:auto; color:#9fd8b4; }
+  @media print{ .topnav{ display:none; } }
+  .wrap{ padding-top:16px; }
+  .headrow{ display:flex; align-items:center; justify-content:space-between; gap:20px; }
+  .headttl{ min-width:0; } .headttl h1{ display:inline; font-size:22px; line-height:1.35; }
+  .ver{ margin-left:10px; font-size:12px; font-weight:800; color:var(--gold); }
+  .acts{ display:flex; gap:8px; flex-shrink:0; } .acts .btn{ font-size:14px; white-space:nowrap; }
+  body:not(.in) .only-in, body.in .only-out, body:not(.in) .stagetab.add{ display:none !important; }
+  .menu{ position:relative; }
+  .pop{ display:none; position:absolute; right:0; top:calc(100% + 6px); z-index:40; min-width:210px; background:#fff; border:1px solid var(--paper-line); border-radius:10px; padding:7px; box-shadow:0 12px 34px rgba(28,43,58,.22); }
+  .menu.open .pop{ display:block; }
+  .pop--wide{ min-width:400px; padding:12px; }
+  .pop > button{ display:block; width:100%; text-align:left; font-family:inherit; font-size:14px; font-weight:600; color:var(--navy); padding:9px 12px; border:0; border-radius:6px; background:none; cursor:pointer; }
+  .pop > button:hover, .pop > button:focus-visible{ background:#f3ede0; }
+  .pop > button.danger{ color:var(--danger); }
+  .pop-t{ font-size:12px; font-weight:700; color:#7a6f5c; padding:8px 12px 4px; } .pop--wide .pop-t{ padding:0 0 10px; }
+  .pop hr{ border:0; border-top:1px solid var(--paper-line); margin:6px 4px; }
+  table.grid td.slot.filled{ padding:9px 10px; } .rowx{ position:absolute !important; top:2px; right:5px; }
+  .barrow{ display:flex; align-items:center; justify-content:space-between; gap:10px 24px; flex-wrap:wrap; margin-top:10px; }
+  .loadbar{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; color:var(--navy-light); }
+  .loadbar button{ font-family:inherit; font-size:13px; font-weight:700; padding:8px 14px; border-radius:6px; border:1.5px solid var(--paper-line); background:#fff; color:var(--navy); cursor:pointer; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .loadbar button:hover{ border-color:var(--gold); }
+  .loadbar button:disabled{ color:#8d8676; background:none; border-style:dashed; cursor:default; }
+  .slotrow .s-save ~ .s-load, .slotrow .s-save + .s-load{ display:none; }
+  .stagebar{ margin:0; } .bgcanvas{ margin-top:12px; }
+  .agbar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:10px 0 0; font-size:13px; color:#3c5570; }
+  .agbar label{ font-weight:800; color:#1c2b3a; }
+  .agbar select{ font-family:inherit; font-size:14px; font-weight:700; color:#1c2b3a; padding:8px 10px; border:1.5px solid #ddd5c5; border-radius:6px; background:#fff; max-width:100%; }
+  .agbtn{ font-family:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:6px; border:1px solid #ddd5c5; background:#fff; color:#1c2b3a; cursor:pointer; white-space:nowrap; }
+  .agbtn:hover{ border-color:#b98a2f; }
+  .ag-item{ display:flex; align-items:center; gap:12px; padding:10px 2px; border-bottom:1px solid #eee6d6; font-size:13.5px; }
+  .ag-item > div{ flex:1; } .ag-item small{ color:#8a6a2a; font-weight:700; }
 </style>
 </head>
 <body>
+<nav class="topnav">
+  <a class="home" href="https://taitraaah09-sudo.github.io/stage/">← 工具首頁</a>
+  <a href="https://taitraaah09-sudo.github.io/VIP_ROOM/">會議室</a>
+  <a href="https://taitraaah09-sudo.github.io/search/schedule.html">活動一覽表</a>
+  <b>大會舞台</b>
+  <span class="sync" id="sync-status">● 連線中…</span>
+</nav>
 <div class="wrap">
-  <div class="titlerow">
-    <div>
-      <div class="eyebrow" id="ui-en">TENTATIVE STAGE EVENT SCHEDULE</div>
-      <h1 id="ui-zh">大會舞台一覽表</h1>
-      <div class="sub">時段 × 日期網格排程．時段／分類／舞台／欄位全部可自由編輯．全隊即時同步
-        <span style="font-size:11px;color:#b98a2f;font-weight:800;margin-left:6px;">build v28</span></div>
-      <div class="slotwrap">
-        <div class="slotcol" id="slots-list"><span style="font-size:12px;color:#999;">工作檔載入中…</span></div>
-        <button class="newtab" id="btn-newtab" title="整個舞台清空歸零，交給下一位使用（活動、時段、日期、配色、Logo 全部清掉，無法復原）">開新頁</button>
-      </div>
-    </div>
-    <div class="dl-panel">
-      <div class="dl-grid" id="dl-grid">
-        <button class="btn dl-btn btn--primary" id="btn-png">🖼 PNG 下載</button>
-        <button class="btn dl-btn btn--primary" id="btn-html">🌐 HTML 下載</button>
-      </div>
-      <div style="text-align:right; margin-top:7px; display:flex; gap:7px; justify-content:flex-end; flex-wrap:wrap;">
-        <button class="btn btn--ghost" id="btn-import-r1">📥 匯入 Room1</button>
-        <button class="btn btn--ghost" id="btn-import-r2">📥 匯入 Room2</button>
-        <button class="btn btn--ghost" id="btn-kv">🎨 匯入 KV 配色</button>
-        <button class="btn btn--ghost" id="btn-hide-toolbar">隱藏選項</button>
-      </div>
+  <div class="headrow">
+    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V31</span><span id="ui-en" hidden></span></div>
+    <div class="acts">
+      <button class="btn btn--primary only-in" id="btn-add">＋ 新增活動</button>
+      <div class="menu"><button class="btn" data-menu>下載 ▾</button><div class="pop">
+        <button id="btn-png">圖片（PNG）</button>
+        <button id="btn-html">網頁（HTML）</button>
+      </div></div>
+      <div class="menu only-in"><button class="btn" data-menu>存檔 ▾</button><div class="pop pop--wide">
+        <div class="pop-t">大家共用三格。要讀檔，按表格上方的檔名</div>
+        <div class="slotcol" id="slots-list">工作檔載入中…</div>
+      </div></div>
+      <div class="menu only-in"><button class="btn" data-menu>設定 ▾</button><div class="pop">
+        <div class="pop-t">表格內容</div>
+        <button id="btn-dates">日期</button>
+        <button id="btn-times">時段</button>
+        <button id="btn-cats">分類和顏色</button>
+        <button id="btn-settings">標題、地點、聲明</button>
+        <div class="pop-t">外觀</div>
+        <button id="btn-layout">格子和字的大小</button>
+        <button id="btn-theme">底色和文字顏色</button>
+        <button id="btn-kv">用主視覺（KV）自動配色</button>
+        <button id="btn-brand">Logo、報名連結</button>
+        <hr>
+        <button class="danger" id="btn-newtab">清空重來…</button>
+      </div></div>
+      <button class="btn only-out" id="btn-login">登入編輯</button>
+      <button class="btn only-in btn--logout" id="btn-logout">登出</button>
       <input type="file" id="kv-input" accept=".pdf,.png,.jpg,.jpeg,.webp" style="display:none">
     </div>
   </div>
 
-  <div class="stagebar" id="stagebar"></div>
+  <div class="barrow">
+    <div class="stagebar" id="stagebar"></div>
+    <div class="loadbar" id="loadbar"></div>
+  </div>
 
-  <div class="toolbar" id="toolbar">
-    <button class="btn btn--primary" id="btn-add">＋ 新增活動</button>
-    <button class="btn" id="btn-times">🕐 時段設定</button>
-    <button class="btn" id="btn-dates">📅 日期設定</button>
-    <button class="btn" id="btn-cats">🎨 分類設定</button>
-    <button class="btn" id="btn-layout">📐 版面縮放</button>
-    <button class="btn" id="btn-theme">🎨 色塊／文字配色</button>
-    <button class="btn" id="btn-brand">🔗 頁首 Logo／報名連結</button>
-    <button class="btn" id="btn-settings">⚙ 標題／地點／聲明</button>
-    <button class="btn btn--ghost btn--logout" id="btn-logout">🔓 登出</button>
-    <span class="sync" id="sync-status">● 連線中…</span>
+  <div class="agbar only-in" id="agbar">
+    <label for="ag-sel">活動一覽表帶入</label>
+    <select id="ag-sel"><option value="">不帶入</option></select>
+    <span id="ag-note"></span>
+    <button class="agbtn" id="ag-off" style="display:none;"></button>
   </div>
 
   <div id="board-host"></div>
+</div>
+
+<!-- 活動一覽表裡沒放進表格的 -->
+<div class="mask" id="mask-ag">
+  <div class="modal">
+    <h2>還沒放進表格的活動</h2>
+    <div id="ag-list" style="max-height:55vh; overflow:auto;"></div>
+    <div class="m-actions"><button class="btn" id="ag-close">關閉</button></div>
+  </div>
 </div>
 
 <!-- 新增/編輯活動 -->
 <div class="mask" id="mask-act">
   <div class="modal">
     <h2 id="act-modal-title">新增活動</h2>
+    <div class="hint" id="f-ag-hint" style="display:none;">這筆來自活動一覽表。日期、時間、名稱請到那張表改，這裡會自動跟著變。</div>
     <div class="row2">
       <div>
         <div class="f-label">日期</div>
@@ -661,7 +715,8 @@ let STAGE = (new URLSearchParams(location.search).get('stage'))
 const SBASE = () => ROOT + '/stages/' + STAGE;
 
 let STAGES = null;          // { s1:{name:'光廊 Light Gallery'}, ... }
-let ACT = {};               // id -> {date,t1,t2,cat,co,booth,lang,name,note}
+let RAW = {};               // 這張表自己存的活動
+let ACT = {};               // RAW ＋ 活動一覽表帶入的；id -> {date,t1,t2,cat,co,booth,lang,name,note}
 let TIMES = null;           // ['10:30 - 11:00', ...]
 let DATES = null;           // [{iso:'2026-09-18', label:'9/18 (Thu.)'}, ...]
 let CATS = null;            // [{zh,en,color}]
@@ -692,7 +747,7 @@ const DEF_CATS = [
 const DEF_FOOT_ZH = '＊主辦單位保留修改、變更、活動解釋及取消本活動之權利，屆時變更公告於網站，恕不另外通知。';
 const DEF_FOOT_EN = '*THE ORGANIZER RESERVES THE RIGHT TO MODIFY, ALTER, INTERPRET, OR CANCEL THE EVENT. ANY CHANGES WILL BE ANNOUNCED ON THE OFFICIAL WEBSITE WITHOUT PRIOR NOTICE.';
 
-const DEF_LO = { w:280, h:44, f:10.5, fe:9.8, t:88, hh:74, hf:19, lw:88, lf:9.5, bh:60, tf:11.5, vf:12.5, ff:9.5 };
+const DEF_LO = { w:280, h:52, f:14, fe:11.5, t:106, hh:74, hf:19, lw:88, lf:9.5, bh:60, tf:13, vf:12.5, ff:9.5 };
 /* 三段色塊各自獨立：head=標題列, venue=地點列, foot=頁尾 */
 const DEF_TH = {
   headBg:'#1c2b3a', headGrad:'', headDir:'to right',
@@ -887,6 +942,8 @@ const isBlocked = (iso, t) => !!BLOCK[blkKey(iso, t)];
 /* ── 畫面：時段 × 日期 網格 ── */
 function render(){
  try{
+  document.body.classList.toggle('in', isLoggedIn());
+  buildAct(); agBar();
   const titleZh = SET.titleZh || '大會舞台一覽表';
   const titleEn = SET.titleEn || 'Tentative Stage Event Schedule';
   $('ui-zh').textContent = titleZh;
@@ -945,14 +1002,15 @@ function render(){
       const a = p.a;
       const nm = splitZhEn(a.name||'');
       const bg = catColor(Number(a.cat));
-      const delBtn = isLoggedIn() ? `<span class="rowx" data-del="${p.id}">✕</span>` : '';
-      body += `<td class="slot filled" rowspan="${p.span}" style="background:${esc(bg)};" data-edit="${p.id}" data-drop="${di}_${ti}" ${isLoggedIn()?`draggable="true" data-drag="${p.id}"`:''}>
+      const delBtn = isLoggedIn() ? `<span class="rowx" data-del="${p.id}" title="${a.ag?'只是這裡不顯示，活動一覽表還在':'刪除'}">✕</span>` : '';
+      body += `<td class="slot filled" rowspan="${p.span}" style="background:${esc(bg)};" data-edit="${p.id}" data-drop="${di}_${ti}" ${isLoggedIn()&&!a.ag?`draggable="true" data-drag="${p.id}"`:''}>
         ${delBtn}
         <div class="ev" style="font-size:${CF}px;">
           ${a.co ? `<div class="ev-co" style="color:${th('cellCo')};">【${esc(a.co)}】</div>` : ''}
           ${(a.booth||a.lang) ? `<div class="ev-meta" style="color:${th('cellMeta')};">${a.booth?`（攤位號：${esc(a.booth)}）`:''}${a.lang?`${a.booth?'　':''}${esc(a.lang)}`:''}</div>` : ''}
           ${nm.zh ? `<div class="ev-zh" style="color:${th('cellZh')};">${nl2br(nm.zh)}</div>` : ''}
           ${nm.en ? `<div class="ev-en" style="color:${th('cellEn')};font-size:${CFE}px;">${nl2br(nm.en)}</div>` : ''}
+          ${a.tm ? `<div class="ev-meta" style="color:${th('cellMeta')};">${esc(a.tm)}</div>` : ''}
           ${a.note ? `<div class="ev-meta" style="color:${th('cellMeta')};">${esc(a.note)}</div>` : ''}
         </div></td>`;
     });
@@ -1087,6 +1145,7 @@ function render(){
     e.stopPropagation();
     requirePw(async ()=>{
       const a = ACT[b.dataset.del];
+      if (a && a.ag){ agHide(a.ag); return; }
       if (!confirm(`確定刪除「${(a&&(a.co||a.name)||'').split('\n')[0]}」？`)) return;
       try { await remove(ref(db, SBASE()+'/activities/'+b.dataset.del)); toast('✓ 已刪除'); }
       catch(err){ toast('✗ 刪除失敗：'+err.message); }
@@ -1182,6 +1241,9 @@ function openAct(id){
   $('act-modal-title').textContent = editId ? '編輯活動' : '新增活動';
   $('act-del').style.display = editId ? 'inline-block' : 'none';
   const a = editId ? (ACT[editId]||{}) : (editPreset||{});
+  ['f-date','f-t1','f-t2','f-name'].forEach(k => $(k).disabled = !!a.ag);
+  $('f-ag-hint').style.display = a.ag ? '' : 'none';
+  $('act-del').textContent = a.ag ? '不顯示這筆' : '刪除此活動';
   $('f-date').value = a.date || effDates()[0].iso;
   $('f-t1').value = a.t1 || effTimes()[0];
   $('f-t2').value = a.t2 || a.t1 || effTimes()[0];
@@ -1208,6 +1270,7 @@ $('btn-logout').addEventListener('click', doLogout);
 $('act-cancel').addEventListener('click', ()=>$('mask-act').classList.remove('show'));
 $('act-del').addEventListener('click', async ()=>{
   if (!editId) return;
+  if (editId.startsWith('ag:')){ $('mask-act').classList.remove('show'); agHide(editId.slice(3)); return; }
   if (!confirm('確定刪除這個活動？')) return;
   try { await remove(ref(db, SBASE()+'/activities/'+editId)); $('mask-act').classList.remove('show'); toast('✓ 已刪除'); }
   catch(e){ toast('✗ 刪除失敗：'+e.message); }
@@ -1228,6 +1291,12 @@ $('act-save').addEventListener('click', async ()=>{
     note: $('f-note').value.trim(),
     updatedAt: Date.now()
   };
+  if (editId && editId.startsWith('ag:')){
+    try{ await update(agFillRef(editId.slice(3)), { cat:data.cat, co:data.co, booth:data.booth, lang:data.lang, note:data.note });
+      $('mask-act').classList.remove('show'); toast('✓ 已儲存並同步'); }
+    catch(e){ toast('✗ 儲存失敗：'+e.message); }
+    return;
+  }
   if (!data.co && !data.name){ alert('請至少填「公司／單位名稱」或「活動標題」'); return; }
   /* 檢查同一天同時段是否已被別的活動佔用 */
   const clash = Object.entries(ACT).find(([id,x])=>{
@@ -1244,144 +1313,131 @@ $('act-save').addEventListener('click', async ()=>{
   } catch(e){ toast('✗ 儲存失敗：'+e.message); }
 });
 
-/* ── 📥 從「活動日程表」匯入（Room1 / Room2）──
-   來源：schedule.html 的 Firebase（gurus-cfa66）。
-   篩選：地點(venue)含「主舞台 / 舞台 / 大會舞台 / Main Stage」的活動。
-   帶入：時間 → 對應到本表時段(t1/t2)、活動名稱(name)。其餘欄位留白手動補。
-   規則：日期不在本表 → 問是否新增；活動已存在(同日期+同名) → 問覆蓋或略過。 */
-const VENUE_KEYWORDS = ['主舞台','大會舞台','舞台','main stage'];
-
-function venueIsStage(venue){
-  const v = String(venue||'').toLowerCase();
-  return VENUE_KEYWORDS.some(k => v.includes(k.toLowerCase()));
+/* ══ 活動一覽表帶入（只讀 schedule.html 的資料庫，不會改到那邊） ══
+   · 每個舞台分頁選一次「哪個 Room 的哪個舞台」，那邊新增、修改、刪除，這裡自動跟著變
+   · 日期、時間、名稱跟著那邊；分類顏色、公司、攤位號、語言、備註在這裡補，存在 agFill */
+const AG_MAIN = /大會舞台|主舞台|舞台區|main\s*stage/i, AG_ANY = /舞台|\bstage\b/i;
+let AG = { 1:null, 2:null }, AG_TITLE = {}, AG_FILL = {}, AG_OUT = [];
+const agVenue = v => String(v||'').split('\n')[0].trim();                       // 其他舞台用地點第一行分
+const agKind = v => AG_MAIN.test(v||'') ? '*' : AG_ANY.test(v||'') ? agVenue(v) : '';  // '*'＝主舞台
+const agName = a => String(a.name||'').replace(/\s+/g,' ').trim();
+const agFillRef = id => ref(db, SBASE()+'/agFill/'+id);
+const agMin = t => Number(t.slice(0,2))*60 + Number(t.slice(3));
+function agRange(t){
+  const m = String(t||'').match(/(\d{1,2})[:：]?(\d{2})(?:\s*[-~－–—〜～至到]\s*(\d{1,2})[:：]?(\d{2}))?/);
+  return m ? { a:m[1].padStart(2,'0')+':'+m[2], z:m[3] ? m[3].padStart(2,'0')+':'+m[4] : '' } : null;
+}
+/* 時間放進哪幾格：有一模一樣的時段就用它；沒有就放進涵蓋到的格子，並在格子裡寫出真正的時間 */
+function agSlots(r){
+  const S = effTimes().map(t => { const x = agRange(t); return x && x.z ? { a:agMin(x.a), z:agMin(x.z) } : null; });
+  const A = agMin(r.a), Z = r.z ? agMin(r.z) : null;
+  const same = S.findIndex(x => x && x.a===A && x.z===Z);
+  if (same >= 0) return { i1:same, i2:same, exact:true };
+  let i1 = S.findIndex(x => x && x.a===A);
+  if (i1 < 0) i1 = S.findIndex(x => x && x.a<A && A<x.z);
+  if (i1 < 0) return null;
+  let i2 = i1;
+  if (Z != null) S.forEach((x,i) => { if (x && i>=i1 && x.a<Z && x.z<=Math.max(Z,S[i1].z)) i2 = i; });
+  if (Z != null && S[i2].z < Z){ const c = S.findIndex((x,i) => x && i>i2 && x.a<Z && x.z>=Z); if (c >= 0) i2 = c; }
+  return { i1, i2, exact: Z != null && S[i1].a===A && S[i2].z===Z };
+}
+function agHits(link = SET.agLink){
+  const m = String(link||'').match(/^([12])\|([\s\S]*)$/);
+  if (!m) return [];
+  return Object.entries(AG[m[1]] || {}).filter(([,a]) => a && a.date && agKind(a.venue) === m[2]).map(([id,a]) => ({ id:m[1]+'_'+id, a }))
+    .sort((x,y) => (x.a.date+(x.a.time||'')).localeCompare(y.a.date+(y.a.time||'')));
+}
+/* 組出畫面用的 ACT；放不進去的記在 AG_OUT，說明原因 */
+function buildAct(){
+  ACT = {...RAW}; AG_OUT = [];
+  const D = effDates(), T = effTimes(), used = {};
+  const take = (iso,i1,i2,nm) => { for (let k=i1;k<=i2;k++) used[iso+'_'+k] = nm; };
+  Object.values(RAW).forEach(x => { const p = x && spanOf(x); if (p) take(x.date, p.i1, p.i2, (x.co||x.name||'').split('\n')[0]); });
+  agHits().forEach(({ id, a }) => {
+    const f = AG_FILL[id] || {}, out = (why, fix) => AG_OUT.push({ id, a, why, fix });
+    if (f.hide) return out('已設成不顯示', 'show');
+    if (Object.values(RAW).some(x => x && x.date===a.date && agName(x) && agName(x)===agName(a))) return out('表格裡已經有同名的活動');
+    const r = agRange(a.time);
+    if (!r) return out('還沒填時間，請到活動一覽表補');
+    const p = agSlots(r), noDay = !D.some(d => d.iso===a.date);
+    if (noDay || !p) return out(noDay && !p ? '表格沒有這個日期和時段' : noDay ? '表格沒有這個日期' : '表格沒有這個時段', !p && !r.z ? (noDay ? 'add' : '') : 'add');
+    for (let k=p.i1;k<=p.i2;k++) if (used[a.date+'_'+k]) return out(`這格已經有「${used[a.date+'_'+k]}」`);
+    take(a.date, p.i1, p.i2, agName(a));
+    ACT['ag:'+id] = { ag:id, date:a.date, t1:T[p.i1], t2:T[p.i2], tm:p.exact ? '' : r.a+(r.z ? ' - '+r.z : ''), name:String(a.name||'').trim(),
+      cat:Number(f.cat)||0, co:f.co||'', booth:f.booth||'', lang:f.lang||'', note:f.note||'' };
+  });
+}
+const agShown = () => Object.keys(ACT).filter(k => k.startsWith('ag:')).length;
+function agBar(){
+  const sel = $('ag-sel'), cur = SET.agLink || '', opts = [];
+  ['1','2'].forEach(r => {
+    const n = {}; Object.values(AG[r] || {}).forEach(a => { const k = a && a.date ? agKind(a.venue) : ''; if (k) n[k] = (n[k]||0)+1; });
+    const nm = 'Room '+r+(AG_TITLE[r] ? '（'+AG_TITLE[r]+'）' : '');
+    opts.push([r+'|*', `${nm}・主舞台 ${n['*']||0} 筆`]);
+    Object.keys(n).filter(k => k!=='*').sort().forEach(k => opts.push([r+'|'+k, `${nm}・${k} ${n[k]} 筆`]));
+  });
+  if (cur && !opts.some(o => o[0]===cur)) opts.push([cur, `Room ${cur[0]}・${cur.slice(2)} 0 筆`]);
+  sel.innerHTML = '<option value="">不帶入</option>' + opts.map(([v,t]) => `<option value="${esc(v).replace(/"/g,'&quot;')}">${esc(t)}</option>`).join('');
+  sel.value = cur;
+  $('ag-note').textContent = cur ? `已帶入 ${agShown()} 筆。那邊改了，這裡會自動更新；看到不對請重新整理。` : '選活動一覽表的 Room，只會帶進在舞台辦的活動';
+  const b = $('ag-off'); b.style.display = AG_OUT.length ? '' : 'none'; b.textContent = `還沒放進表格 ${AG_OUT.length} 筆`;
+  $('ag-list').innerHTML = AG_OUT.map(o => `<div class="ag-item"><div><b>${esc(o.a.name ? agName(o.a) : '（沒有名稱）')}</b><br>${esc(autoLabel(o.a.date))}　${esc(o.a.time||'')}<br><small>${esc(o.why)}</small></div>${
+    o.fix ? `<button class="agbtn" data-agfix="${esc(o.id)}">${o.fix==='show' ? '放回來' : '幫我加進表格'}</button>` : ''}</div>`).join('') || '<div class="empty">都放進表格了</div>';
+  if (SET && $('sync-status').textContent.includes('即時同步')) $('sync-status').textContent = `● ${effStages()[STAGE]?.name || STAGE} 即時同步 · ${Object.keys(ACT).length} 筆`;
+}
+async function agHide(id){
+  try{ await update(agFillRef(id), { hide:true }); toast('✓ 不顯示了，要放回來按上面「還沒放進表格」'); }
+  catch(e){ toast('✗ 沒有存進去：'+e.message); }
 }
 
-/* 把日程表的自由時間字串（如 "10:30 - 11:30"）對應到本表的時段陣列。
-   t1 = 起點時段（該時段開頭 == 活動開始）；t2 = 終點時段（該時段結尾 == 活動結束）。
-   對不上就退而求其次：t1 用開始時間落在的時段、t2=t1，讓使用者手動修。 */
-function mapTimeToSlots(timeStr){
-  const T = effTimes();
-  const parseSlot = s => {
-    const m = String(s).match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
-    if(!m) return null;
-    return { start:m[1].padStart(2,'0')+':'+m[2], end:m[3].padStart(2,'0')+':'+m[4] };
-  };
-  const slots = T.map(parseSlot);
-  const tm = String(timeStr||'').match(/(\d{1,2})[:：]?(\d{2})\s*[-~－〜至到]\s*(\d{1,2})[:：]?(\d{2})/);
-  if(!tm){
-    // 沒有區間（可能全天或只有單一時間）→ 給第一個時段，讓使用者手動調
-    return { t1: T[0]||'', t2: T[0]||'', ok:false };
-  }
-  const start = tm[1].padStart(2,'0')+':'+tm[2];
-  const end   = tm[3].padStart(2,'0')+':'+tm[4];
-  let i1 = slots.findIndex(s => s && s.start===start);
-  let i2 = slots.findIndex(s => s && s.end===end);
-  if(i1<0){
-    // 開始時間對不到任何時段開頭 → 找開始時間落在哪個時段內
-    i1 = slots.findIndex(s => s && s.start<=start && start<s.end);
-  }
-  if(i2<0){
-    // 結束時間對不到任何時段結尾 → 找結束時間落在哪個時段內
-    i2 = slots.findIndex(s => s && s.start<end && end<=s.end);
-  }
-  const ok = (i1>=0 && i2>=0);
-  if(i1<0) i1 = 0;
-  if(i2<0) i2 = i1;
-  if(i2<i1) i2 = i1;
-  return { t1: T[i1]||'', t2: T[i2]||'', ok };
+/* 表格缺的日期、時段補上去 */
+async function agAdd(list){
+  const D = effDates().map(d => ({ iso:d.iso, label:d.label||'' })), T = [...effTimes()], up = {};
+  list.forEach(({ a }) => {
+    if (!D.some(d => d.iso===a.date)){ D.push({ iso:a.date, label:'' }); up.dates = D; }
+    const r = agRange(a.time);
+    if (r && r.z && !agSlots(r) && !T.includes(r.a+' - '+r.z)){ T.push(r.a+' - '+r.z); up.times = T; }
+  });
+  D.sort((x,y) => x.iso.localeCompare(y.iso));
+  T.sort((x,y) => { const k = t => { const r = agRange(t); return r ? r.a+r.z : '99'; }; return k(x).localeCompare(k(y)); });
+  if (Object.keys(up).length) await update(ref(db, SBASE()+'/settings'), { ...up, updatedAt:Date.now() });
 }
-
-async function importFromRoom(room){
-  if(!effDates().length){ alert('請先到「📅 日期設定」加入至少一個日期，才能匯入。'); return; }
-  toast('讀取 Room '+room+' 資料中…');
-  let raw;
-  try{
-    const snap = await get(ref(schedDb, AGBASE(room) + '/activities'));
-    raw = snap.val() || {};
-  }catch(e){
-    console.error(e); alert('讀取活動日程表失敗：'+(e.message||e)); return;
-  }
-
-  const all = Object.values(raw);
-  const hits = all.filter(a => venueIsStage(a && a.venue));
-  if(!hits.length){
-    alert(`Room ${room} 裡沒有找到地點含「主舞台／舞台／大會舞台」的活動。\n（共讀到 ${all.length} 筆活動）`);
-    return;
-  }
-
-  if(!confirm(`Room ${room} 找到 ${hits.length} 筆與舞台相關的活動。\n將帶入「時間 + 活動名稱」到目前的「${effStages()[STAGE]?.name||''}」，其餘欄位請手動補。\n\n開始匯入？`)) return;
-
-  // 依日期、時間排序，讓逐筆詢問時順序自然
-  hits.sort((a,b)=> String(a.date||'').localeCompare(String(b.date||'')) || String(a.time||'').localeCompare(String(b.time||'')));
-
-  let added=0, skipped=0, overwritten=0, imprecise=0;
-
-  for(const a of hits){
-    const iso = a.date || '';
-    if(!iso){ skipped++; continue; }
-
-    // 1) 日期不在本表 → 問是否新增
-    let dates = effDates();
-    if(!dates.some(d=>d.iso===iso)){
-      if(!confirm(`活動「${(a.name||'').slice(0,30)}」的日期 ${iso} 不在目前的日期欄裡。\n要新增這個日期到本表嗎？（選取消則略過此活動）`)){
-        skipped++; continue;
-      }
-      const newList = [...dates.map(d=>({iso:d.iso,label:d.label||''})), {iso, label:''}]
-        .sort((x,y)=>x.iso.localeCompare(y.iso));
-      try{
-        await update(ref(db, SBASE()+'/settings'), { dates:newList, updatedAt:Date.now() });
-        DATES = newList; // 立即反映，讓後續同日活動不再重複詢問
-      }catch(e){ alert('新增日期失敗：'+(e.message||e)); skipped++; continue; }
-    }
-
-    // 2) 時間 → 時段
-    const map = mapTimeToSlots(a.time);
-    if(!map.ok) imprecise++;
-
-    // 3) 重複檢查（同日期 + 同活動名稱）
-    const dupEntry = Object.entries(ACT).find(([id,x])=>
-      x && x.date===iso && String(x.name||'').trim()===String(a.name||'').trim() && String(a.name||'').trim()!=='');
-    let overwriteId = null;
-    if(dupEntry){
-      const ans = confirm(`這筆活動可能已存在：\n${iso}　${a.name||''}\n\n按「確定」覆蓋，按「取消」略過這一筆。`);
-      if(!ans){ skipped++; continue; }
-      overwriteId = dupEntry[0];
-    }
-
-    const data = {
-      date: iso,
-      t1: map.t1,
-      t2: map.t2,
-      cat: 0,
-      co: '',
-      booth: '',
-      lang: '',
-      name: String(a.name||'').trim(),
-      note: '',
-      updatedAt: Date.now()
-    };
-
+$('ag-off').addEventListener('click', ()=>$('mask-ag').classList.add('show'));
+$('ag-close').addEventListener('click', ()=>$('mask-ag').classList.remove('show'));
+$('ag-list').addEventListener('click', e=>{
+  const o = AG_OUT.find(x => x.id===e.target.dataset.agfix); if (!o) return;
+  $('mask-ag').classList.remove('show');
+  requirePw(async ()=>{
+    try{ if (o.fix==='show') await update(agFillRef(o.id), { hide:null }); else await agAdd([o]); toast('✓ 好了'); }
+    catch(err){ toast('✗ 沒有存進去：'+err.message); }
+  });
+});
+$('ag-sel').addEventListener('change', ()=>{
+  const v = $('ag-sel').value; $('ag-sel').value = SET.agLink || '';   // 存好了才真的換
+  requirePw(async ()=>{
     try{
-      if(overwriteId){ await update(ref(db, SBASE()+'/activities/'+overwriteId), data); overwritten++; }
-      else { await push(ref(db, SBASE()+'/activities'), data); added++; }
-    }catch(e){ console.error(e); skipped++; }
-  }
-
-  let msg = `匯入完成：新增 ${added} 筆`;
-  if(overwritten) msg += `、覆蓋 ${overwritten} 筆`;
-  if(skipped) msg += `、略過 ${skipped} 筆`;
-  msg += '。';
-  if(imprecise) msg += `\n其中 ${imprecise} 筆的時間無法精準對應到時段，已放到最接近的位置，請手動確認。`;
-  alert(msg);
-  toast('✓ 匯入完成');
-}
-
-$('btn-import-r1').addEventListener('click', ()=>requirePw(()=>importFromRoom('1').catch(e=>{
-  console.error(e); alert('匯入失敗：'+(e.message||e));
-})));
-$('btn-import-r2').addEventListener('click', ()=>requirePw(()=>importFromRoom('2').catch(e=>{
-  console.error(e); alert('匯入失敗：'+(e.message||e));
-})));
+      const hits = agHits(v);
+      /* 以前用「匯入 Room」抓進來的同一筆：換成會自動更新的，補過的資料留著 */
+      const old = hits.map(h => ({ h, ids:Object.keys(RAW).filter(k => RAW[k] && RAW[k].date===h.a.date && agName(RAW[k]) && agName(RAW[k])===agName(h.a)) })).filter(x => x.ids.length);
+      if (old.length && confirm(`表格裡已經有 ${old.length} 筆一樣的活動。\n要換成會自動更新的嗎？顏色、公司、攤位號、備註都會留著，時間改用活動一覽表的。`))
+        for (const { h, ids } of old){
+          const x = RAW[ids[0]];
+          await update(agFillRef(h.id), { cat:Number(x.cat)||0, co:x.co||'', booth:x.booth||'', lang:x.lang||'', note:x.note||'' });
+          for (const k of ids) await remove(ref(db, SBASE()+'/activities/'+k));
+        }
+      const days = [...new Set(hits.map(h => h.a.date))].filter(d => !effDates().some(x => x.iso===d)).sort();
+      await update(ref(db, SBASE()+'/settings'), { agLink: v || null, updatedAt:Date.now() });
+      if (days.length && confirm(`表格還沒有這些日期：${days.map(autoLabel).join('、')}\n要一起加上去嗎？`))
+        await agAdd(hits.filter(h => days.includes(h.a.date)).map(h => ({ a:{ date:h.a.date } })));
+      toast(v ? '✓ 已帶入活動一覽表' : '✓ 已改成不帶入');
+    }catch(e){ console.error(e); toast('✗ 沒有存進去：'+e.message); }
+  });
+});
+['1','2'].forEach(r=>{
+  const bad = e => { console.error(e); $('ag-note').textContent = '✗ 讀不到活動一覽表，請重新整理'; };
+  onValue(ref(schedDb, AGBASE(r)+'/activities'), x=>{ AG[r] = x.val() || {}; render(); }, bad);
+  onValue(ref(schedDb, AGBASE(r)+'/settings/titleZh'), x=>{ AG_TITLE[r] = x.val() || ''; render(); }, bad);
+});
 
 /* ── 時段設定 ── */
 function openTimes(){
@@ -1569,7 +1625,7 @@ function snapshot(){
       ctaText: SET.ctaText||''
     },
     blocked: BLOCK || {},
-    activities: ACT || {}
+    activities: Object.fromEntries(Object.entries(ACT).map(([k,x]) => { if (!x || !x.ag) return [k,x]; const { ag, tm, ...y } = x; return [k.replace(/[^\w-]/g,'_'), { ...y, note:[tm,y.note].filter(Boolean).join('　') }]; })) // 帶入的存成一般活動，留底才完整
   };
 }
 
@@ -1666,6 +1722,17 @@ function renderSlots(){
 
     box.appendChild(r);
   }
+  /* 讀檔放在外面：直接按檔名就讀（一樣要密碼、會先問過） */
+  const lb = $('loadbar');
+  lb.innerHTML = '<span>讀檔：</span>';
+  box.querySelectorAll('.s-save ~ .s-load').forEach((b,i)=>{
+    const sl = SLOTS['slot'+(i+1)], x = document.createElement('button');
+    x.textContent = sl ? (sl.name || `第 ${i+1} 格`) : '空的';
+    x.disabled = !sl;
+    x.title = sl ? `讀取「${sl.name||'未命名'}」${sl.savedAt ? '，'+new Date(sl.savedAt).toLocaleString('zh-TW')+' 存的' : ''}` : `第 ${i+1} 格還沒有存東西`;
+    x.addEventListener('click', ()=>b.click());
+    lb.appendChild(x);
+  });
  }catch(e){ console.error('renderSlots 失敗', e); }
 }
 
@@ -1674,7 +1741,7 @@ const _nt = $('btn-newtab');
 if(_nt) _nt.addEventListener('click', ()=>requirePw(async ()=>{
   const n = Object.keys(ACT).length;
   if(!confirm(
-    '【開新頁】會把這個舞台整個清空，回到第一次開啟的樣子。\n\n'
+    '【清空重來】會把這個舞台整個清空，回到第一次開啟的樣子。\n\n'
     + '會被清掉：\n'
     + '　• 活動內容（目前 ' + n + ' 筆）\n'
     + '　• 時段、日期、分類設定\n'
@@ -2157,18 +2224,16 @@ $('set-save').addEventListener('click', async ()=>{
 });
 
 /* ── 隱藏選項 ── */
-function applyToolbarVisibility(){
-  const hidden = localStorage.getItem('stageToolbarHidden')==='1';
-  $('toolbar').style.display = hidden ? 'none' : 'flex';
-  $('dl-grid').style.display = hidden ? 'none' : 'grid';
-  $('btn-hide-toolbar').textContent = hidden ? '顯示選項' : '隱藏選項';
-}
-$('btn-hide-toolbar').addEventListener('click', ()=>{
-  const h = localStorage.getItem('stageToolbarHidden')==='1';
-  localStorage.setItem('stageToolbarHidden', h?'0':'1');
-  applyToolbarVisibility();
-});
-applyToolbarVisibility();
+/* ── 上方選單：點一下打開，點別的地方或按 Esc 關掉 ── */
+{ const shut = except => document.querySelectorAll('.menu.open').forEach(m => m!==except && m.classList.remove('open'));
+  document.addEventListener('click', e=>{
+    const b = e.target.closest('[data-menu]'), m = e.target.closest('.menu');
+    if (b){ shut(m); m.classList.toggle('open'); return; }
+    if (m && !e.target.closest('.pop > button')) return;   // 存檔那格要打字，點裡面不要關
+    shut();
+  });
+  document.addEventListener('keydown', e=>{ if (e.key==='Escape') shut(); }); }
+$('btn-login').addEventListener('click', ()=>requirePw(()=>toast('✓ 可以編輯了')));
 $('pw-cancel').addEventListener('click', ()=>{ pwPending=null; $('mask-pw').classList.remove('show'); });
 $('pw-ok').addEventListener('click', pwSubmit);
 $('pw-input').addEventListener('keydown', e=>{ if(e.key==='Enter') pwSubmit(); });
@@ -2210,6 +2275,7 @@ function buildHtmlExport(mode){
     if(mode!=='zh'&&nm.en) L.push(`<div class="c-en">${nl2br(nm.en)}</div>`);
     if(mode==='en'&&!nm.en&&nm.zh) L.push(`<div class="c-zh">${nl2br(nm.zh)}</div>`);
     if(mode==='zh'&&!nm.zh&&nm.en) L.push(`<div class="c-en">${nl2br(nm.en)}</div>`);
+    if(a.tm) L.push(`<div class="c-meta">${esc(a.tm)}</div>`);
     if(a.note) L.push(`<div class="c-meta">${esc(a.note)}</div>`);
     return L.join('');
   };
@@ -2454,16 +2520,17 @@ onValue(ref(db, ROOT+'/stageList'), snap=>{
 function bindStage(){
   _unsubs.forEach(u=>{ try{u();}catch(e){} });
   _unsubs=[];
-  ACT={}; TIMES=null; DATES=null; CATS=null; SET={}; editId=null;
+  RAW={}; ACT={}; AG_FILL={}; TIMES=null; DATES=null; CATS=null; SET={}; editId=null;
   LO={}; KV=null; TH={}; BLOCK={};
   /* 先畫一次，避免 Firebase 還沒回應時整頁空白 */
   renderStageBar(); render();
   _unsubs.push(onValue(ref(db, SBASE()+'/activities'), snap=>{
-    ACT = snap.val() || {};
+    RAW = snap.val() || {}; buildAct();
     const nm = effStages()[STAGE]?.name || STAGE;
     $('sync-status').textContent = `● ${nm} 即時同步 · ${Object.keys(ACT).length} 筆`;
     render();
   }, err=>{ $('sync-status').textContent='✗ 連線失敗（請重新整理）'; console.error(err); render(); }));
+  _unsubs.push(onValue(ref(db, SBASE()+'/agFill'), snap=>{ AG_FILL = snap.val() || {}; render(); }, err=>{ console.error(err); }));
   _unsubs.push(onValue(ref(db, SBASE()+'/blocked'), snap=>{
     BLOCK = snap.val() || {};
     render();
