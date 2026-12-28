@@ -269,7 +269,7 @@
 </nav>
 <div class="wrap">
   <div class="headrow">
-    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V31</span><span id="ui-en" hidden></span></div>
+    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V32</span><span id="ui-en" hidden></span></div>
     <div class="acts">
       <button class="btn btn--primary only-in" id="btn-add">＋ 新增活動</button>
       <div class="menu"><button class="btn" data-menu>下載 ▾</button><div class="pop">
@@ -888,14 +888,23 @@ new MutationObserver(muts=>{
 /* ── 中英自動拆分（沿用活動一覽表的邏輯） ── */
 const hasCJK = t => /[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/.test(t);
 const hasLatin = t => /[A-Za-z]/.test(t);
+/* 中英文接著打，自動分開：最後一個中文字之前是中文，後面是英文。
+   分錯的時候，中間打「 / 」（前後空一格）就照那裡分 */
 function splitOneLine(t){
-  let lastCJK = -1;
-  for (let i=0;i<t.length;i++){
-    if (/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff，、。：；！？（）「」『』【】]/.test(t[i])) lastCJK = i;
-  }
-  const zh = t.slice(0,lastCJK+1).trim();
-  const en = t.slice(lastCJK+1).replace(/^[\s\/\-–—:：,，·]+/,'').trim();
-  return { zh, en };
+  const cjk = /[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/, lat = /[A-Za-z]/;
+  const cut = t.match(/^([\s\S]*\S)(?:\s+\/\s+|\s*／\s*)([\s\S]+)$/);
+  if (cut && cjk.test(cut[1]) && !cjk.test(cut[2]) && lat.test(cut[2])) return { zh: cut[1].trim(), en: cut[2].trim() };
+  let i = -1;
+  for (let k = 0; k < t.length; k++) if (cjk.test(t[k])) i = k;
+  if (i < 0) return lat.test(t) ? { zh:'', en:t.trim() } : { zh:t.trim(), en:'' };
+  i++;
+  /* 緊跟在中文後面的收尾括號、還沒關上的括號、直接黏著的數字，都算中文 */
+  const head = t.slice(0, i), open = (head.match(/[(（「『【《]/g) || []).length - (head.match(/[)）」』】》]/g) || []).length;
+  if (open > 0){ const c = t.slice(i).search(/[)）」』】》]/); if (c >= 0) i += c + 1; }
+  const att = t.slice(i).match(/^[(（][^)）]*[)）]/); if (att) i += att[0].length;   // 直接黏在中文後面的括號，跟著中文，例：工研院（ITRI）
+  const m = t.slice(i).match(/^(?:[)）」』】》〉〕］\]。！？]|\d+(?=\s|$|[)）]))+/); if (m) i += m[0].length;
+  const zh = t.slice(0, i).trim(), en = t.slice(i).replace(/^[\s\/\-–—:：,，、·|｜]+/, '').trim();
+  return lat.test(en) ? { zh, en } : { zh: t.trim(), en:'' };
 }
 function splitZhEn(raw){
   const lines = (raw||'').split('\n').map(l=>l.trim()).filter(Boolean);
