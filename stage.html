@@ -291,7 +291,7 @@
 </nav>
 <div class="wrap">
   <div class="headrow">
-    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V39</span><span id="ui-en" hidden></span></div>
+    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V40</span><span id="ui-en" hidden></span></div>
     <div class="xlbox only-in"><button class="btn" id="btn-xl">匯入 Excel</button><small>Excel 檔跟活動組要</small></div>
     <div class="acts">
       <button class="btn btn--primary only-in" id="btn-add">＋ 新增活動</button>
@@ -1910,9 +1910,11 @@ const verRef = () => ref(db, ROOT+'/versions/'+EXPO);
 const isBig = v => typeof v === 'string' && (v.startsWith('data:') || v.length > 20000);
 const pickBy = (o, f) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => f(k, v)));
 const bigOnes = o => pickBy(o, (k, v) => isBig(v) || k === 'agLink');
-const verOf = d => ({ activities:d?.activities || {}, blocked:d?.blocked || {}, settings:pickBy(d?.settings, (k, v) => !isBig(v) && !SKIP.includes(k)) });
+const noBg = o => { if (!o?.theme) return o; const { bgImg, ...t } = o.theme; return { ...o, theme:t }; };   // 底圖放在配色裡面，另外拿掉
+const withBg = (o, now) => now?.theme?.bgImg ? { ...o, theme:{ ...(o?.theme || {}), bgImg:now.theme.bgImg } } : noBg(o);
+const verOf = d => ({ activities:d?.activities || {}, blocked:d?.blocked || {}, settings:noBg(pickBy(d?.settings, (k, v) => !isBig(v) && !SKIP.includes(k))) });
 const liveVer = () => verOf(SLOTS[EXPO]?.data);
-const verList = () => Object.entries(VERS).filter(([, v]) => v).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.n - a.n);
+const verList = () => Object.entries(VERS).filter(([, v]) => v).map(([id, v]) => ({ id, ...v, settings:noBg(v.settings) })).sort((a, b) => b.n - a.n);
 const verTime = t => { const d = new Date(t), p = x => String(x).padStart(2, '0'); return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 /* 比內容用：空的當成沒有、順序不算 */
 const canon = v => v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => [k, canon(v[k])]).filter(x => x[1]).map(x => x.join(':')).join() + '}' : v === undefined || v === null || v === '' || v === false ? '' : JSON.stringify(v);
@@ -1969,7 +1971,7 @@ async function verRestore(id){
   try {
     if (unsaved) await verPush(liveVer());
     const keep = pickBy(SLOTS[EXPO]?.data?.settings, (k, x) => isBig(x) || k === 'agLink');
-    await update(ref(db, ROOT+'/slots/'+EXPO), { 'data/activities':v.activities || null, 'data/blocked':v.blocked || null, 'data/settings':{ ...keep, ...(v.settings || {}), updatedAt:Date.now() }, savedAt:Date.now() });
+    await update(ref(db, ROOT+'/slots/'+EXPO), { 'data/activities':v.activities || null, 'data/blocked':v.blocked || null, 'data/settings':{ ...keep, ...withBg(v.settings || {}, SLOTS[EXPO]?.data?.settings), updatedAt:Date.now() }, savedAt:Date.now() });
     await verPush(verOf(v), v.n);
     VIEW = null; $('mask-ver').classList.remove('show'); showData(); toast(`✓ 已還原到第 ${v.n} 版`);
   } catch(e){ toast('✗ 沒有還原：'+e.message); }
@@ -2793,7 +2795,7 @@ async function buildLongImage(mode){
 /* ── 即時同步 ── */
 let LIVE = {};
 function showData(){
-  const d = VIEW ? { activities:VIEW.activities || {}, blocked:VIEW.blocked || {}, settings:{ ...bigOnes(LIVE.settings), ...VIEW.settings } } : LIVE, s = d.settings;
+  const d = VIEW ? { activities:VIEW.activities || {}, blocked:VIEW.blocked || {}, settings:{ ...bigOnes(LIVE.settings), ...withBg(VIEW.settings || {}, LIVE.settings) } } : LIVE, s = d.settings;
   RAW = d.activities; BLOCK = d.blocked; SET = s;
   LO = s.layout || {}; KV = toArr(s.kvColors); KVDIR = s.kvDir || 'to right'; TH = s.theme || {};
   TIMES = toArr(s.times); DATES = toArr(s.dates); CATS = toArr(s.cats);
