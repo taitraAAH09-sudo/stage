@@ -246,6 +246,7 @@
   .barrow{ display:flex; align-items:center; justify-content:space-between; gap:10px 24px; flex-wrap:wrap; margin-top:10px; }
   .loadbar{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; color:var(--navy-light); }
   .loadbar button{ font-family:inherit; font-size:13px; font-weight:700; padding:8px 14px; border-radius:6px; border:1.5px solid var(--paper-line); background:#fff; color:var(--navy); cursor:pointer; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .loadbar button.on{ border-color:var(--gold); box-shadow:inset 0 -3px 0 var(--gold); }
   .loadbar button:hover{ border-color:var(--gold); }
   .loadbar button:disabled{ color:#8d8676; background:none; border-style:dashed; cursor:default; }
   .slotrow .s-save ~ .s-load, .slotrow .s-save + .s-load{ display:none; }
@@ -269,7 +270,7 @@
 </nav>
 <div class="wrap">
   <div class="headrow">
-    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V33</span><span id="ui-en" hidden></span></div>
+    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V34</span><span id="ui-en" hidden></span></div>
     <div class="acts">
       <button class="btn btn--primary only-in" id="btn-add">＋ 新增活動</button>
       <div class="menu"><button class="btn" data-menu>下載 ▾</button><div class="pop">
@@ -1191,6 +1192,7 @@ function render(){
 /* ── 舞台切換列 ── */
 function renderStageBar(){
  try{
+  document.querySelectorAll('#loadbar button').forEach((x,i) => x.classList.toggle('on', !x.disabled && effStages()[STAGE]?.slot === 'slot'+(i+1)));   // 標出現在開的是哪一格
   const bar = $('stagebar');
   const S = effStages();
   bar.innerHTML = '<span style="font-size:12.5px;font-weight:800;color:var(--navy-light);">舞台：</span>';
@@ -1198,6 +1200,7 @@ function renderStageBar(){
     const b = document.createElement('button');
     b.className = 'stagetab' + (k===STAGE ? ' on' : '');
     b.innerHTML = esc(v.name||k) + (isLoggedIn() && Object.keys(S).length>1 ? ` <span class="x" data-sdel="${k}">✕</span>` : '');
+    if (k===STAGE) b.title = '再按一下可以改名稱';
     b.addEventListener('click', e=>{
       if (e.target.dataset.sdel) return;
       if (k===STAGE) { requirePw(()=>renameStage(k)); return; }
@@ -1235,8 +1238,13 @@ async function renameStage(key){
   const S = { ...effStages() };
   const v = prompt('修改舞台名稱', S[key]?.name || '');
   if (v===null || !v.trim()) return;
-  S[key] = { name: v.trim() };
-  try { await update(ref(db, ROOT), { stageList: S }); toast('✓ 已更新'); }
+  S[key] = { ...S[key], name: v.trim() };
+  const sk = S[key].slot;
+  try {
+    await update(ref(db, ROOT), { stageList: S });
+    if (sk && SLOTS[sk]) await update(ref(db, ROOT+'/slots/'+sk+'/data'), { stageName: v.trim(), stageOk: true });   // 檔案裡的名稱一起改，下次讀出來才會對
+    toast('✓ 已更新');
+  }
   catch(e){ toast('✗ 更新失敗：'+e.message); }
 }
 async function delStage(key){
@@ -1635,12 +1643,21 @@ $('layout-save').addEventListener('click', async ()=>{
 
 
 
+/* 舞台名稱跟著檔案走：讀哪一格，就換成那一格的名稱；slot＝現在開的是哪一格 */
+async function bindStageName(name, slot){
+  const S = { ...effStages() };
+  S[STAGE] = { ...S[STAGE], name: name || S[STAGE]?.name || '大會舞台', slot: slot || null };
+  await update(ref(db, ROOT), { stageList: S });
+}
+/* 以前全部共用一個名稱，舊檔裡記的可能是別展的，所以沒有 stageOk 的一律用檔名 */
+const slotStage = sl => (sl.data?.stageOk && sl.data.stageName) || sl.name || sl.data?.stageName || '';
+
 /* ── 存檔資料結構 ── */
 function snapshot(){
   return {
     _type:'stage-schedule', _ver:1,
     savedAt:new Date().toISOString(),
-    stageName: effStages()[STAGE]?.name || '',
+    stageName: effStages()[STAGE]?.name || '', stageOk: true,
     settings: {
       times: effTimes(), dates: effDates(), cats: effCats(),
       titleZh: SET.titleZh||'', titleEn: SET.titleEn||'',
@@ -1689,6 +1706,7 @@ function renderSlots(){
         await set(ref(db, SBASE()+'/settings'), {...(SAMPLE.data?.settings||{}), updatedAt:Date.now()});
         await set(ref(db, SBASE()+'/activities'), SAMPLE.data?.activities || {});
         await set(ref(db, SBASE()+'/blocked'), SAMPLE.data?.blocked || {});
+        await bindStageName('大會舞台');
         toast(`✓ 已讀取範例（${n} 筆）`);
       }catch(e){ toast('✗ 讀取失敗：'+e.message); }
     }));
@@ -1716,6 +1734,7 @@ function renderSlots(){
         await set(ref(db, ROOT+'/slots/'+key), {
           name: nm, savedAt: Date.now(), data: snapshot()
         });
+        await bindStageName('', key);
         toast(`✓ 已存到第 ${i} 格`);
       }catch(e){ toast('✗ 存檔失敗：'+e.message); }
     }));
@@ -1729,6 +1748,7 @@ function renderSlots(){
         await set(ref(db, SBASE()+'/settings'), {...(sl.data?.settings||{}), updatedAt:Date.now()});
         await set(ref(db, SBASE()+'/activities'), sl.data?.activities || {});
         await set(ref(db, SBASE()+'/blocked'), sl.data?.blocked || {});
+        await bindStageName(slotStage(sl), key);
         toast(`✓ 已讀取第 ${i} 格（${n} 筆）`);
       }catch(e){ toast('✗ 讀檔失敗：'+e.message); }
     }));
@@ -1737,7 +1757,11 @@ function renderSlots(){
       if(!SLOTS[key]) return;
       const v=e.target.value.trim();
       if(v===(SLOTS[key].name||'')) return;
-      try{ await update(ref(db, ROOT+'/slots/'+key), { name:v }); }catch(_){}
+      /* 等一下再存檔名：馬上存會重畫這一排，接著按的「存」就點空了 */
+      setTimeout(async ()=>{
+        if(!SLOTS[key] || v===(SLOTS[key].name||'')) return;
+        try{ await update(ref(db, ROOT+'/slots/'+key), { name:v }); }catch(_){}
+      }, 600);
     });
 
     _bDel.addEventListener('click', ()=>requirePw(async ()=>{
@@ -1756,6 +1780,7 @@ function renderSlots(){
     const sl = SLOTS['slot'+(i+1)], x = document.createElement('button');
     x.textContent = sl ? (sl.name || `第 ${i+1} 格`) : '空的';
     x.disabled = !sl;
+    if (sl && effStages()[STAGE]?.slot === 'slot'+(i+1)) x.className = 'on';
     x.title = sl ? `讀取「${sl.name||'未命名'}」${sl.savedAt ? '，'+new Date(sl.savedAt).toLocaleString('zh-TW')+' 存的' : ''}` : `第 ${i+1} 格還沒有存東西`;
     x.addEventListener('click', ()=>b.click());
     lb.appendChild(x);
@@ -1789,6 +1814,7 @@ if(_nt) _nt.addEventListener('click', ()=>requirePw(async ()=>{
     /* 本機殘留的暫存也一起清，免得畫面還留著舊配色 */
     LO={}; TH={}; KV=null; KVDIR='to right'; SET={};
     TIMES=null; DATES=null; CATS=null;
+    await bindStageName('大會舞台');
     toast('✓ 已全部清空，可交給下一位');
   }catch(e){ toast('✗ 清空失敗：'+e.message); }
 }));
