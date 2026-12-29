@@ -239,6 +239,12 @@
   table.grid td.slot.filled{ padding:9px 10px; } .rowx{ position:absolute !important; top:2px; right:5px; }
 .tier{ margin-top:10px; border:1px solid var(--paper-line); border-radius:10px; background:#fff; padding:10px 14px; display:grid; gap:9px; }
   .tier > div{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; } .tier > div > span:first-child{ width:44px; font-size:13px; font-weight:800; color:var(--navy); }
+  .saverow b.warn{ color:#8a5a00; } .saverow button.box{ font-size:14px; border:1.5px solid var(--paper-line); padding:7px 15px; background:#fff; margin-left:4px; } .saverow button.box.pri{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .verrow{ display:none !important; } body.frozen .verrow{ display:flex !important; } body.frozen .tier{ background:#fff4cf; border-color:#e3c766; } body.frozen .saverow.only-in, body.frozen .only-out{ display:none !important; }
+  .vlog{ border-bottom:1px solid var(--paper-line); padding:11px 2px; } .vlog .h{ display:flex; align-items:center; gap:8px; font-size:14px; } .vlog .h > span{ flex:1; } .vlog .h b{ font-weight:800; margin-right:8px; } .vlog .h em{ font-style:normal; font-size:12px; font-weight:600; color:#8a7f6a; }
+  .vlog .h button{ font-family:inherit; font-size:12.5px; font-weight:700; color:var(--navy); background:#fff; border:1px solid var(--paper-line); border-radius:5px; padding:5px 11px; cursor:pointer; }
+  .vlog summary{ cursor:pointer; font-size:13px; font-weight:700; color:#8a5a00; margin-top:5px; } .vlog .same{ font-size:13px; color:#8a7f6a; margin-top:5px; }
+  .vd{ padding:9px 2px; border-top:1px solid #eee6d6; font-size:13.5px; line-height:1.55; margin-top:6px; } .vd b.a{ color:#1d7a46; } .vd b.d{ color:var(--danger); } .vd b.c{ color:#8a5a00; } .vd s{ color:#8a7f6a; }
   .saverow{ padding-top:9px; border-top:1px dashed var(--paper-line); font-size:13px; } .saverow b{ color:#1d7a46; } .saverow i{ flex:1; }
   .saverow button{ font:inherit; font-weight:700; color:var(--navy); background:none; border:0; padding:4px 8px; cursor:pointer; border-radius:6px; } .saverow button:hover{ background:var(--paper); } .saverow button.danger{ color:var(--danger); }
   .loadbar small{ margin-left:7px; font-size:11.5px; font-weight:600; opacity:.8; } .savehint .no{ background:none; color:#5c4300; }
@@ -285,7 +291,7 @@
 </nav>
 <div class="wrap">
   <div class="headrow">
-    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V38</span><span id="ui-en" hidden></span></div>
+    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V39</span><span id="ui-en" hidden></span></div>
     <div class="xlbox only-in"><button class="btn" id="btn-xl">匯入 Excel</button><small>Excel 檔跟活動組要</small></div>
     <div class="acts">
       <button class="btn btn--primary only-in" id="btn-add">＋ 新增活動</button>
@@ -317,7 +323,8 @@
 
   <div class="tier">
     <div class="loadbar" id="loadbar"></div>
-    <div class="saverow only-in"><span>存檔</span><b id="save-st"></b><i></i><button id="ex-copy">另存一份</button><button id="ex-name">改檔名</button><button id="ex-del" class="danger">刪除這份</button></div>
+    <div class="saverow only-in"><span>存檔</span><b id="save-st"></b><i></i><button id="ex-copy">另存一份</button><button id="ex-name">改檔名</button><button id="ex-del" class="danger">刪除這份</button><button class="box" id="ver-log">版本紀錄</button><button class="box pri" id="ver-save">存檔</button></div>
+    <div class="saverow verrow"><span>舊版</span><b id="ver-now"></b><i></i><button class="box" id="ver-exit">回到現在</button><button class="box pri" id="ver-back">還原成這一版</button></div>
   </div>
   <div class="savehint" id="savehint"><span></span><button></button><button class="no">不用了</button></div>
 
@@ -329,6 +336,15 @@
   </div>
 
   <div id="board-host"></div>
+</div>
+
+<!-- 版本紀錄 -->
+<div class="mask" id="mask-ver">
+  <div class="modal" style="width:640px;">
+    <h2>版本紀錄</h2>
+    <div id="ver-list" style="max-height:60vh; overflow:auto;"></div>
+    <div class="m-actions"><button class="btn" id="ver-close">關閉</button></div>
+  </div>
 </div>
 
 <!-- 匯入 Excel：先看過再放進去 -->
@@ -845,8 +861,11 @@ const effDates  = () => (DATES && DATES.length) ? DATES : [];
 /* ── 工作人員密碼 ── */
 const STAFF_PW = '2870';
 let pwPending = null;
-const isLoggedIn = () => sessionStorage.getItem('stagePwOk') === '1';
+let VIEW = null;   // 正在看的舊版；null = 現在
+const realIn = () => sessionStorage.getItem('stagePwOk') === '1';
+const isLoggedIn = () => !VIEW && realIn();   // 看舊版時不能改
 function requirePw(cb){
+  if (VIEW) { toast('這是舊版，要改請先按「回到現在」'); return; }
   if (isLoggedIn()) { cb(); return; }
   pwPending = cb;
   $('pw-input').value = ''; $('pw-err').textContent = '';
@@ -1544,7 +1563,7 @@ $('xl-ok').addEventListener('click', async ()=>{
   if (bad >= 0) { $('xl-err').textContent = `第 ${bad+1} 筆${W[bad]}，請改時間，或把勾拿掉`; document.querySelectorAll('#xl-body tr')[bad].scrollIntoView({ block:'center' }); return; }
   const name = $('xl-name').value.trim(); if (!name) { $('xl-err').textContent = '請填檔名'; return; }
   const mode = xlMode(), here = mode === 'here', x = XB[+$('xl-sheet').value];
-  if (here && !confirm(`現在這個舞台的 ${Object.keys(ACT).length} 筆活動會被換掉，確定嗎？\n換掉就救不回來。`)) return;
+  if (here && !confirm(`現在這個舞台的 ${Object.keys(ACT).length} 筆活動會被換掉，確定嗎？\n會先幫你存一版，要拿回來按「版本紀錄」。`)) return;
   const ev = XE.filter(e => e.on).map(e => ({ ...e, g:XL.range(e.time, true) }));
   const T = [...x.slots]; ev.forEach(e => { if (!T.some(r => r.a === e.a0) || !T.some(r => r.z === e.z0)) T.push({ a:e.a0, z:e.z0 }); });
   T.sort((p, q) => p.a - q.a || p.z - q.z); T.forEach(r => r.t = XL.hm(r.a) + ' - ' + XL.hm(r.z));   // 時段照 Excel，不多切
@@ -1556,7 +1575,7 @@ $('xl-ok').addEventListener('click', async ()=>{
   $('xl-ok').disabled = true;
   try{
     if (!here) { if (!await makeExpo(name, { data:{ settings, activities } })) { $('xl-ok').disabled = false; return; } }
-    else await set(ref(db, ROOT+'/slots/'+EXPO), JSON.parse(JSON.stringify({ name, savedAt:Date.now(), data:{ settings, activities } })));
+    else { await verKeep(); await set(ref(db, ROOT+'/slots/'+EXPO), JSON.parse(JSON.stringify({ name, savedAt:Date.now(), data:{ settings, activities } }))); }
     toast(`✓ 已匯入 ${ev.length} 場到「${curName()}」`); xlNext();
   }catch(e){ $('xl-err').textContent = '沒有存進去：' + e.message; $('xl-ok').disabled = false; }
 });
@@ -1879,15 +1898,103 @@ function renderExpoBar(){
     lb.appendChild(b);
   });
   const p = document.createElement('button'); p.className = 'plus'; const free = SLOT_KEYS.filter(k => !SLOTS[k]).length; p.innerHTML = `＋ 新舞台<small>${free ? '還有 ' + free + ' 格' : '八格滿了'}</small>`; p.addEventListener('click', () => requirePw(addExpo)); lb.appendChild(p);
-  const cur = SLOTS[EXPO]; $('save-st').textContent = cur ? `✓ 自動存在「${curName()}」，改了就存，不用按` : '還沒有檔案，按「＋ 新舞台」或匯入 Excel 開始'; document.querySelectorAll('.saverow button').forEach(b => b.style.display = cur ? '' : 'none');
+  verBar();
   oldWork();
 }
+/* ══ 存檔與版本：平常一改就同步；按「存檔」留一個斷點，之後怎麼改都不會動到它。
+   放在 stageTool/versions/第幾格，跟檔案分開；圖片（Logo、底圖）太大不進版本，還原時沿用現在的。每份留最近 10 版 ══ */
+const VER_MAX = 10, VF = { date:'日期', time:'時間', co:'公司／單位', name:'活動', booth:'攤位', lang:'語言', cat:'分類', note:'備註' };
+const SF = [['日期',['dates']],['時段',['times']],['分類',['cats']],['標題',['titleZh','titleEn']],['地點',['venueZh','venueEn']],['頁尾聲明',['footZh','footEn']]], SKIP = ['updatedAt','agLink'];
+let VERS = {};
+const verRef = () => ref(db, ROOT+'/versions/'+EXPO);
+const isBig = v => typeof v === 'string' && (v.startsWith('data:') || v.length > 20000);
+const pickBy = (o, f) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => f(k, v)));
+const bigOnes = o => pickBy(o, (k, v) => isBig(v) || k === 'agLink');
+const verOf = d => ({ activities:d?.activities || {}, blocked:d?.blocked || {}, settings:pickBy(d?.settings, (k, v) => !isBig(v) && !SKIP.includes(k)) });
+const liveVer = () => verOf(SLOTS[EXPO]?.data);
+const verList = () => Object.entries(VERS).filter(([, v]) => v).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.n - a.n);
+const verTime = t => { const d = new Date(t), p = x => String(x).padStart(2, '0'); return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+/* 比內容用：空的當成沒有、順序不算 */
+const canon = v => v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => [k, canon(v[k])]).filter(x => x[1]).map(x => x.join(':')).join() + '}' : v === undefined || v === null || v === '' || v === false ? '' : JSON.stringify(v);
+const same2 = (a, b) => canon(a).replace(/^\{\}$/, '') === canon(b).replace(/^\{\}$/, '');
+function verRows(v){
+  const cats = toArr(v.settings?.cats) || DEF_CATS, hm = (t, i) => [...String(t || '').matchAll(/\d{1,2}:\d{2}/g)][i]?.[0] || '';
+  return Object.entries(v.activities || {}).filter(([, a]) => a).map(([id, a]) => ({ id, date:a.date || '', time:a.tm || [hm(a.t1, 0), hm(a.t2 || a.t1, 1)].filter(Boolean).join(' - '), co:a.co || '', name:a.name || '', booth:a.booth || '', lang:a.lang || '', cat:cats[a.cat || 0]?.zh || '', note:a.note || '' }));
+}
+function verDiff(va, vb){
+  const all = r => Object.keys(VF).map(k => r[k]).join('\u0001'), A = new Map(verRows(va).map(r => [r.id, r])), B = new Map(verRows(vb).map(r => [r.id, r])), out = [], lost = [...A.values()].filter(r => !B.has(r.id));
+  B.forEach((r, id) => {
+    const o = A.get(id);
+    if (!o) { const i = lost.findIndex(x => all(x) === all(r)); i < 0 ? out.push({ t:'a', r }) : lost.splice(i, 1); return; }
+    const ch = Object.keys(VF).filter(k => o[k] !== r[k]); if (ch.length) out.push({ t:'c', r, o, ch });
+  });
+  lost.forEach(r => out.push({ t:'d', r }));
+  out.sort((p, q) => (p.r.date + p.r.time.padStart(13, '0')) < (q.r.date + q.r.time.padStart(13, '0')) ? -1 : 1);
+  const sa = va.settings || {}, sb = vb.settings || {}, known = SF.flatMap(x => x[1]);
+  const what = SF.filter(([, K]) => K.some(k => !same2(sa[k], sb[k]))).map(x => x[0]);
+  if ([...new Set([...Object.keys(sa), ...Object.keys(sb)])].some(k => !known.includes(k) && !SKIP.includes(k) && !same2(sa[k], sb[k]))) what.push('外觀');
+  if (!same2(va.blocked, vb.blocked)) what.push('不使用的格子');
+  if (what.length) out.unshift({ t:'s', what });
+  return out;
+}
+function verBar(){
+  const cur = SLOTS[EXPO], L = verList(), last = L[0], n = cur && last ? verDiff(last, liveVer()).length : 0;
+  $('save-st').textContent = !cur ? '還沒有檔案，按「＋ 新舞台」或匯入 Excel 開始' : !last ? '即時同步中，還沒存過檔' : n ? `即時同步中，第 ${last.n} 版之後改了 ${n} 處` : `✓ 已存檔（第 ${last.n} 版）`;
+  $('save-st').className = cur && (n || !last) ? 'warn' : '';
+  document.querySelectorAll('.saverow.only-in button').forEach(b => b.style.display = cur && (b.id !== 'ver-log' || last) ? '' : 'none');
+  document.body.classList.toggle('frozen', !!VIEW);
+  if (VIEW) $('ver-now').textContent = `第 ${VIEW.n} 版　${verTime(VIEW.at)}，下載會是這一版`;
+  if ($('mask-ver').classList.contains('show')) verLog();
+}
+function verLog(){
+  const L = verList(), now = liveVer(), open = new Set([...document.querySelectorAll('#ver-list details[open]')].map(d => d.dataset.k));
+  const one = t => esc(String(t || '').replace(/\n/g, ' ')) || '（空白）', md = t => t ? +t.slice(5,7) + '/' + +t.slice(8) : '';
+  const row = ({ t, r, o, ch, what }) => t === 's' ? `<div class="vd"><b class="c">設定</b>　${what.join('、')}</div>` : `<div class="vd"><b class="${t}">${{ a:'新增', d:'拿掉', c:'修改' }[t]}</b>　${md(r.date)} ${esc(r.time)}　${one(r.name || r.co)}` + (ch || []).map(k => `<br>　${VF[k]}：<s>${one(k === 'date' ? md(o[k]) : o[k])}</s> → ${one(k === 'date' ? md(r[k]) : r[k])}`).join('') + '</div>';
+  const chg = (k, D) => D.length ? `<details data-k="${k}"${open.has(k) ? ' open' : ''}><summary>改了 ${D.length} 處</summary>${D.map(row).join('')}</details>` : '<div class="same">沒有改</div>';
+  const D0 = L[0] ? verDiff(L[0], now) : [];
+  $('ver-list').innerHTML = (D0.length ? `<div class="vlog"><div class="h"><span><b>現在</b>還沒存檔</span></div>${chg('now', D0)}</div>` : '') + L.map((v, i) => `<div class="vlog"><div class="h"><span><b>第 ${v.n} 版</b>${verTime(v.at)}${v.from ? `　從第 ${v.from} 版還原` : ''}</span><button data-vsee="${esc(v.id)}">看這版</button>${verDiff(v, now).length ? `<button data-vback="${esc(v.id)}">還原</button>` : '<em>現在就是這版</em>'}</div>` + (L[i+1] ? chg(v.id, verDiff(L[i+1], v)) : `<div class="same">共 ${verRows(v).length} 場</div>`) + '</div>').join('');
+}
+async function verPush(v, from){
+  const L = verList(), n = (L[0]?.n || 0) + 1, { activities, blocked, settings } = v;
+  await push(verRef(), JSON.parse(JSON.stringify({ n, at:Date.now(), activities, blocked, settings, ...(from ? { from } : {}) })));
+  for (const x of L.slice(VER_MAX - 1)) await remove(ref(db, ROOT+'/versions/'+EXPO+'/'+x.id));
+  return n;
+}
+/* 要整個換掉之前，先把還沒存的留一版 */
+async function verKeep(){ const now = liveVer(), last = verList()[0]; if (SLOTS[EXPO] && verRows(now).length && (!last || verDiff(last, now).length)) await verPush(now); }
+async function verRestore(id){
+  const v = verList().find(x => x.id === id); if (!v) return;
+  const unsaved = verDiff(verList()[0], liveVer()).length > 0;
+  if (!confirm(`還原到第 ${v.n} 版？${unsaved ? '\n現在的內容會先幫你存一版。' : ''}\n活動一覽表也會跟著變。`)) return;
+  try {
+    if (unsaved) await verPush(liveVer());
+    const keep = pickBy(SLOTS[EXPO]?.data?.settings, (k, x) => isBig(x) || k === 'agLink');
+    await update(ref(db, ROOT+'/slots/'+EXPO), { 'data/activities':v.activities || null, 'data/blocked':v.blocked || null, 'data/settings':{ ...keep, ...(v.settings || {}), updatedAt:Date.now() }, savedAt:Date.now() });
+    await verPush(verOf(v), v.n);
+    VIEW = null; $('mask-ver').classList.remove('show'); showData(); toast(`✓ 已還原到第 ${v.n} 版`);
+  } catch(e){ toast('✗ 沒有還原：'+e.message); }
+}
+$('ver-save').addEventListener('click', ()=>requirePw(async ()=>{
+  const now = liveVer(), last = verList()[0];
+  if (last && !verDiff(last, now).length) { toast(`✓ 已存檔（第 ${last.n} 版）`); return; }
+  try { toast(`✓ 已存檔（第 ${await verPush(now)} 版）`); } catch(e){ toast('✗ 沒有存進去：'+e.message); }
+}));
+$('ver-log').addEventListener('click', ()=>{ $('mask-ver').classList.add('show'); verLog(); });
+$('ver-close').addEventListener('click', ()=>$('mask-ver').classList.remove('show'));
+$('ver-list').addEventListener('click', e=>{
+  const { vsee, vback } = e.target.dataset;
+  if (vsee) { VIEW = verList().find(v => v.id === vsee) || null; $('mask-ver').classList.remove('show'); showData(); }
+  if (vback && realIn()) verRestore(vback);
+});
+$('ver-exit').addEventListener('click', ()=>{ VIEW = null; showData(); });
+$('ver-back').addEventListener('click', ()=>{ if (VIEW && realIn()) verRestore(VIEW.id); });
 async function renameExpo(){
   const v = prompt('修改檔名（就是舞台名稱）', SLOTS[EXPO]?.name || ''); if (v === null || !v.trim()) return;
   try { await update(ref(db, ROOT+'/slots/'+EXPO), { name:v.trim() }); toast('✓ 已更新'); } catch(e){ toast('✗ 更新失敗：'+e.message); }
 }
 async function makeExpo(name, body){
   const k = freeExpo(); if (!k) return null;
+  await remove(ref(db, ROOT+'/versions/'+k));   // 這格以前的檔案留下的版本不要混進來
   await set(ref(db, ROOT+'/slots/'+k), JSON.parse(JSON.stringify({ ...body, name, savedAt:Date.now() }))); goTo(k); return k;
 }
 async function addExpo(){
@@ -1903,8 +2010,8 @@ $('ex-copy').addEventListener('click', ()=>requirePw(async ()=>{
 $('ex-sample').addEventListener('click', ()=>requirePw(async ()=>{ try { if (await makeExpo(SAMPLE.name || '範例', { data:SAMPLE.data })) toast('✓ 已放好範例'); } catch(e){ toast('✗ 沒有成功：'+e.message); } }));
 $('ex-del').addEventListener('click', ()=>requirePw(async ()=>{
   const x = SLOTS[EXPO]; if (!x) return; const nm = x.name || '還沒取名';
-  if (prompt(`會刪掉「${nm}」整張表，救不回來。\n\n確定的話，請打一次檔名：`, '')?.trim() !== nm.trim()) { toast('沒有刪除'); return; }
-  try { await remove(ref(db, ROOT+'/slots/'+EXPO)); toast('✓ 已刪除'); } catch(e){ toast('✗ 刪除失敗：'+e.message); }
+  if (prompt(`會刪掉「${nm}」整張表和它的版本紀錄，救不回來。\n\n確定的話，請打一次檔名：`, '')?.trim() !== nm.trim()) { toast('沒有刪除'); return; }
+  try { const k = EXPO; await remove(ref(db, ROOT+'/versions/'+k)); await remove(ref(db, ROOT+'/slots/'+k)); toast('✓ 已刪除'); } catch(e){ toast('✗ 刪除失敗：'+e.message); }
 }));
 /* 舊版（V37 以前）的舞台如果有沒存進檔案的內容，提醒搬過來，免得換版後找不到 */
 let _old = null, OLD = [];
@@ -1937,15 +2044,16 @@ if(_nt) _nt.addEventListener('click', ()=>requirePw(async ()=>{
     + '　• 標題、地點、底部聲明\n'
     + '　• 頁首 Logo 與報名連結\n'
     + '　• 表格下方大底圖\n\n'
-    + '清掉就救不回來了。\n'
-    + '建議先按「另存一份」留底再清。\n\n'
+    + '會先幫你存一版，要拿回來按「版本紀錄」（圖片除外）。\n'
+    + '\n'
     + '確定要全部清空嗎？'
   )) return;
-  if(!confirm('再確認一次：這個動作無法復原。\n\n真的要清空「'
+  if(!confirm('再確認一次，真的要清空「'
       + (curName() || '這個舞台') + '」嗎？')) return;
   try{
     /* 整個舞台節點砍掉：settings 與 activities 一起沒了，
        監聽會收到 null，程式自動套回 DEF_* 預設值。 */
+    await verKeep();
     await remove(ref(db, SBASE()));
     /* 本機殘留的暫存也一起清，免得畫面還留著舊配色 */
     LO={}; TH={}; KV=null; KVDIR='to right'; SET={};
@@ -2683,6 +2791,15 @@ async function buildLongImage(mode){
 }
 
 /* ── 即時同步 ── */
+let LIVE = {};
+function showData(){
+  const d = VIEW ? { activities:VIEW.activities || {}, blocked:VIEW.blocked || {}, settings:{ ...bigOnes(LIVE.settings), ...VIEW.settings } } : LIVE, s = d.settings;
+  RAW = d.activities; BLOCK = d.blocked; SET = s;
+  LO = s.layout || {}; KV = toArr(s.kvColors); KVDIR = s.kvDir || 'to right'; TH = s.theme || {};
+  TIMES = toArr(s.times); DATES = toArr(s.dates); CATS = toArr(s.cats);
+  buildAct(); $('sync-status').textContent = `● ${curName()} 即時同步 · ${Object.keys(LIVE.activities).length} 筆`;
+  verBar(); render();
+}
 function bindStage(){
   _unsubs.forEach(u=>{ try{u();}catch(e){} });
   _unsubs=[];
@@ -2690,33 +2807,11 @@ function bindStage(){
   LO={}; KV=null; TH={}; BLOCK={};
   /* 先畫一次，避免 Firebase 還沒回應時整頁空白 */
   renderExpoBar(); render();
-  _unsubs.push(onValue(ref(db, SBASE()+'/activities'), snap=>{
-    RAW = snap.val() || {}; buildAct();
-    const nm = curName();
-    $('sync-status').textContent = `● ${nm} 即時同步 · ${Object.keys(ACT).length} 筆`;
-    render();
-  }, err=>{ $('sync-status').textContent='✗ 連線失敗（請重新整理）'; console.error(err); render(); }));
+  VIEW = null; VERS = {}; LIVE = { activities:{}, blocked:{}, settings:{} };
+  const bad = err => { $('sync-status').textContent='✗ 連線失敗（請重新整理）'; console.error(err); render(); };
+  ['activities','blocked','settings'].forEach(k => _unsubs.push(onValue(ref(db, SBASE()+'/'+k), snap=>{ LIVE[k] = snap.val() || {}; showData(); }, bad)));
   _unsubs.push(onValue(ref(db, SBASE()+'/agFill'), snap=>{ AG_FILL = snap.val() || {}; render(); }, err=>{ console.error(err); }));
-  _unsubs.push(onValue(ref(db, SBASE()+'/blocked'), snap=>{
-    BLOCK = snap.val() || {};
-    render();
-  }, err=>{ console.error(err); }));
-  _unsubs.push(onValue(ref(db, SBASE()+'/settings'), snap=>{
-    const s = snap.val() || {};
-    SET = s;
-    if ($('sync-status').textContent.indexOf('連線中') >= 0){
-      const nm = curName();
-      $('sync-status').textContent = `● ${nm} 即時同步 · ${Object.keys(ACT).length} 筆`;
-    }
-    LO = s.layout || {};
-    KV = toArr(s.kvColors);
-    KVDIR = s.kvDir || 'to right';
-    TH = s.theme || {};
-    TIMES = toArr(s.times);
-    DATES = toArr(s.dates);
-    CATS  = toArr(s.cats);
-    render();
-  }, err=>{ console.error(err); render(); }));
+  _unsubs.push(onValue(verRef(), snap=>{ VERS = snap.val() || {}; if (VIEW && !VERS[VIEW.id]) { VIEW = null; showData(); } verBar(); }, err=>{ console.error(err); }));
 }
 try{ bindStage(); }
 catch(e){ console.error('bindStage 失敗', e); $('sync-status').textContent='✗ 啟動失敗（請看主控台）'; }
