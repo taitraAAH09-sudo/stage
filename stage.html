@@ -259,7 +259,7 @@
   .savehint{ display:none; align-items:center; gap:10px; margin-top:10px; padding:8px 14px; border-radius:8px; background:#fff4cf; color:#5c4300; font-size:13.5px; font-weight:700; } .savehint button{ font-family:inherit; font-size:13px; font-weight:800; padding:7px 14px; border:0; border-radius:6px; background:var(--navy); color:#fff; cursor:pointer; }
   /* 匯入 Excel */
   .modal.xl{ width:min(1180px,96vw); max-width:none; max-height:94vh; display:flex; flex-direction:column; }
-  .xl-top{ display:grid; grid-template-columns:1fr 1.5fr 190px auto; gap:12px; margin:12px 0; } .xl-top label{ white-space:nowrap; font-size:12.5px; font-weight:700; color:var(--navy-light); }
+  .xl-top{ display:grid; grid-template-columns:1fr 1.4fr 230px auto; gap:12px; margin:12px 0; } .xl-top label{ white-space:nowrap; font-size:12.5px; font-weight:700; color:var(--navy-light); }
   .xl-top input, .xl-top select{ display:block; width:100%; margin-top:4px; }
   .xl input[type=text], .xl input[type=number], .xl input[type=date], .xl select, .xl textarea{ font-family:inherit; font-size:14px; color:var(--navy); padding:7px 9px; border:1px solid var(--paper-line); border-radius:5px; background:#fff; box-sizing:border-box; }
   .xl-list{ overflow:auto; flex:1; min-height:180px; border:1px solid var(--paper-line); border-radius:8px; }
@@ -290,7 +290,7 @@
 </nav>
 <div class="wrap">
   <div class="headrow">
-    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V36</span><span id="ui-en" hidden></span></div>
+    <div class="headttl"><h1 id="ui-zh">大會舞台一覽表</h1><span class="ver">V37</span><span id="ui-en" hidden></span></div>
     <div class="xlbox only-in"><button class="btn" id="btn-xl">匯入 Excel</button><small>Excel 檔跟活動組要</small></div>
     <div class="acts">
       <button class="btn btn--primary only-in" id="btn-add">＋ 新增活動</button>
@@ -346,7 +346,7 @@
     <div class="xl-top">
       <label>舞台名稱<input type="text" id="xl-name"></label>
       <label>地點<input type="text" id="xl-venue" placeholder="例如：台北南港展覽館1館4樓大會舞台 Main Stage"></label>
-      <label class="s">第一天（改了全部一起移）<input type="date" id="xl-first"></label>
+      <label class="s"><span id="xl-flab"></span><input type="date" id="xl-first"></label>
       <label class="s" id="xl-sheetbox">工作表<select id="xl-sheet"></select></label>
     </div>
     <div class="xl-list"><table><thead><tr><th></th><th>日期</th><th>時間</th><th>活動名稱</th><th>公司／單位</th><th>備註</th></tr></thead><tbody id="xl-body"></tbody></table>
@@ -1457,19 +1457,29 @@ const XL = (() => {
     }
     return { at, all: all.filter(b => b.t).sort((a, b) => a.r1 - b.r1 || a.c1 - b.c1), rows:Math.max(0, ...all.map(b => b.r2)) , cols:Math.max(0, ...all.map(b => b.c2)) };
   }
-  /* 一格文字 → 名稱、單位、備註、時間（一格寫好幾場會拆開） */
-  function cell(text){
-    let L = linesOf(text), own = null;
-    const it = []; L.forEach((l, i) => { const m = flat(l).match(/^(.*\S)\s+(\d{1,2}):(\d{2})\s*$/); if (m && !range(l)) it.push({ i, co:l.slice(0, m[1].length).trim(), a:+m[2]*60 + +m[3] }); });
-    if (it.length && it.every((x, k) => (it[k+1]?.i ?? L.length) > x.i + 1)) {
-      const top = L.slice(0, it[0].i);
-      return { co:'', name:top.join('\n') || it.map(q => q.co).join('、'), note:it.map((q, k) => hm(q.a) + ' ' + q.co + '｜' + L.slice(q.i + 1, it[k+1]?.i).join(' ')).join('\n') };
-    }
-    L = L.map(l => { const g = range(l); if (!g || own) return l; own = g; return (l.slice(0, g.i) + ' ' + l.slice(g.i + g.n)).replace(/[(（]\s*[)）]/g, '').trim(); }).filter(Boolean);
+  /* Excel 為了擠進格子，常把一句話斷成好幾行：接回來。中間有空行的是兩段，不接 */
+  function unwrap(text){
+    const out = []; let gap = true;
+    String(text).replace(/\r/g, '').split('\n').forEach(r => {
+      const l = r.replace(/[ \t\u3000]+/g, ' ').trim(), p = out[out.length-1]; if (!l) { gap = true; return; }
+      const en = t => lat(t) && !cjk(t) && !/^[◆●■•·※*]/.test(t) && !range(t);
+      if (!gap && p && en(p) && en(l) && !/\d:\d\d$/.test(flat(p))) out[out.length-1] = (p.replace(/\s*-$/, ' -') + ' ' + l.replace(/^-\s*/, '- ')).replace(/- - /, '- ');
+      else if (!gap && p && cjk(p) && /^[（(].*[)）]$/.test(l)) out[out.length-1] = p + l;
+      else out.push(l);
+      gap = false;
+    });
+    return out;
+  }
+  /* 一格文字 → 名稱、備註。時段一律看左邊那排；格子裡另外寫的時間留在名稱後面，給人自己決定要不要刪 */
+  function cell(text, a, z){
+    let L = unwrap(text), own = '';
+    if (L.some(l => !range(l) && /\S\s+\d{1,2}:\d{2}$/.test(flat(l)))) return { name:L.join('\n'), note:'' };   // 一格好幾家，整格留著
+    L = L.map(l => { const g = range(l); if (!g || own) return l; own = g.a === a && g.z === z ? ' ' : hm(g.a) + '-' + hm(g.z); return (l.slice(0, g.i) + ' ' + l.slice(g.i + g.n)).replace(/[(（]\s*[)）]/g, '').trim(); }).filter(Boolean);
     /* 中文、英文之後又冒出一行中文（例如主廚名字）→ 當備註 */
     let k = 0; while (k < L.length && /^[【\[].*[】\]]$/.test(L[k])) k++;
-    let cut = L.length; const z0 = k; if (k < L.length && cjk(L[k])) { while (k < L.length && cjk(L[k])) k++; const e0 = k; while (k < L.length && !cjk(L[k]) && lat(L[k])) k++; if (k > e0 && k < L.length) cut = k; }
-    return { a:own?.a, z:own?.z, co:'', name:L.slice(0, cut).join('\n'), note:L.slice(cut).join('\n') };
+    let cut = L.length; if (k < L.length && cjk(L[k])) { while (k < L.length && cjk(L[k])) k++; const e0 = k; while (k < L.length && !cjk(L[k]) && lat(L[k])) k++; if (k > e0 && k < L.length) cut = k; }
+    const N = L.slice(0, cut); if (own.trim()) { let i = N.length - 1; while (i > 0 && !cjk(N[i])) i--; if (!N.length) N.push(own); else { if (!cjk(N[i])) i = N.length - 1; N[i] += ' ' + own; } }
+    return { name:N.join('\n'), note:L.slice(cut).join('\n') };
   }
   function grid(S){
     const dates = []; for (let r = 0; r <= S.rows; r++) { const D = S.all.filter(b => b.r1 === r && b.r1 <= r).map(b => ({ b, d:!range(b.t) && date(b.iso ? b : b.t) })).filter(x => x.d); dates.push(D); }
@@ -1486,11 +1496,11 @@ const XL = (() => {
       lab.forEach((b, i) => { const g = range(b.t, true), s = g ? null : single(b.t); if (!g && s == null) return; let r2 = b.r2; const stop = lab[i+1]?.r1 ?? end + 1; while (r2 + 1 < stop && r2 + 1 <= end && has(r2 + 1)) r2++; used.add(b); slots.push({ r1:b.r1, r2, a:g ? g.a : s, z:g ? g.z : null }); });
       slots.forEach((s, i) => { if (s.z == null) s.z = slots[i+1] && slots[i+1].a > s.a ? slots[i+1].a : s.a + (i ? slots[i-1].z - slots[i-1].a : 60); });
       D.forEach(({ b:h, d }) => { for (let c = h.c1; c <= h.c2; c++) {
-        const P = []; S.all.forEach(b => { if (b === h || b.r1 <= hr || c < b.c1 || c > b.c2 || (b.c1 > h.c1 && b.c1 < c && b.c2 >= c)) return; if (b.c1 < c && b.c1 >= h.c1) return; const si = slots.map((s, i) => b.r1 <= s.r2 && b.r2 >= s.r1 ? i : -1).filter(i => i >= 0); if (si.length) { used.add(b); P.push({ b, si, x:cell(b.t) }); } });
+        const P = []; S.all.forEach(b => { if (b === h || b.r1 <= hr || c < b.c1 || c > b.c2 || (b.c1 > h.c1 && b.c1 < c && b.c2 >= c)) return; if (b.c1 < c && b.c1 >= h.c1) return; const si = slots.map((s, i) => b.r1 <= s.r2 && b.r2 >= s.r1 ? i : -1).filter(i => i >= 0); if (si.length) { used.add(b); P.push({ b, si }); } });
         /* 同一個時段裡上下兩格（上面標題、下面細節）算同一場 */
-        const G = []; P.forEach(p => { const g = G.find(q => q.some(o => o.si.some(i => p.si.includes(i))) && !(p.x.a != null && q[0].x.a != null)); g ? g.push(p) : G.push([p]); });
-        G.forEach(g => { const a = Math.min(...g.flatMap(p => p.si.map(i => slots[i].a))), z = Math.max(...g.flatMap(p => p.si.map(i => slots[i].z))), x = g[0].x, own = x.a != null && (x.a !== a || x.z !== z);
-          ev.push({ d, a, z, time:own ? hm(x.a) + ' - ' + hm(x.z) : '', co:x.co, name:x.name, note:[x.note, ...g.slice(1).map(p => linesOf(p.b.t).join('\n'))].filter(Boolean).join('\n'), rgb:g[0].b.rgb }); });
+        const G = []; P.forEach(p => { const g = G.find(q => q.some(o => o.si.some(i => p.si.includes(i)))); g ? g.push(p) : G.push([p]); });
+        G.forEach(g => { const a = Math.min(...g.flatMap(p => p.si.map(i => slots[i].a))), z = Math.max(...g.flatMap(p => p.si.map(i => slots[i].z))), x = cell(g[0].b.t, a, z);
+          ev.push({ d, a, z, time:'', co:'', name:x.name, note:[x.note, ...g.slice(1).map(p => unwrap(p.b.t).join('\n'))].filter(Boolean).join('\n'), rgb:g[0].b.rgb }); });
       } });
       slots.forEach(s => ev.slots = [...(ev.slots || []), { a:s.a, z:s.z }]);
       /* 左邊有字但不是時段的那一列，例如「全日活動」 */
@@ -1512,7 +1522,7 @@ const XL = (() => {
       const ev = [], left = [], g = (i, k) => col[k] == null ? '' : (S.at(i, col[k])?.t || ''); let d = null;
       for (let i = r + 1; i <= S.rows; i++) {
         const q = S.at(i, col.date), nd = q && date(q.iso ? q : q.t, true); if (nd) d = nd;
-        const nm = linesOf(g(i, 'name')).join('\n'); if (!nm) continue;
+        const nm = unwrap(g(i, 'name')).join('\n'); if (!nm) continue;
         const t = g(i, 'time'), w = range(t, true), s = w ? null : single(t.replace(/^(\d{1,2})(\d{2})$/, '$1:$2'));
         if (!d) { left.push({ t:nm.replace(/\n/g, '　') }); continue; }
         ev.push({ d, a:w ? w.a : s, z:w ? w.z : null, co:linesOf(g(i, 'co')).join(' '), name:nm, note:linesOf(g(i, 'note')).join('\n'), rgb:'' });
@@ -1539,7 +1549,7 @@ const XL = (() => {
     for (let i = 0; i + 1 < P.length; i++) if (A.some(x => x.a <= P[i] && x.z >= P[i+1])) T.push({ a:P[i], z:P[i+1], t:hm(P[i]) + ' - ' + hm(P[i+1]) });
     return T;
   }
-  const nameOf = f => f.replace(/\.[^.]+$/, '').replace(/event[-_ ]?schedule/ig, ' ').replace(/[_\s]+/g, ' ').replace(/(一覽表|活動表|議程表|日程表)/g, '').replace(/\s*(20)?\d{4,6}(\s*\d{1,2})?\s*$/, '').trim() || '新舞台';
+  const nameOf = f => f.replace(/\.[^.]+$/, '').replace(/event[-_ ]?schedule/ig, ' ').replace(/[_\s]+/g, ' ').replace(/(一覽表|活動表|議程表|日程表)/g, '').replace(/\s*[(（]?(20)?\d{4,6}(\s*\d{1,2})?[)）]?\s*$/, '').trim() || '新舞台';
   return { read, rows, range, hm, nameOf };
 })();
 
@@ -1566,7 +1576,7 @@ async function xlNext(){
   $('xl-sheetbox').style.display = XB.length > 1 ? '' : 'none';
   const best = XB.reduce((b, x, i) => x.ev.length > XB[b].ev.length ? i : b, 0);
   $('xl-sheet').innerHTML = XB.map((x, i) => `<option value="${i}">${esc(x.sheet)}（${x.ev.length} 場）</option>`).join(''); $('xl-sheet').value = best;
-  xlShow(best); $('mask-xl').classList.add('show');
+  $('mask-xl').classList.add('show'); xlShow(best);
 }
 function xlShow(i){
   const x = XB[i]; XE = x.ev.map(e => ({ ...e, on:true }));
@@ -1574,8 +1584,10 @@ function xlShow(i){
   xlCheck().forEach((w, k) => { if (w) XE[k].on = false; });   // 放不進表格的先不勾，讓人決定
   $('xl-body').innerHTML = XE.map((e, k) => `<tr data-k="${k}" style="--c:${e.rgb || '#e4e4e4'}"><td><input type="checkbox" data-f="on" aria-label="要匯入"></td><td><input type="date" data-f="date" value="${e.date}"></td><td><input type="text" data-f="time" value="${esc(e.time)}" placeholder="1000-1100"><div class="why"></div></td><td><textarea data-f="name" rows="${Math.min(5, e.name.split('\n').length)}">${esc(e.name)}</textarea></td><td><textarea data-f="co" rows="1">${esc(e.co)}</textarea></td><td><textarea data-f="note" rows="${Math.min(4, Math.ceil(e.note.length/22) || 1)}">${esc(e.note)}</textarea></td></tr>`).join('');
   $('xl-left').innerHTML = x.left.length ? '<h3>下面這些沒有時段，勾起來會放在表格最下面的說明</h3>' + x.left.map((l, k) => `<label><input type="checkbox" data-left="${k}" ${l.day ? 'checked' : ''}><span>${esc(l.t)}</span></label>`).join('') : '';
+  document.querySelectorAll('#xl-body textarea').forEach(xlGrow); $('xl-body').closest('.xl-list').scrollTop = 0; xlPast();
   xlMark();
 }
+const xlGrow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
 /* 自己改了時間 → 放進碰得到的那幾格；都碰不到就照這個時間多開一格 */
 function xlPlace(e){ const g = XL.range(e.time, true); if (!g) return; const H = XB[+$('xl-sheet').value].slots.filter(q => q.a < g.z && g.a < q.z);
   e.a0 = H.length ? Math.min(...H.map(q => q.a)) : g.a; e.z0 = H.length ? Math.max(...H.map(q => q.z)) : g.z; }
@@ -1589,10 +1601,12 @@ function xlMark(){
   document.querySelectorAll('#xl-body tr').forEach((r, k) => { r.classList.toggle('off', !XE[k].on); r.querySelector('[data-f=on]').checked = XE[k].on; r.querySelector('.why').textContent = W[k]; });
   $('xl-ok').textContent = `匯入 ${n} 場`; $('xl-ok').disabled = !n; return W;
 }
-$('xl-body').addEventListener('input', e=>{ const f = e.target.dataset.f, k = e.target.closest('tr')?.dataset.k; if (!f) return; XE[k][f] = f === 'on' ? e.target.checked : e.target.value; if (f === 'time') xlPlace(XE[k]); $('xl-err').textContent = ''; xlMark(); });
+/* 拿去年的檔來用時，提醒改日期 */
+function xlPast(){ const v = $('xl-first').value, old = v && v < new Date().toISOString().slice(0, 10); $('xl-flab').textContent = old ? `第一天（這是 ${v.slice(0,4)} 年的，記得改）` : '第一天（改了全部一起移）'; $('xl-flab').style.color = old ? 'var(--danger)' : ''; }
+$('xl-body').addEventListener('input', e=>{ if (e.target.tagName === 'TEXTAREA') xlGrow(e.target); const f = e.target.dataset.f, k = e.target.closest('tr')?.dataset.k; if (!f) return; XE[k][f] = f === 'on' ? e.target.checked : e.target.value; if (f === 'time') xlPlace(XE[k]); $('xl-err').textContent = ''; xlMark(); });
 $('xl-body').addEventListener('change', e=>{ if (e.target.dataset.f !== 'time') return; const g = XL.range(e.target.value, true); if (g) { const x = XE[e.target.closest('tr').dataset.k]; x.time = e.target.value = XL.hm(g.a)+' - '+XL.hm(g.z); } });
 $('xl-first').addEventListener('change', ()=>{ const v = $('xl-first').value, old = XE.map(e => e.date).filter(Boolean).sort()[0]; if (!v || !old || v < '2020') return; const ms = Date.parse(v) - Date.parse(old);
-  XE.forEach((e, k) => { if (!e.date) return; e.date = new Date(Date.parse(e.date) + ms).toISOString().slice(0, 10); document.querySelector(`#xl-body tr[data-k="${k}"] [data-f=date]`).value = e.date; }); xlMark(); });
+  XE.forEach((e, k) => { if (!e.date) return; e.date = new Date(Date.parse(e.date) + ms).toISOString().slice(0, 10); document.querySelector(`#xl-body tr[data-k="${k}"] [data-f=date]`).value = e.date; }); xlMark(); xlPast(); });
 $('xl-sheet').addEventListener('change', ()=>xlShow(+$('xl-sheet').value));
 $('xl-no').addEventListener('click', xlNext);
 /* 分類：照 Excel 的底色分，名稱用那個顏色的活動名稱 */
