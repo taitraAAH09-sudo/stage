@@ -222,7 +222,7 @@
   <div class="wrap hwrap">
     <button type="button" id="xtog">收起展覽館</button>
     <div>
-      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V64</span></div>
+      <div class="eyebrow"><b>TAITRA</b>展務組用 · Exhibition Scheduling Tools<span class="ver">V65</span></div>
       <h1>今天要做哪一張？</h1>
       <p class="intro">各表單獨立存檔，編輯需輸入同仁密碼；完成後可下載 PNG / HTML，供公告與新聞資料袋使用。</p>
     </div>
@@ -4937,8 +4937,12 @@ function au(i){let t,e,n,s=-1,r=0;for(let l=0;l<i.length;++l){let h=i[l];if(t===
   sd.scale.setScalar(1.6),sd.position.set(bE.x+1.75,0,bE.z+2.4),sd.rotation.y=-.2,l.add(sd)}}
  /* ---- 右前方拿日本國旗廣播的人（點了開橫濱花博席次報到） ---- */
  const yk=mk({shirt:"#ffffff",guide:!0});
- {let fb=new be().cyl("#8d97a8",.025,.025,1.9,.36,1.55,.05,8).cyl("#d62828",.06,.07,.22,-.3,1.45,.32,12).cyl("#f4f6f9",.13,.05,.16,-.3,1.45,.46,12);
-  let fm=fb.mesh(ke);yk.b.add(fm);let jf=new we(new Tn(.78,.52),$l(go(300,200,c=>{c.fillStyle="#ffffff",c.fillRect(0,0,300,200),c.fillStyle="#d62828",c.beginPath(),c.arc(150,100,58,0,7),c.fill(),c.strokeStyle="#c9d1da",c.lineWidth=4,c.strokeRect(2,2,296,196)})));jf.material.side=2,jf.position.set(.75,2.25,.05),yk.b.add(jf);
+ {let fb=new be().cyl("#8d97a8",.025,.025,1.9,.36,1.55,.05,8);
+  let fm=fb.mesh(ke);yk.b.add(fm);
+  {let mg=new De(),M=(c)=>new xn({color:c,roughness:.5}),P=(g,c,z)=>{let m=new we(g,M(c));m.rotation.x=Math.PI/2,m.position.z=z,m.castShadow=!0,mg.add(m);return m};
+   P(new rn(.09,.07,.34,16),"#f4f6f9",.17);P(new rn(.095,.095,.06,16),"#d62828",.3);let bell=P(new rn(.26,.1,.3,20,1,!0),"#f4f6f9",.48);bell.material.side=2;P(new rn(.265,.265,.04,20,1,!0),"#d62828",.63).material.side=2;
+   let hd=new we(new sn(.06,.2,.08),M("#3a3f4a"));hd.position.set(0,-.13,.14),mg.add(hd);
+   mg.position.set(-.32,1.55,.22),mg.rotation.y=-.25,yk.b.add(mg)}let jf=new we(new Tn(.78,.52),$l(go(300,200,c=>{c.fillStyle="#ffffff",c.fillRect(0,0,300,200),c.fillStyle="#d62828",c.beginPath(),c.arc(150,100,58,0,7),c.fill(),c.strokeStyle="#c9d1da",c.lineWidth=4,c.strokeRect(2,2,296,196)})));jf.material.side=2,jf.position.set(.75,2.25,.05),yk.b.add(jf);
   let bub=plate("（廣播）橫濱花博",2.3,.48,"#ffffff","#c4162a");bub.position.set(0,3.25,0),yk.g.add(bub);yk.bub=bub}
  yk.g.position.set(16.4,0,11.6),yk.g.rotation.y=-.35;
  const ykHit=new we(new sn(1.3,3.6,1.3),new $n({visible:!1}));ykHit.position.y=1.7,ykHit.userData.k="yoko",yk.g.add(ykHit);
